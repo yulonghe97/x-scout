@@ -1,4 +1,4 @@
-# x-scout
+![x-scout](docs/cover.svg)
 
 An agent skill that reads public posts on X. Use it to find customers, pick posts to reply to, or study an account. No X login or API key needed.
 

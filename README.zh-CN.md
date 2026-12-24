@@ -1,4 +1,4 @@
-# x-scout
+![x-scout](docs/cover.svg)
 
 给 AI agent 用的 skill，能读 X 上的公开帖子，帮你找客户、找值得回复的帖子、分析账号。不用登录 X，也不用 API key。
 
