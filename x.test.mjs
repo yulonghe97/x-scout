@@ -143,7 +143,7 @@ test("a run replaces its copy and never writes into it, so two runs at once alwa
 
 test("a list of people has bios and numbers, and it saves the name lookups that come after it", async () => {
   assert.match((await run(["@ada", "--following"])).out, /^# Who @ada follows: 2 people\n\nThe newest first\.\n\n#1 @bob, 9 followers, 3 posts\n> Builds engines\n\n#2 @Cy, 9 followers, 40 posts, Lyon\n/);
-  assert.match((await run(["@ada", "--following", "--max", "1"])).out, /1 people\n\nThe newest first, stopped at --max 1\.\n\n#1/, "a limit that the user set is not a failure");
+  assert.match((await run(["@ada", "--following", "--max", "1"])).out, /1 people\n\nThe newest first, ended by --max 1\.\n\n#1/, "a limit that the user set is not a failure");
   assert.match((await run(["https://x.com/ada/status/50", "--reposts"])).out, /^# Who reposted https:\/\/x\.com\/i\/status\/50: 1 people\n\nX shows only some of them, in its own order\.\n/);
   const before = calls.length;
   await run(["@cy", "--new", "48", "--seconds", "2"]);
@@ -162,7 +162,7 @@ test("new posts from many accounts come fastest first, and it says whom it could
   const args = ["@ada", "id:8", "id:404", "--new", "60"];
   const { code, out } = await run([...args, "--seconds", "12"]);
   assert.equal(code, 0);
-  assert.match(out, /^# The last 60 hours: 2 posts from 2 accounts\n\nNot read: id:404\n\nThe fastest first\./);
+  assert.match(out, /^# The last 60 hours: 2 posts from 2 accounts\n\nNot read: id:404\. The service did not answer, or the name is wrong\.\n\nThe fastest first\./);
   assert.match(out, /#1 5 views an hour, 1 h old, 5 views, 0 replies, text, @ada, 9 followers, answers \d+ a day, 10\n> post 10\n\n#2 1 views an hour, 48 h old, 40 views, .*@bob.*, 80\n> post 80\n$/, "the older posts are out");
   const before = calls.length;
   assert.deepEqual(JSON.parse((await run([...args, "--saved", "--json"])).out).posts.map((p) => [p.n, p.id]), [[1, "10"], [2, "80"]]);

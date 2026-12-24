@@ -216,7 +216,7 @@ export async function readReplies(id, { max = 500, seconds = 100, saved = false 
   others({ post, thread, replies }).forEach((r, i) => { r.n = i + 1; });
   if (!saved) save(`post-${id}`, { post, thread, replies, left: s.left, at: now() });
   const all = replies.length >= post.replies || !s.left.length;
-  const why = replies.length >= post.replies ? "" : all ? "X shows no more of them without a login" : seen.size >= max ? `stopped at --max ${max}` : `not complete: ${stop || "run the same command again to continue"}`;
+  const why = replies.length >= post.replies ? "" : all ? "X shows no more of them without a login" : seen.size >= max ? `ended by --max ${max}` : `not complete: ${stop || "run the same command again to continue"}`;
   return { post, thread, replies, got: replies.length, of: Math.max(post.replies, replies.length), missing: why };
 }
 
@@ -329,7 +329,7 @@ export async function readPeople(kind, name, { max = 500, seconds = 100, saved =
       ids[a.screen_name.toLowerCase()] = String(a.id);
     }
     const next = body.cursor?.bottom;
-    missing = seen.size >= max ? `stopped at --max ${max}` : "";
+    missing = seen.size >= max ? `ended by --max ${max}` : "";
     if (missing || !next || next === cursor || seen.size === before) break;
     [cursor, missing] = [next, "stopped at --seconds"];
   }
@@ -365,7 +365,7 @@ export async function readAnswered(name, { days = 30, max = 500, seconds = 100, 
       else { back = Math.min(back, r.created_timestamp); newest = Math.max(newest, r.created_timestamp); }
     }
     const next = page.cursor?.bottom;
-    missing = seen.size >= max ? `stopped at --max ${max}` : "";
+    missing = seen.size >= max ? `ended by --max ${max}` : "";
     if (missing || !next || next === cursor || (newest && newest < now() - days * DAY)) break;
     [cursor, missing] = [next, "stopped at --seconds"];
   }
@@ -571,7 +571,7 @@ const asked = (d) => [
 const fresh = (d) => [
   `# The last ${d.hours} hours: ${n(d.posts.length)} posts from ${n(d.names.length - d.lost.length)} accounts`,
   half(d),
-  d.lost.length && `Not read: ${d.lost.map((x) => (x.startsWith("id:") ? x : `@${x}`)).join(" ")}`,
+  d.lost.length && `Not read: ${d.lost.map((x) => (x.startsWith("id:") ? x : `@${x}`)).join(" ")}. The service did not answer, or the name is wrong.`,
   'The fastest first. "Answers 12 a day" is how often the author replies to people. The last number of a line is the post ID. Its link is https://x.com/<handle>/status/<ID>',
   ...d.posts.map((p) => `#${p.n} ${n(p.pace)} views an hour, ${p.age} h old, ${n(p.views)} views, ${n(p.replies)} replies, ${p.media}, ${who(p.by)}, answers ${p.answers} a day, ${p.id}\n> ${p.title ? `Article: ${flat(p.title, 120)}. ` : ""}${flat(p.text, 280)}${p.quotes ? ` [quotes @${p.quotes.by}: ${flat(p.quotes.text ?? "", 120)}]` : ""}`),
 ];

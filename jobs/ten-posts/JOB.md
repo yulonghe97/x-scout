@@ -12,16 +12,18 @@ Two ways in:
 - What they know more about than most people, in a sentence: "I make a tool for teams that run coding agents". Ask what they can bring: a number, a case, a mistake.
 - Their @handle. With no handle, or one that follows few people, ask for one to three accounts that the right people follow.
 
+If you can't ask: the handle is in the link of their post, and the subject is in the post or in their bio.
+
 ## 1. Make the circle, once
 
 1. `node x.mjs @handle --following`. With other accounts, do it for each one: people that two of them follow come first.
 2. Choose about 40 by their bios. They work on the subject, they are people and not brands or news, and they are of three sizes: a third like the user or smaller, a third some times bigger, a third much bigger. Small ones answer back. Big ones have the readers.
 3. **For a new post,** also search the web for `site:x.com <the subject>`, in two or three different wordings. The posts that come up are old, but their authors are the right people. Add 10 to 20 of them.
-4. Save the handles in a file. The next run starts at step 2.
+4. Save the handles in one line, as `x-circle.txt` in the user's folder. The next run starts at step 2.
 
 ## 2. Read the last two days
 
-`node x.mjs @one @two … --new 48`. Forty accounts take about a minute.
+`node x.mjs @one @two … --new 48`. Forty accounts take about a minute. Read everybody in one run, and for more than 50 add `--seconds 200`.
 
 ## 3. Choose
 
@@ -29,12 +31,12 @@ Take about 15, then read what is already under each one: `node x.mjs <link> --re
 
 - **The user has something to add:** a number, a case, an answer, a reason why not. If the best you can find is "great post", leave it out.
 - **There is time.** X drops a post from the feed after 48 hours. Leave out what is older than 40.
-- **There is room:** under 30 replies, or a good question near the top that nobody answered.
-- **The author answers people:** the list says how many a day. Or the post is so new that nobody knows yet.
+- **There is room:** under 30 replies, or a good question among the first ones that nobody answered. X shows only some replies without a login, so say "no answer that I can see".
+- **The author answers people:** the list says how many a day, and the replies say how many here. Or the post is so new that nobody knows yet.
 
 Leave out jokes, politics, giveaways, "comment and I'll send it", and ads. At most two by one author, and at least three from accounts of about the user's size. The fastest posts are at the top of the list because their authors are the biggest: that alone is no reason.
 
-**For a new post,** also ask: would a reader of this one want to read the user's? Then it is close. Five close ones are better than ten. Say how many there are, and don't fill the list. Never drop the user's link under them.
+**For a new post,** also ask: would a reader of this one want to read the user's? Then it is close. Five close ones are better than ten. Say how many there are, and don't fill the list. If several of them quote the same post, name that one first, even when it is too crowded to answer: it is what everybody talks about. Never drop the user's link under any of them. This works best on the day they post.
 
 ## 4. Say what to add
 

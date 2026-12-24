@@ -81,9 +81,16 @@ Use https://github.com/yulonghe97/x-scout on the post I just published: <link>. 
 posts from the last 48 hours about the same thing, where I can add something.
 ```
 
-For a post that says "my agent rewrote its own instructions, and I tested them on work it had not seen", a web search found 18 people who write about that. They had 63 posts in two days, and six were really close. For example, [this one](https://x.com/AlphaSignalAI/status/2135401908751978562) asks how you know that an improvement is real and not noise, and has two replies. It says six, because there were six. It does not fill the list.
+We tried it on [a post that asks](https://x.com/zachlloydtweets/status/2135463698177081574) if you should build your own version of a tool or keep paying for it. It read 257 posts from 64 accounts. Six were really close, and five of those react to one post that everybody was talking about. Two of the six:
 
-**Works together:** web search finds who writes about a subject, mostly through old posts. The reader gets what those people say today.
+| Post | Why now | What to add |
+|---|---|---|
+| [@bentlegen](https://x.com/bentlegen/status/2135730579077259387), 16K followers | 9 replies, and the author answers | Someone asks if people with agents will get to “good enough to not pay”. The author doesn't know. Name one tool where they did, or did not, and the cost that decided it. |
+| [@nrmehta](https://x.com/nrmehta/status/2135826706980368586), 39K followers | One reply | It says that customers will get the value, not the companies that sell software. Give the buyer's side: one tool that you stopped paying for, and one that you kept. |
+
+It says six, because there were six. It does not fill the list.
+
+**Works together:** web search finds who writes about a subject, mostly through old posts. The reader gets what those people, and the people you follow, say today.
 
 [How it decides](jobs/ten-posts/JOB.md)
 
