@@ -11,7 +11,7 @@ import { num, Out, Rise, RunLine, short, useRows, useShared } from "./kit"
 
 export const about: About = {
   name: "Ten posts",
-  paste: "Use https://github.com/yulonghe97/x-scout to find ten posts from the last 48 hours that I should answer today. I’m @handle, and I know a lot about <subject>." }
+  paste: "Use https://github.com/yulonghe97/x-scout to find ten posts I should reply to today. I’m @handle, and I know a lot about <subject>." }
 
 /** `why` is why now. `add` is what nobody said there yet. It is the point to make, never a finished reply. */
 export interface Pick {
@@ -51,15 +51,15 @@ export default function Page({ d }: { d: Data }) {
     <div className="grid items-start gap-x-14 gap-y-6 pt-2 lg:grid-cols-[19rem_1fr]">
       <Rise className="lg:sticky lg:top-6">
         <h1 className="text-4xl leading-[1.05] font-semibold tracking-tight sm:text-5xl">
-          {open.length ? `${open.length} ${open.length === 1 ? "post" : "posts"} to answer` : live.length ? "Done for today" : "Nothing to answer now"}
+          {open.length ? `${open.length} ${open.length === 1 ? "post" : "posts"} to reply to` : live.length ? "Done for today" : "Nothing to reply to"}
         </h1>
         <p className="text-muted-foreground mt-3 text-lg text-pretty">
-          {live.length ? "X drops a post from the feed after 48 hours." : "Posts leave the feed after 48 hours. Ask your agent for the next ten."}
+          {live.length ? "X stops showing a post in the feed after 48 hours." : "These posts are more than 48 hours old, so X no longer shows them in the feed. Ask your agent for new ones."}
         </p>
         <p className="text-muted-foreground mt-3 hidden text-lg text-pretty lg:block">
-          Write each answer yourself. <a className="hover:text-foreground underline underline-offset-4" href={PASTED} target="_blank" rel="noreferrer">X’s own code</a> tells its reply scorer when a reply was pasted.
+          Write the replies yourself. <a className="hover:text-foreground underline underline-offset-4" href={PASTED} target="_blank" rel="noreferrer">X’s own code</a> tells the model that scores replies when one was pasted.
         </p>
-        <div className="mt-5"><RunLine>{run.at}. Read {num(run.read)} posts by {num(run.accounts)} accounts.</RunLine></div>
+        <div className="mt-5"><RunLine>{run.at}: read {num(run.read)} posts from {num(run.accounts)} accounts.</RunLine></div>
       </Rise>
 
       {live.length > 0 && (
@@ -69,7 +69,7 @@ export default function Page({ d }: { d: Data }) {
               {live.map((p) => (
                 <motion.li key={p.id} layout="position" exit={{ opacity: 0, x: -16 }} transition={{ duration: 0.22 }} className="border-b last:border-0" id={`post-${p.id}`}>
                   <div className="flex items-center pr-4 sm:pr-5">
-                    <button type="button" aria-pressed={done(p)} aria-label={`Answered ${p.name}`} onClick={() => mark(p, done(p) ? "todo" : "done")} className="group grid size-14 shrink-0 place-items-center">
+                    <button type="button" aria-pressed={done(p)} aria-label={`Replied to ${p.name}`} onClick={() => mark(p, done(p) ? "todo" : "done")} className="group grid size-14 shrink-0 place-items-center">
                       <span className={cn("grid size-6 place-items-center rounded-full border-2 transition-colors duration-150", done(p) ? "border-foreground bg-foreground text-background" : "border-muted-foreground/50 group-hover:border-foreground")}>
                         {done(p) && <CheckIcon size={14} />}
                       </span>
@@ -86,11 +86,11 @@ export default function Page({ d }: { d: Data }) {
                       <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.24, ease: [0.2, 0.8, 0.2, 1] }} className="overflow-hidden">
                         <div className="px-4 pb-5 sm:pr-6 sm:pl-14">
                           <p className="text-muted-foreground line-clamp-4 text-base leading-relaxed">{p.text}</p>
-                          <p className="text-hit-text mt-4 text-base font-semibold">What to add</p>
+                          <p className="text-hit-text mt-4 text-base font-semibold">What you could add</p>
                           <p className="mt-1 text-xl leading-snug font-medium tracking-tight text-pretty sm:text-2xl sm:leading-snug">{p.add}</p>
                           <p className="mt-3 text-base text-pretty"><span className="font-semibold">Why now:</span> {p.why} <span className="text-muted-foreground tabular-nums">{num(p.views)} views, {num(p.replies)} {p.replies === 1 ? "reply" : "replies"}.</span></p>
                           <div className="mt-4 flex flex-wrap gap-2">
-                            <Out sample={d.sample} variant={opened === p.id ? "outline" : "default"} onClick={() => setOpened(p.id)} href={`https://x.com/intent/post?in_reply_to=${p.id}`}>Answer on X</Out>
+                            <Out sample={d.sample} variant={opened === p.id ? "outline" : "default"} onClick={() => setOpened(p.id)} href={`https://x.com/intent/post?in_reply_to=${p.id}`}>Reply on X</Out>
                             <Button variant={opened === p.id ? "default" : "outline"} className="h-11 px-4 text-base" onClick={() => mark(p, done(p) ? "todo" : "done")}>{done(p) ? "Not done" : <><CheckIcon size={18} />Done</>}</Button>
                             <Button variant="ghost" className="text-muted-foreground h-11 px-2 text-base sm:px-4" onClick={() => mark(p, "skip")}>Skip</Button>
                           </div>

@@ -97,6 +97,12 @@ test("several accounts stand side by side, and one bad name does not stop the ot
   assert.match(err, /id:404/);
 });
 
+test("an account that it had no time for is not called a wrong name", async () => {
+  const { code, err } = await run(["@late", "id:99", "--seconds", "0.001"]);
+  assert.equal(code, 1);
+  assert.deepEqual(err.trim().split("\n").sort(), ["@late", "id:99"].map((x) => `No time left for ${x}. Run the same command again: it continues.`));
+});
+
 test("replies say how many are missing, and who got no answer", async () => {
   const d = await readReplies("50", { seconds: 10 });
   assert.deepEqual([d.got, d.of, d.replies[0].id], [3, 5, "52"]);

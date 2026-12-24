@@ -77,6 +77,7 @@ X has no keyword search here. Your web search does a part of it: `site:x.com <su
 - Start with the finding and its number: "16 of 56 people have money on hold", not "Customer report". Then one line of scale: how much you read, from when to when.
 - Then what to do, each with the link that proves it.
 - Write in the user's language, table headers too. A quote stays in its own language, with a translation if the user needs it.
+- Write as the user would write to a colleague, in the answer and in every draft. No sympathy ("that must be hard"), no praise, no slogans, no "not X, but Y", and no bold label on each line. In another language than English, write the sentence new: a translated one sounds translated. Read it again before you send it, and cut what says nothing.
 - One screen, if you can. End with what is missing.
 
 ## 5. Offer the next step, once

@@ -12,7 +12,7 @@ import { day, dayYear, Focus, Hero, median, month, months, num, Out, Panel, Rise
 
 export const about: About = {
   name: "Study an account",
-  paste: "Use https://github.com/yulonghe97/x-scout to study @handle: which posts beat a normal one, what they share, and what I should copy." }
+  paste: "Use https://github.com/yulonghe97/x-scout to study @handle: which posts do much better than usual, what they have in common, and what I can learn from them." }
 
 /** m: views divided by a normal post. g: the group you put the post in. name: a short label for the few best. */
 export interface Post { id: string; t: number; text: string; v: number; b: number; m: number; g: string; name?: string }
@@ -74,20 +74,20 @@ export default function Page({ d }: { d: Data }) {
   return (
     <>
       <Hero title={d.title}>
-        {d.posts.length} original posts, {day(from)} to {dayYear(to)}. A normal post gets {num(d.normal)} views. {d.note}
+        {d.posts.length} original posts, {day(from)} to {dayYear(to)}. {num(d.normal)} views is normal for this account. {d.note}
       </Hero>
 
       <Rise i={1} className="grid gap-4 lg:grid-cols-[1fr_340px]">
         <div ref={chart}>
           <Panel className="h-full px-2 sm:px-4">
-            <h2 className="px-3 text-lg font-semibold tracking-tight">Views of every post, against a normal one</h2>
-            <p className="sr-only">{d.posts.length} posts. The best reached {times(ranked[0].m)} the views of a normal post.</p>
+            <h2 className="px-3 text-lg font-semibold tracking-tight">Views of each post, compared with normal</h2>
+            <p className="sr-only">{d.posts.length} posts. The best one got {times(ranked[0].m)} the normal views.</p>
             <ChartContainer config={{}} className="mt-2 aspect-auto h-[340px] w-full sm:h-[430px]">
               <ScatterChart margin={{ top: 24, right: 16, bottom: 0, left: phone ? -6 : 0 }}>
                 <XAxis type="number" dataKey="t" domain={[from - 4 * 86400, to + 4 * 86400]} ticks={months(from, to)} tickFormatter={month} tickLine={false} axisLine={false} tickMargin={10} fontSize={14} />
                 <YAxis type="number" dataKey="m" scale="log" domain={[LOW, topTick * 1.6]} ticks={[0.1, 1, 10, 100, 1000, 10000].filter((v) => v <= topTick)} tickFormatter={(v: number) => `${v < 1 ? v : num(v)}×`} tickLine={false} axisLine={false} fontSize={14} width={62} />
                 {[0.1, 10, 100, 1000, 10000].filter((v) => v <= topTick).map((y) => <ReferenceLine key={y} y={y} stroke="var(--border)" />)}
-                <ReferenceLine y={1} stroke="var(--foreground)" strokeWidth={1.5} label={{ value: "Normal post", position: "insideBottom", offset: 8, fill: "var(--foreground)", fontSize: 14, fontWeight: 600 }} />
+                <ReferenceLine y={1} stroke="var(--foreground)" strokeWidth={1.5} label={{ value: "Normal", position: "insideBottom", offset: 8, fill: "var(--foreground)", fontSize: 14, fontWeight: 600 }} />
                 <Scatter
                   data={ranked}
                   isAnimationActive={false}
@@ -116,10 +116,10 @@ export default function Page({ d }: { d: Data }) {
             </ChartContainer>
           </Panel>
         </div>
-        <Focus id={post.id} big={times(post.m)} unit="a normal post’s views" text={post.text} meta={`${day(post.t)}. ${short(post.v)} views, ${num(post.b)} saves.`} link={<Out href={`https://x.com/${d.handle}/status/${post.id}`}>Open on X</Out>} rank={at + 1} of={pool.length} step={(by) => setSel(pool[at + by].id)} top={pool.slice(0, 5).map((p) => ({ id: p.id, name: p.name ?? p.text, value: times(p.m) }))} pick={setSel} />
+        <Focus id={post.id} big={times(post.m)} unit="normal views" text={post.text} meta={`${day(post.t)}. ${short(post.v)} views, ${num(post.b)} saves.`} link={<Out href={`https://x.com/${d.handle}/status/${post.id}`}>Open on X</Out>} rank={at + 1} of={pool.length} step={(by) => setSel(pool[at + by].id)} top={pool.slice(0, 5).map((p) => ({ id: p.id, name: p.name ?? p.text, value: times(p.m) }))} pick={setSel} />
       </Rise>
 
-      <Section title={d.groupsTitle} note="The middle post of each kind, against a normal post. Pick one to filter the chart.">
+      <Section title={d.groupsTitle} note="The median post of each type, compared with normal. Click one to filter the chart.">
         <div className="grid gap-1">
           {rows.map((r) => (
             <button key={r.id} type="button" aria-pressed={only === r.id} onClick={() => { setOnly(only === r.id ? null : r.id); chart.current?.scrollIntoView({ behavior: still ? "auto" : "smooth", block: "center" }) }} className={cn("grid min-h-14 grid-cols-[9.5rem_1fr_4.5rem] items-center gap-3 rounded-xl px-3 text-left text-base transition-colors duration-150 sm:grid-cols-[19rem_1fr_5rem]", only === r.id ? "bg-card ring-foreground ring-2" : "hover:bg-card")}>
@@ -135,7 +135,7 @@ export default function Page({ d }: { d: Data }) {
         </div>
       </Section>
 
-      <Section i={3} title="Moves to try" note="Take one, and your agent can draft it on the next run.">
+      <Section i={3} title="What to try" note="Pick one and your agent can draft it on the next run.">
         <ol className="grid gap-3">
           {d.moves.map((m) => {
             const mine = get(`try:${m.id}`) === "yes"
@@ -158,7 +158,7 @@ export default function Page({ d }: { d: Data }) {
                     </div>
                   </div>
                   <Button variant={mine ? "default" : "outline"} aria-pressed={mine} className="h-11 px-4 text-base tabular-nums" onClick={() => set(`try:${m.id}`, mine ? "no" : "yes")}>
-                    {mine ? "Taken" : "Take this"}
+                    {mine ? "Picked" : "Pick this"}
                   </Button>
                 </Panel>
               </li>

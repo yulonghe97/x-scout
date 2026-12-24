@@ -234,11 +234,13 @@ async function findUser(name, end, tries = 6) {
       if (id) { ids[key] = String(id); save("ids", ids); break; }
     }
   }
-  if (!ids[key]) throw new Error(`No answer for @${name}. Check the spelling. If it is right, try again in a few minutes.`);
+  if (!ids[key]) throw none(name, end, `No answer for @${name}. Check the spelling. If it is right, try again in a few minutes.`);
   return ids[key];
 }
 
 const nick = (name) => (name.startsWith("id:") ? name : `@${name}`);
+/** When the time is over, nothing came back because nobody asked. That says nothing about the account. */
+const none = (name, end, why) => new Error(Date.now() < end ? why : `No time left for ${nick(name)}. Run the same command again: it continues.`);
 const nothing = (why) => `Nothing came back: ${why.replace(/\.$/, "")}.`;
 const at = (cursor) => (cursor ? `&cursor=${encodeURIComponent(cursor)}` : "");
 
@@ -293,7 +295,7 @@ export async function readUser(name, { days = 30, seconds = 100, saved = false }
   }
   if (!saved) save(`${name}-${days}`, s);
   if (!s.who && stop) throw new Error(stop);
-  if (!s.who) throw new Error(`No posts came back for ${nick(name)}. The account may be private or empty. If it is not, try again in a few minutes.`);
+  if (!s.who) throw none(name, end, `No posts came back for ${nick(name)}. The account may be private or empty. If it is not, try again in a few minutes.`);
 
   // Everything counts from the time of the read, so the same copy gives the same numbers later.
   const since = (d) => (p) => p.t >= s.at - d * DAY;

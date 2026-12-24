@@ -18,9 +18,9 @@
    "place": "Lisbon",
    "followers": 412,
    "quote": "Three phones, one inbox, and we still lost two orders this week. Does yours sort that out?",
-   "need": "Loses orders",
-   "why": "Wrote to you on 4 Dec and has no answer yet.",
-   "draft": "Sorry for the slow answer, Mia. Yes: every order lands in one list, and each one shows who took it. Which of the three phones gets the most orders today? I’ll set that one up with you first.",
+   "need": "Losing orders",
+   "why": "Wrote to you on 4 Dec and hasn’t heard back.",
+   "draft": "Sorry for the slow reply, Mia. Yes, it does: every order goes into one list, and you can see who took it. Which of the three phones gets the most orders? I can help you set that one up first.",
    "warm": true,
    "by": "northdesk"
   },
@@ -33,9 +33,9 @@
    "place": "Leipzig",
    "followers": 189,
    "quote": "$49 a seat for two of us? We fix bikes, we don’t run a call center.",
-   "need": "Price too high",
-   "why": "Asked about price in public. Your plan for two costs less.",
-   "draft": "Same thought here. Northdesk is $12 for the whole shop, not per seat. Do you two answer the same messages, or split them?",
+   "need": "Too expensive",
+   "why": "Your plan costs less for a team of two.",
+   "draft": "Northdesk is $12 for the whole shop, not per seat (I make it). Do you both answer the same messages, or do you split them?",
    "by": "bigdesk"
   },
   {
@@ -48,8 +48,8 @@
    "followers": 2310,
    "quote": "Great launch. Does it read Instagram messages, or only email? All my orders come from Instagram.",
    "need": "Needs Instagram",
-   "why": "Asked a question nobody answered. You support Instagram.",
-   "draft": "Ours reads Instagram and email side by side (I make Northdesk). Do your customers send photos with their orders? Those stay with the order too.",
+   "why": "Nobody has answered this question, and you support Instagram.",
+   "draft": "Northdesk does (I make it). Instagram messages and email show up side by side. Do your customers send photos with their orders? Those stay with the order too.",
    "by": "bigdesk"
   },
   {
@@ -62,8 +62,8 @@
    "followers": 954,
    "quote": "We tried it for a month. Setup took two weeks and nobody on the team could change a rule after that.",
    "need": "Setup too hard",
-   "why": "Already paid for a tool like yours and gave up.",
-   "draft": "Two weeks is a lot. With Northdesk (I make it) rules are plain sentences, so anyone on the team can change one. Which rule did you need most?",
+   "why": "Tried a tool like yours for a month and gave up on it.",
+   "draft": "In Northdesk (I make it) you write rules as plain sentences, so anyone on the team can change them. Which rule did you need the most?",
    "by": "bigdesk"
   },
   {
@@ -76,8 +76,8 @@
    "followers": 760,
    "quote": "Can I get my data out if I stop paying? Asking because last time I couldn’t.",
    "need": "Wants an export",
-   "why": "Was locked in before. An honest answer wins this one.",
-   "draft": "Fair question. On Northdesk (I make it) you can download everything as a spreadsheet at any time, on any plan. What did you lose last time?",
+   "why": "Couldn’t get their data out of the last tool and is asking before paying for another.",
+   "draft": "Yes. With Northdesk (I make it) you can download everything as a spreadsheet at any time, on any plan. What did you lose last time?",
    "by": "bigdesk"
   },
   {
@@ -90,8 +90,8 @@
    "followers": 301,
    "quote": "Cool, but do I need a laptop? I’m on a cart all day.",
    "need": "Phone only",
-   "why": "Your phone app does all of it.",
-   "draft": "No laptop needed. Northdesk (I make it) works from the phone, and you can answer with one hand. How do people order from you now, by text or by call?",
+   "why": "Your phone app does everything they need.",
+   "draft": "No, Northdesk (I make it) runs on your phone, and you can reply with one hand. How do people order from you now, by text or by phone?",
    "by": "bigdesk"
   },
   {
@@ -103,9 +103,9 @@
    "place": "Madrid",
    "followers": 5120,
    "quote": "I set this up for clients. Is there one login for all of them, or thirty?",
-   "need": "Manages many shops",
-   "why": "One yes here is thirty shops.",
-   "draft": "One login, with a switch between shops. I make Northdesk, and I’d like to see how you run thirty at once. Do you answer for them, or only set things up?",
+   "need": "Many shops",
+   "why": "Sets this up for 30 shops, so one customer could bring you 30.",
+   "draft": "One login, and you switch between the shops (I make Northdesk). Do you answer messages for your clients, or only set things up for them?",
    "by": "bigdesk"
   }
  ]

@@ -47,7 +47,7 @@ const stored = () => { try { return localStorage.getItem("theme") } catch { retu
 root.classList.toggle("dark", (stored() ?? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")) === "dark")
 
 export const copyText = (text: string, done: () => void) =>
-  navigator.clipboard.writeText(text).then(done, () => { toast.error("Copy is blocked here. Select the text instead.") })
+  navigator.clipboard.writeText(text).then(done, () => { toast.error("Copying is blocked here. Select the text instead.") })
 
 export function Header({ name, paste, sample }: About & { sample?: boolean }) {
   const [dark, setDark] = useState(root.classList.contains("dark"))
@@ -70,7 +70,7 @@ export function Header({ name, paste, sample }: About & { sample?: boolean }) {
         <DialogContent className="gap-5 p-6 sm:max-w-md">
           <DialogHeader>
             <DialogTitle className="text-xl font-semibold tracking-tight">Make your own</DialogTitle>
-            <DialogDescription className="text-base">Paste this to Claude Code, Codex or Cursor.</DialogDescription>
+            <DialogDescription className="text-base">Paste this into Claude Code, Codex, or Cursor.</DialogDescription>
           </DialogHeader>
           <p className="bg-muted rounded-lg p-4 text-base leading-relaxed break-words select-all">{paste}</p>
           <Button className="h-11 text-base" onClick={() => copyText(paste, () => { setCopied(true); setTimeout(() => setCopied(false), 2000) })}>
@@ -126,7 +126,7 @@ export const pressed = "aria-pressed:bg-foreground aria-pressed:text-background 
 
 /** A button that opens a page in a new tab. With sample data it says so and stays. */
 export const Out = ({ href, sample, children, className, variant = "outline", onClick }: { href: string; sample?: boolean; children: ReactNode; className?: string; variant?: "default" | "outline" | "ghost"; onClick?: () => void }) => (
-  <Button variant={variant} className={cn("h-11 px-4 text-base", className)} nativeButton={false} render={<a href={href} target="_blank" rel="noreferrer" />} onClick={(e) => { onClick?.(); if (sample) { e.preventDefault(); toast("This is sample data. Make your own to see real posts.") } }}>
+  <Button variant={variant} className={cn("h-11 px-4 text-base", className)} nativeButton={false} render={<a href={href} target="_blank" rel="noreferrer" />} onClick={(e) => { onClick?.(); if (sample) { e.preventDefault(); toast("This is sample data, so there’s no post to open.") } }}>
     {children}
     <ArrowUpRightIcon size={16} />
   </Button>

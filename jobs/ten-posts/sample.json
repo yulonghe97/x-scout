@@ -19,8 +19,8 @@
    "text": "This should get more attention. It's the first time I’m witnessing a flow that actually is human-readable and can drive a mini swarm to reproduce a project regardless of the model used. \n\nWe should watch this space because I like the structure.",
    "views": 30388,
    "replies": 8,
-   "why": "Thousands saw it, eight answered, and the best question is still open.",
-   "add": "Someone asks if you can change the model halfway and go on where the last agent stopped. Nobody answered. Say what has to be on disk for that to work."
+   "why": "Lots of views, few replies, and a good question that has no direct answer.",
+   "add": "Someone asked if you could swap models halfway and pick up where the last agent stopped. Explain what has to be saved to disk for that to work."
   },
   {
    "id": "2136031628590014852",
@@ -31,8 +31,8 @@
    "text": "How do you determine the optimal number of iterations in a writer-reviewer agentic workflow?\n\nOne relatively simple approach I've experimented with is tracking the number of lines modified during each iteration.\n\nIn my article writing workflow, I noticed that the first review produced the most important changes.\n\nAfter…",
    "views": 54,
    "replies": 1,
-   "why": "One hour old, and the author has answered the only reply.",
-   "add": "This one is about articles, where three reviews are enough. Say how many your code gets, and what the last one still finds."
+   "why": "Posted an hour ago, and the author replied to the only comment so far.",
+   "add": "The author stops at three review rounds for articles. Say how many your code gets and what the last one still catches."
   },
   {
    "id": "2135422459742675046",
@@ -43,8 +43,8 @@
    "text": "Code review in its current form will go to zero in 2027",
    "views": 2298,
    "replies": 10,
-   "why": "It leaves the feed tonight. The author answers people who disagree.",
-   "add": "Everyone there says “verification” and nobody says what that is. Name the three things you check before you merge what an agent wrote."
+   "why": "It drops out of the feed tonight, and the author replies to people who disagree.",
+   "add": "Several replies say “verification” without explaining it. List what you check before you merge code that an agent wrote."
   },
   {
    "id": "2135843812048351402",
@@ -55,8 +55,8 @@
    "text": "I told my Claude skills to optimize themselves for time, efficiency, and cost.\n\nAll six got faster and cheaper, and the quality scores went up too.\n\nTry it on one of yours:\n\n\"Run this skill on a real task and track the time, actions, and cost. Find what's being wasted and fix it on a copy. Then have a separate agent co…",
    "views": 7273,
    "replies": 16,
-   "why": "132 people saved it, so they will try it.",
-   "add": "Each skill is judged on the task that it was tuned on. Give one result from a task that the skill had not seen."
+   "why": "132 people saved it, probably to try it later.",
+   "add": "The skills were tested on the same tasks they were tuned on. Share a result from a task the skill hadn’t seen."
   },
   {
    "id": "2135732168496205926",
@@ -67,8 +67,8 @@
    "text": "Prediction:\n\nAI agents are going to get their own spot in the org chart.\n\nFor the longest time, an agent meant Claude or ChatGPT acting on your behalf. Now the models and the infrastructure behind agents are good enough that they run longer and longer, and they're going from a copilot to a coworker.\n\nIt doesn't need to…",
    "views": 1135,
    "replies": 16,
-   "why": "The best question in the replies has no answer.",
-   "add": "Who signs off when the agent ships something broken? Say who gets the call in your team today."
+   "why": "One reply raises a hard question, and nobody has picked it up.",
+   "add": "That reply says the hard part is who signs off when an agent ships something broken. Say who gets called on your team."
   },
   {
    "id": "2135772420405682615",
@@ -79,8 +79,8 @@
    "text": "I just had the most mind blowing cloud coding agents experience ever\n\nsome days ago I started this no man's sky type game project with a swarm of astra & claude agents, and distributed clusters of boat.dev VMs for rendering and simulation\n\nturns out boat.dev is amazing for generating yourself a project-specific cloud s…",
    "views": 2599,
    "replies": 10,
-   "why": "The author answers about 24 people a day, and this has ten replies.",
-   "add": "Every machine got the same keys. Say how you give an agent a key that it can use and can’t leak."
+   "why": "The author replies to about 24 people a day, and there are only ten replies here.",
+   "add": "Every machine in this setup got the same credentials. Explain how you give an agent a key it can use but can’t leak."
   },
   {
    "id": "2135908424059592828",
@@ -91,8 +91,8 @@
    "text": "if Anthropic were remotely serious about safety they would simply open up the entire topology of their swarm for open observation",
    "views": 871,
    "replies": 3,
-   "why": "Three replies. Yours will be read.",
-   "add": "You can’t open their agents, but you can open yours. Show the trace of one run, and the step where it went wrong."
+   "why": "With only three replies, yours will probably be read.",
+   "add": "Share the trace of one of your own agent runs and point to the step where it went wrong."
   },
   {
    "id": "2135761765891740156",
@@ -103,8 +103,8 @@
    "text": "Microsoft researchers gave a single GPT-6.3 Astra agent an empty code repository and three hours to build a complex piece of software. Just 18 minutes and 13 seconds later, 147 AI agents were working on the project.\n\nNobody decided how large the team should be. The first agent could recruit other agents, who could them…",
    "views": 30583,
    "replies": 30,
-   "why": "The author answers about 57 people a day. Someone asks how the agents were set up, and still waits.",
-   "add": "147 agents and no manager. Say what stops two of your agents from doing the same work."
+   "why": "The author replies to about 57 people a day. Someone asked about the setup and got no answer.",
+   "add": "147 agents worked on this with no central manager. Say how you stop two agents from doing the same work."
   },
   {
    "id": "2135484669701267902",
@@ -115,8 +115,8 @@
    "text": "if developers making PRs would just read what tests get generated and added to every single one of them… it’s mostly useless self consistent checks that need to be updated next time code changes\n\nor \"code so nice, we wrote it twice\"",
    "views": 182,
    "replies": 1,
-   "why": "One reply so far, and it is exactly your subject.",
-   "add": "A test that never fails proves nothing. Tell how you break the code on purpose, and see if the test notices."
+   "why": "Only one reply so far, and it’s a subject you know well.",
+   "add": "Describe how you check that a test can fail, for example by breaking the code on purpose."
   },
   {
    "id": "2135775691505623227",
@@ -127,8 +127,8 @@
    "text": "Comparing software engineers to weavers and typesetters is silly.\n\nIt’s ignoring the complexities of software engineering, mistaking knowledge work for repetitive manual labour.\n\nYes, AI can generate code at incredible speed. And yes the code works. But code is the output of a much larger engineering process.\n\nUndersta…",
    "views": 5467,
    "replies": 32,
-   "why": "The author still answers in this thread.",
-   "add": "Bring one decision from last week that your agent could not make, and say who made it."
+   "why": "The author is still replying in this thread.",
+   "add": "Give an example from last week of a decision your agent couldn’t make, and say who made it."
   }
  ]
 }

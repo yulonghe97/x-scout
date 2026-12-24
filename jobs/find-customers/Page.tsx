@@ -16,7 +16,7 @@ import { copyText, day, Hero, num, Out, Panel, pressed, Rise, RunLine, useRows, 
 
 export const about: About = {
   name: "Find customers",
-  paste: "Use https://github.com/yulonghe97/x-scout to find people on X who are unhappy with <a rival> and could be my customers. I make <one sentence>." }
+  paste: "Use https://github.com/yulonghe97/x-scout to find people on X who are unhappy with <a rival> and might become my customers. I make <one sentence>." }
 
 /** `warm` people wrote to you first. `draft` is the reply you send yourself. */
 export interface Person {
@@ -26,7 +26,7 @@ export interface Person {
 type Data = Common & { product: string; run: Run; people: Person[] }
 
 const steps = [
-  { id: "todo", name: "To write" },
+  { id: "todo", name: "To contact" },
   { id: "sent", name: "Sent" },
   { id: "talking", name: "Talking" },
   { id: "won", name: "Won" },
@@ -71,24 +71,24 @@ export default function Page({ d }: { d: Data }) {
 
   return (
     <>
-      <Hero title={left ? `${left} people to write to` : "Everyone has been written to"}>
-        Each one said something in public that {d.product} can answer. Edit the reply, send it yourself, mark it.
+      <Hero title={left ? `${left} ${left === 1 ? "person" : "people"} to contact` : "You’ve contacted everyone"}>
+        Each of them posted something {d.product} can help with. Edit the reply, send it, then mark it as sent.
       </Hero>
 
       <Rise i={1} className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
-        <ToggleGroup aria-label="Step" variant="outline" className="flex-wrap" value={[tab]} onValueChange={(v: string[]) => { if (v[0]) { setTab(v[0]); setSel(null) } }}>
+        <ToggleGroup aria-label="Status" variant="outline" className="flex-wrap" value={[tab]} onValueChange={(v: string[]) => { if (v[0]) { setTab(v[0]); setSel(null) } }}>
           {steps.map((s) => (
             <ToggleGroupItem key={s.id} value={s.id} className={cn("h-11 gap-2 px-4 text-base", pressed)}>
               {s.name} <span className="tabular-nums opacity-70">{count(s.id)}</span>
             </ToggleGroupItem>
           ))}
         </ToggleGroup>
-        <RunLine>Last run {run.at}. Read {num(run.read)} replies, added {run.added}.</RunLine>
+        <RunLine>Last run {run.at}: read {num(run.read)} replies, added {run.added} people.</RunLine>
       </Rise>
 
       <Rise i={2} className="mt-4 grid items-start gap-4 lg:grid-cols-[360px_1fr]">
         <Panel className="order-2 p-2 sm:p-2 lg:order-1">
-          {list.length === 0 && <p className="text-muted-foreground p-4 text-base">Nobody here yet.</p>}
+          {list.length === 0 && <p className="text-muted-foreground p-4 text-base">No one here yet.</p>}
           <ul>
             <AnimatePresence initial={false}>
               {list.map((x) => (
@@ -124,12 +124,12 @@ export default function Page({ d }: { d: Data }) {
                 </div>
 
                 <blockquote className="mt-5 text-2xl leading-snug font-medium tracking-tight text-pretty break-words">{p.quote}</blockquote>
-                <p className="text-muted-foreground mt-1.5 text-base">{day(p.t)}, under a post by @{p.by}</p>
+                <p className="text-muted-foreground mt-1.5 text-base">{day(p.t)}{p.by !== p.handle && `, replying to @${p.by}`}</p>
                 <p className="mt-4 text-lg text-pretty"><span className="text-hit-text font-semibold">Why them:</span> {p.why}</p>
 
                 {tab === "todo" ? <Reply key={p.id} sample={d.sample} p={p} text={edits[p.id] ?? p.draft} edit={(t) => setEdits({ ...edits, [p.id]: t })} sent={opened === p.id} onOpen={() => setOpened(p.id)} move={move} /> : (
                   <div className="mt-6 flex flex-wrap gap-2 border-t pt-5">
-                    <Out sample={d.sample} href={`https://x.com/${p.handle}/status/${p.id}`}>Open the conversation</Out>
+                    <Out sample={d.sample} href={`https://x.com/${p.handle}/status/${p.id}`}>Open on X</Out>
                     {steps.filter((s) => s.id !== tab).map((s) => (
                       <Button key={s.id} variant="ghost" className="h-11 px-4 text-base" onClick={() => move(s.id)}>{s.id === "todo" ? "Back to the list" : s.id === "skip" ? "Skip" : `Move to ${s.name.toLowerCase()}`}</Button>
                     ))}
@@ -139,7 +139,7 @@ export default function Page({ d }: { d: Data }) {
             </Panel>
           ) : (
             <Panel className="grid min-h-60 place-items-center text-center">
-              <p className="text-lg">{tab === "todo" ? "The list is done. The next run adds the next people." : "People land here when you move them."}</p>
+              <p className="text-lg">{tab === "todo" ? "That’s everyone for now. The next run will add more people." : "People you move here will show up in this list."}</p>
             </Panel>
           )}
         </div>
