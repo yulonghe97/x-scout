@@ -1,151 +1,98 @@
-# X Dashboards
+# X Scout
 
-**Paste one line about X. Get a page your team can work from.**
+**Send your agent to X to find customers, posts worth answering, and what really works.**
 
-People to answer. Posts to approve. Creators to price. No API key, no login, and nothing is ever posted for you.
+No API key and no login. It reads and thinks. You write, and you press the button.
 
-![Three pages: a week of posts that a client approves, a launch with nine people who still wait for an answer, and rivals compared by views and then by saves](docs/hero.gif)
+![One line goes in. A list of people with money on hold, ten posts to answer, and what works for an account come out.](docs/hero.gif)
 
 [简体中文](README.zh-CN.md)
 
-## Try it now
+## Start here
 
-Copy this to Claude Code, Codex, Cursor, or any agent that can run commands:
-
-```text
-Use https://github.com/yulonghe97/x-dashboards to find customers for my product. Ask me what you need.
-```
-
-That is the whole setup. Your agent reads this repo, asks up to three questions, and gives you the page. If it asks whether a command may use the network, say yes: it has to download this repo and read X.
-
-## Why a page, and not an answer in the chat
-
-You read an answer once, alone. A page keeps working:
-
-| You | Then |
-|---|---|
-| send the link to a client | They open it on a phone, with no account, and approve post by post. |
-| share the replies with a colleague | "I'll take it" shows who has which one. Nobody answers twice. |
-| leave a comment on one word | Your agent reads it, changes the page, and tells you what changed. |
-| open the same link tomorrow | New people are in it. The ones you answered are done. |
-| have real names on the page | Set a password, or let in only the people you invite. |
-
-The link comes from [Artifact Cafe](https://artifact.cafe), which we make. You don't need it. Say "as a file", and you get one `dashboard.html` that opens in any browser. What you click then stays in your browser.
-
-## Pick your job
-
-<!-- recipes:start -->
-### Find customers
-
-You don’t know who your first customers are. They already said it in public, under a rival’s launch.
+Copy this to Claude Code, Codex, Cursor, or any agent that can run commands. Fill in the two gaps:
 
 ```text
-Use https://github.com/yulonghe97/x-dashboards to find customers for my product under this post: <link to a rival’s launch>. My product: <one sentence>.
+Use https://github.com/yulonghe97/x-scout to find people on X who are unhappy with <a rival> and could be my customers. I make <one sentence>.
 ```
 
-<a href="https://artifact.cafe/a/find-customers-p9jtyl"><img src="recipes/find-customers/preview.png" alt="Find customers" width="100%"></a>
+That is the whole setup. Your agent reads this repo, asks at most three questions, and answers in the chat. If it asks to use the network, say yes.
 
-[Open the live page](https://artifact.cafe/a/find-customers-p9jtyl) · [How it decides](recipes/find-customers/RECIPE.md) · By [@yulonghe97](https://github.com/yulonghe97)
+## Four jobs, and what came back
 
-### Answer your launch
+Each one is a real run from 24 December 2026.
 
-Your launch gets hundreds of replies. The one who wants to pay waits between the jokes, and leaves.
+### 1. Find customers
+
+People complain to a company in public, and its help account answers them in public. So the replies of your rival's help account are a list of people to talk to.
 
 ```text
-Use https://github.com/yulonghe97/x-dashboards to show me who still waits for an answer under my launch: <link to your post>. My product: <one sentence>.
+Use https://github.com/yulonghe97/x-scout to find people on X who are unhappy with <a rival> and could be my customers. I make <one sentence>.
 ```
 
-<a href="https://artifact.cafe/a/answer-your-launch-9y9xrp"><img src="recipes/answer-launch/preview.png" alt="Answer your launch" width="100%"></a>
+We ran it for somebody who sells another way to take payments:
 
-[Open the live page](https://artifact.cafe/a/answer-your-launch-9y9xrp) · [How it decides](recipes/answer-launch/RECIPE.md) · By [@yulonghe97](https://github.com/yulonghe97)
+> **16 of the 56 people that @ShopifySupport answered in two weeks have money on hold.**
 
-### Approve posts
+| What hurts | People |
+|---|---:|
+| Money on hold, or payments switched off | 16 |
+| Fake shops on the platform | 16 |
+| Locked out, or the shop is closed | 10 |
+| Waits for days for an answer | 7 |
 
-Drafts go back and forth in chat, and in the end nobody can say which version is approved.
+Then come the people to write to first, each with their own words, why them, and a first line to edit. One asks if other payment companies do the same. One thinks about going back to the tool they had before. One founder has waited ten days for support, and hopes that somebody builds something new.
+
+**Works together:** web search finds the help account. The reader gets everyone it answered. Your agent reads their words and bios, and picks.
+
+[How it decides](jobs/find-customers/JOB.md) · [As a page, with invented people](https://artifact.cafe/a/find-customers-p9jtyl) · People already do this with paid tools: [1](https://x.com/chrispisarski/status/2085846429956763655), [2](https://x.com/jasonzhou1993/status/2104526470760792424)
+
+### 2. Ten posts to answer this morning
+
+Answers under other people's posts get you known. But it takes an hour of scrolling to find ten where you have something to say.
 
 ```text
-Use https://github.com/yulonghe97/x-dashboards to write next week’s posts for @handle from what works there, and make a page where my client approves each one.
+Use https://github.com/yulonghe97/x-scout to find ten posts from the last 48 hours that I should answer today. I’m @handle, and I know a lot about <subject>.
 ```
 
-<a href="https://artifact.cafe/a/approve-posts-vue7sn"><img src="recipes/approve-posts/preview.png" alt="Approve posts" width="100%"></a>
+It reads who you follow, picks 40 of them, reads what they posted in two days, and then reads the replies, to see what is still missing. This run was for somebody who makes a tool for coding agents. It took 150 posts down to ten. Three of them:
 
-[Open the live page](https://artifact.cafe/a/approve-posts-vue7sn) · [How it decides](recipes/approve-posts/RECIPE.md) · By [@yulonghe97](https://github.com/yulonghe97)
+| Post | Why now | What to add |
+|---|---|---|
+| [@Dimillian](https://x.com/Dimillian/status/2135648601242317032), 72K followers | 30,388 views, 8 replies | Someone asks if you can change the model halfway and go on where the last agent stopped. Nobody answered. Say what has to be on disk for that to work. |
+| [@pauliusztin_](https://x.com/pauliusztin_/status/2136031628590014852), 3.8K followers | One hour old, and the author answers | This one is about articles, where three reviews are enough. Say how many your code gets, and what the last one still finds. |
+| [@LandseerEnga](https://x.com/LandseerEnga/status/2135422459742675046), 3.6K followers | Leaves the feed in 7 hours | Everyone there says “verification” and nobody says what that is. Name the three things you check. |
 
-### Hear feedback
+You get the point to make, not a reply to paste. X published the code of its feed, and it [tells the reply scorer when a reply was pasted](https://github.com/xai-org/x-algorithm/blob/303c941ad2758d42e51c1224782d25782e9dcdb6/grox/core/lm/thread.py#L63). It also [drops posts after 48 hours](https://github.com/xai-org/x-algorithm/blob/303c941ad2758d42e51c1224782d25782e9dcdb6/home-mixer/params/config.rs#L42), so older ones are left out.
 
-Hundreds of replies, and the five that matter are lost between jokes and praise.
+**Works together:** the reader gets the people and their posts. Your agent finds what nobody said yet. A schedule runs it each morning, and a page keeps the list on your phone.
+
+[How it decides](jobs/ten-posts/JOB.md) · [As a page](https://artifact.cafe/a/l32w0mu73i) · People already do this by hand: [1](https://x.com/itsmarcosruiz/status/2047298062541005149), [2](https://x.com/KinGao476942/status/2112198262661017812)
+
+### 3. Posts close to the one you just published
+
+You post something. In the next hours, the right people are talking about the same thing under other posts.
 
 ```text
-Use https://github.com/yulonghe97/x-dashboards to read the replies to this post and tell me what people want: <link to a launch post>.
+Use https://github.com/yulonghe97/x-scout on the post I just published: <link>. Find up to ten posts from the last 48 hours about the same thing, where I can add something.
 ```
 
-<a href="https://artifact.cafe/a/hear-feedback-q2ucaq"><img src="recipes/hear-feedback/preview.png" alt="Hear feedback" width="100%"></a>
+For a post that says "my agent rewrote its own instructions, and I tested them on work it had not seen", a web search found 18 people who write about that. They had 63 posts in two days, and six were really close. For example, [this one](https://x.com/AlphaSignalAI/status/2135401908751978562) asks how you know that an improvement is real and not noise, and has two replies. It says six, because there were six. It does not fill the list.
 
-[Open the live page](https://artifact.cafe/a/hear-feedback-q2ucaq) · [How it decides](recipes/hear-feedback/RECIPE.md) · By [@yulonghe97](https://github.com/yulonghe97)
+**Works together:** web search finds who writes about a subject, mostly through old posts. The reader gets what those people say today.
 
-### Study an account
+[How it decides](jobs/ten-posts/JOB.md)
 
-You post every day and can’t tell what works, or why theirs does.
+### 4. Take an account apart
+
+Somebody in your field does well, and you can't say why. Or you post every day, and you can't say what works.
 
 ```text
-Use https://github.com/yulonghe97/x-dashboards to study @handle: which posts beat a normal one, what they share, and what I should copy.
+Use https://github.com/yulonghe97/x-scout to study @handle: which posts beat a normal one, what they share, and what I should copy.
 ```
-
-<a href="https://artifact.cafe/a/study-an-account-b588m4"><img src="recipes/study-account/preview.png" alt="Study an account" width="100%"></a>
-
-[Open the live page](https://artifact.cafe/a/study-an-account-b588m4) · [How it decides](recipes/study-account/RECIPE.md) · By [@yulonghe97](https://github.com/yulonghe97)
-
-### Watch rivals
-
-You hear about a rival’s launch from a customer, a week late.
-
-```text
-Use https://github.com/yulonghe97/x-dashboards to watch these rivals: @rival1 @rival2 @rival3. Show what they shipped this week and what worked.
-```
-
-<a href="https://artifact.cafe/a/watch-rivals-ymzt32"><img src="recipes/watch-rivals/preview.png" alt="Watch rivals" width="100%"></a>
-
-[Open the live page](https://artifact.cafe/a/watch-rivals-ymzt32) · [How it decides](recipes/watch-rivals/RECIPE.md) · By [@yulonghe97](https://github.com/yulonghe97)
-
-### Check creators
-
-Creators charge by followers and show you their best post. You get the normal one.
-
-```text
-Use https://github.com/yulonghe97/x-dashboards to check these creators before I pay them: @name1 @name2 @name3. Show the most I should pay for one post.
-```
-
-<a href="https://artifact.cafe/a/check-creators-ygufez"><img src="recipes/check-creators/preview.png" alt="Check creators" width="100%"></a>
-
-[Open the live page](https://artifact.cafe/a/check-creators-ygufez) · [How it decides](recipes/check-creators/RECIPE.md) · By [@yulonghe97](https://github.com/yulonghe97)
-<!-- recipes:end -->
-
-## Only want the answer?
-
-Paste a handle or a link, and nothing else:
-
-```text
-Use https://github.com/yulonghe97/x-dashboards on @Replit
-```
-
-The answer comes in the chat. This is a real one, from 24 December 2026:
 
 > **Rebuilding a paid product gets Replit 18× a normal post.**
 > 133 posts in 60 days. A normal one gets 7,730 views.
-
-```text
-   100×                         1
-
-                                 2
-    10× 4                 5       3
-          •        •   •        •  •                          •     ••
-           •              • •                     •    ••      • •   •
-     1× ••••─•──••─••───•─•••──•••••─••••─────•••••─••••••──•••─•───•─ normal
-                 •     ••      •              •   •   •  •  ••      ••
-
-   0.1×
-        2026-10-26                                          2026-12-23
-```
 
 | What the post does | Posts | The middle one |
 |---|---:|---:|
@@ -156,55 +103,107 @@ The answer comes in the chat. This is a real one, from 24 December 2026:
 | Company news | 22 | 1.0× |
 | Recaps and live streams | 30 | 0.7× |
 
-Then come three to five things to copy, each with the posts that prove it. A post link gives you what people want. Several handles give you the accounts side by side.
+Then come three to five things to copy and one to stop, each with the posts that prove it.
 
-## More lines to paste
+**Works together:** the reader measures every post against a normal one. Your agent sorts them by what they do. The reader counts, so the numbers are right.
 
-Start each one with `Use https://github.com/yulonghe97/x-dashboards to`:
+[How it decides](jobs/study-account/JOB.md) · [As a page](https://artifact.cafe/a/study-an-account-b588m4) · [Somebody did this with 60 accounts](https://x.com/HanZhang415188/status/2109608094972211302)
 
-- `prepare me for a call with @handle: what they care about this month, and three things to ask.`
-- `check every claim in this article before I share it: <link>.`
-- `save this thread to my notes as Markdown, with its images: <link>.`
-- `list the bugs people report under <link>, then open a GitHub issue for each one I pick.`
-- `tell me every Monday what @rival1 and @rival2 shipped. Keep the same link.`
+## Ten more to paste
 
-## Put it in your own tools
+**Check a creator before you pay**
 
-The reader is one file with no dependencies. It works without an agent:
-
-```sh
-npx github:yulonghe97/x-dashboards @Replit --days 60
-npx github:yulonghe97/x-dashboards https://x.com/claudeai/status/2130738235211129256 --replies --json
+```text
+Use https://github.com/yulonghe97/x-scout to check @name1 @name2 @name3 before I pay them for a post: what a normal post gets, how much is ads, which numbers look odd, and the most I should pay.
 ```
 
-`--help` lists the rest.
+**Sort the replies under your launch**
+
+```text
+Use https://github.com/yulonghe97/x-scout to read every reply under <link to my launch>. Tell me who wants to buy, who found a bug, and who still waits for an answer.
+```
+
+**Hear what a rival's customers ask for**
+
+```text
+Use https://github.com/yulonghe97/x-scout to read the replies under <link to a rival's launch>, count what people ask for, and tell me what I should build first.
+```
+
+**Write your launch post**
+
+```text
+Use https://github.com/yulonghe97/x-scout to compare these launches: <link> <link> <link>. What did the best one do that the others did not? Then write mine and its first comment. I launch <one sentence>.
+```
+
+**Find topics that work in your field**
+
+```text
+Use https://github.com/yulonghe97/x-scout to read the last 30 days of @one @two @three and give me ten topics that beat their normal posts, each with an angle that only I have. I work on <one sentence>.
+```
+
+**Fix your own account**
+
+```text
+Use https://github.com/yulonghe97/x-scout to study my account @handle: what to stop, what to do more, and three drafts for this week in my voice.
+```
+
+**Get a morning brief**
+
+```text
+Use https://github.com/yulonghe97/x-scout each morning at 8 to read what @one @two @three posted since yesterday. Tell me the five things I should know, with links.
+```
+
+**Watch rivals**
+
+```text
+Use https://github.com/yulonghe97/x-scout every Monday to tell me what @rival1 and @rival2 shipped last week, and what people complained about.
+```
+
+**Prepare a call**
+
+```text
+Use https://github.com/yulonghe97/x-scout to prepare me for a call with @handle: what they care about this month, and three questions that only somebody who reads them would ask. I am <one sentence>.
+```
+
+**Find small accounts to know**
+
+```text
+Use https://github.com/yulonghe97/x-scout to go through who @bigname follows, and find 20 people with 1,000 to 20,000 followers who post about <subject> and answer people.
+```
+
+## When it should last longer than a chat
+
+Say "as a page", and you get a link that works on your phone. Tick off the posts that you answered. Move a customer to "Talking", and your colleague sees it. Leave a comment on one word. Tomorrow your agent reads what you ticked, skipped and said, and the same link has the next ten.
+
+The link comes from [Artifact Cafe](https://artifact.cafe), which we make. You don't need it. Say "as a file", and you get one HTML file that opens in any browser.
+
+## Use the reader alone
+
+It is one file with no dependencies, and it works without an agent:
+
+```sh
+npx github:yulonghe97/x-scout @Replit --days 60            # every post against a normal one
+npx github:yulonghe97/x-scout @ShopifySupport --answered   # who it answers, and what they said
+npx github:yulonghe97/x-scout @Replit --following          # who it follows, with their bios
+npx github:yulonghe97/x-scout @one @two @three --new 48    # what they posted in two days
+npx github:yulonghe97/x-scout <post link> --replies        # the replies, and who got no answer
+```
+
+`--json` gives data, and `--help` lists the rest.
 
 ## Good to know
 
+- **It can't search X by keyword.** Your agent's web search finds the names. The reader gets what they say now.
 - **Normal is the middle post.** One hit can't hide ten that nobody saw.
-- **It says what it did not read.** X shows only a part of the replies without a login, and the free service behind this gets busy. Run the same command again, and it continues where it stopped.
-- **It can't search X.** Start from a link or a handle.
-- **It writes drafts.** You press the button on X.
+- **It says what it did not read.** X shows only some replies without a login, and the free service behind this gets busy. Run the same command again, and it continues where it stopped.
+- **It never posts, follows, or messages anyone.**
 - **Pages with real names stay yours.** Your agent asks before it publishes anything.
 
-## Keep it
+To keep it, run `npx skills add yulonghe97/x-scout`. Then say "ten posts for today" with no link to this repo.
 
-```sh
-npx skills add yulonghe97/x-dashboards
-```
+## Add a job
 
-Next time, say "who still waits for an answer under my launch?" with no link to this repo.
-
-## Make one that others can paste
-
-Did your agent build a page that you open every week? [Turn it into a recipe](CONTRIBUTING.md). It is one folder, your agent can make it, and your name goes on it. Nobody has built these yet:
-
-- **Collect praise:** the kindest replies to your launches, and one click to ask if you can quote them.
-- **Compare launches:** two launches hour by hour, and what the better one did in the first three.
-- **Prepare a call:** what the other person said this month, and what to ask.
-- **Fix bugs:** each bug that people report under your posts, how many have it, and who to tell when it works.
-
-No time to build? [Tell us what you do by hand today](https://github.com/yulonghe97/x-dashboards/issues/new?template=idea.yml).
+Do you do something with X by hand every week? [Make it a job](CONTRIBUTING.md). One line is enough, and your agent can write it. Or [tell us about it](https://github.com/yulonghe97/x-scout/issues/new?template=idea.yml).
 
 ## Thanks
 

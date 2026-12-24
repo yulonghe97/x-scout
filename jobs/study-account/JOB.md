@@ -1,15 +1,6 @@
----
-title: Study an account
-pain: You post every day and can’t tell what works, or why theirs does.
-paste: "study @handle: which posts beat a normal one, what they share, and what I should copy."
-by: yulonghe97
-demo: https://artifact.cafe/a/study-an-account-b588m4
-zh_title: 拆账号
-zh_pain: 天天发帖，却说不清什么有效，也说不清别人为什么行。
-zh_paste: "拆解 @账号：哪些帖子远超平时，有什么共同点，我该照做什么。"
----
+# Study an account
 
-Every post against a normal one, the kinds that win and the kinds that sink, and up to five moves with proof.
+For someone who posts every day and can't tell what works, or why it works for somebody else. Every post is measured against a normal one of the same account, so a big account and a small one can teach the same thing.
 
 ## Needs
 
@@ -28,11 +19,13 @@ One handle. Theirs to learn from, or your own to fix.
 
 Say what you see in the posts. Do not explain the algorithm.
 
+**Their own account:** say what to stop before what to do. A kind of post that takes an hour and sinks is worth more to know than a new idea.
+
 ## In the chat
 
-The chart and the table of the best five, the groups, then the moves. At the end, offer to write three posts with these moves in the user's own voice, and ask for their handle.
+The chart and the table of the best five, the groups, then the moves. At the end, offer to write three posts with these moves in the user's own voice, and ask for their handle. A draft holds no number, customer, or feature that the user did not give.
 
-## Write
+## The page
 
 | Field | What |
 |---|---|
@@ -41,6 +34,4 @@ The chart and the table of the best five, the groups, then the moves. At the end
 | `posts` | Every post that is not `young`. `m` is `times` from the tool, `v` views, `b` saves, `g` the group. `name` is a label of two or three words, for the best five only. |
 | `moves` | The moves, with the IDs of the posts that prove them |
 
-## Later runs
-
-Reads rows: no. Write `data.json` again and publish the same folder. Keys in the log are `try:<move ID>`. If a move is `yes`, offer three drafts that use it, in the user's own voice.
+Later: write `data.json` again and publish the same folder. Keys in the log are `try:<move ID>`. If a move is `yes`, offer three drafts that use it, in the user's own voice.

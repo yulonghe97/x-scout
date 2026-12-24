@@ -16,7 +16,7 @@ import { copyText, day, Hero, num, Out, Panel, pressed, Rise, RunLine, useRows, 
 
 export const about: About = {
   name: "Find customers",
-  paste: "Use https://github.com/yulonghe97/x-dashboards to find customers for my product under this post: <link to a rival’s launch>. My product: <one sentence>." }
+  paste: "Use https://github.com/yulonghe97/x-scout to find people on X who are unhappy with <a rival> and could be my customers. I make <one sentence>." }
 
 /** `warm` people wrote to you first. `draft` is the reply you send yourself. */
 export interface Person {

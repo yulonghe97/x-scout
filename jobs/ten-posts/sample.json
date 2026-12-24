@@ -1,0 +1,134 @@
+{
+ "on": "24 Dec 2026",
+ "demo": true,
+ "source": "Public posts, read through FxTwitter on 24 December 2026 and chosen by an agent for someone who makes a tool for coding agents.",
+ "run": {
+  "at": "24 Dec 2026, 18:16",
+  "t": 1798107364,
+  "read": 150,
+  "added": 10,
+  "accounts": 40
+ },
+ "picks": [
+  {
+   "id": "2135648601242317032",
+   "t": 1798013279,
+   "handle": "Dimillian",
+   "name": "Thomas Ricouard",
+   "followers": 71846,
+   "text": "This should get more attention. It's the first time I’m witnessing a flow that actually is human-readable and can drive a mini swarm to reproduce a project regardless of the model used. \n\nWe should watch this space because I like the structure.",
+   "views": 30388,
+   "replies": 8,
+   "why": "Thousands saw it, eight answered, and the best question is still open.",
+   "add": "Someone asks if you can change the model halfway and go on where the last agent stopped. Nobody answered. Say what has to be on disk for that to work."
+  },
+  {
+   "id": "2136031628590014852",
+   "t": 1798104600,
+   "handle": "pauliusztin_",
+   "name": "Paul Iusztin",
+   "followers": 3817,
+   "text": "How do you determine the optimal number of iterations in a writer-reviewer agentic workflow?\n\nOne relatively simple approach I've experimented with is tracking the number of lines modified during each iteration.\n\nIn my article writing workflow, I noticed that the first review produced the most important changes.\n\nAfter…",
+   "views": 54,
+   "replies": 1,
+   "why": "One hour old, and the author has answered the only reply.",
+   "add": "This one is about articles, where three reviews are enough. Say how many your code gets, and what the last one still finds."
+  },
+  {
+   "id": "2135422459742675046",
+   "t": 1797959363,
+   "handle": "LandseerEnga",
+   "name": "Landseer Enga",
+   "followers": 3555,
+   "text": "Code review in its current form will go to zero in 2027",
+   "views": 2298,
+   "replies": 10,
+   "why": "It leaves the feed tonight. The author answers people who disagree.",
+   "add": "Everyone there says “verification” and nobody says what that is. Name the three things you check before you merge what an agent wrote."
+  },
+  {
+   "id": "2135843812048351402",
+   "t": 1798059821,
+   "handle": "nateherk",
+   "name": "Nate Herk",
+   "followers": 39531,
+   "text": "I told my Claude skills to optimize themselves for time, efficiency, and cost.\n\nAll six got faster and cheaper, and the quality scores went up too.\n\nTry it on one of yours:\n\n\"Run this skill on a real task and track the time, actions, and cost. Find what's being wasted and fix it on a copy. Then have a separate agent co…",
+   "views": 7273,
+   "replies": 16,
+   "why": "132 people saved it, so they will try it.",
+   "add": "Each skill is judged on the task that it was tuned on. Give one result from a task that the skill had not seen."
+  },
+  {
+   "id": "2135732168496205926",
+   "t": 1798033203,
+   "handle": "adisingh",
+   "name": "Adi Singh",
+   "followers": 8018,
+   "text": "Prediction:\n\nAI agents are going to get their own spot in the org chart.\n\nFor the longest time, an agent meant Claude or ChatGPT acting on your behalf. Now the models and the infrastructure behind agents are good enough that they run longer and longer, and they're going from a copilot to a coworker.\n\nIt doesn't need to…",
+   "views": 1135,
+   "replies": 16,
+   "why": "The best question in the replies has no answer.",
+   "add": "Who signs off when the agent ships something broken? Say who gets the call in your team today."
+  },
+  {
+   "id": "2135772420405682615",
+   "t": 1798042800,
+   "handle": "AniC_dev",
+   "name": "Anicet",
+   "followers": 14871,
+   "text": "I just had the most mind blowing cloud coding agents experience ever\n\nsome days ago I started this no man's sky type game project with a swarm of astra & claude agents, and distributed clusters of boat.dev VMs for rendering and simulation\n\nturns out boat.dev is amazing for generating yourself a project-specific cloud s…",
+   "views": 2599,
+   "replies": 10,
+   "why": "The author answers about 24 people a day, and this has ten replies.",
+   "add": "Every machine got the same keys. Say how you give an agent a key that it can use and can’t leak."
+  },
+  {
+   "id": "2135908424059592828",
+   "t": 1798075226,
+   "handle": "irl_danB",
+   "name": "dan",
+   "followers": 7452,
+   "text": "if Anthropic were remotely serious about safety they would simply open up the entire topology of their swarm for open observation",
+   "views": 871,
+   "replies": 3,
+   "why": "Three replies. Yours will be read.",
+   "add": "You can’t open their agents, but you can open yours. Show the trace of one run, and the step where it went wrong."
+  },
+  {
+   "id": "2135761765891740156",
+   "t": 1798040260,
+   "handle": "mark_k",
+   "name": "Mark Kretschmann",
+   "followers": 72829,
+   "text": "Microsoft researchers gave a single GPT-6.3 Astra agent an empty code repository and three hours to build a complex piece of software. Just 18 minutes and 13 seconds later, 147 AI agents were working on the project.\n\nNobody decided how large the team should be. The first agent could recruit other agents, who could them…",
+   "views": 30583,
+   "replies": 30,
+   "why": "The author answers about 57 people a day. Someone asks how the agents were set up, and still waits.",
+   "add": "147 agents and no manager. Say what stops two of your agents from doing the same work."
+  },
+  {
+   "id": "2135484669701267902",
+   "t": 1797974195,
+   "handle": "marccampbell",
+   "name": "Marc Campbell",
+   "followers": 1194,
+   "text": "if developers making PRs would just read what tests get generated and added to every single one of them… it’s mostly useless self consistent checks that need to be updated next time code changes\n\nor \"code so nice, we wrote it twice\"",
+   "views": 182,
+   "replies": 1,
+   "why": "One reply so far, and it is exactly your subject.",
+   "add": "A test that never fails proves nothing. Tell how you break the code on purpose, and see if the test notices."
+  },
+  {
+   "id": "2135775691505623227",
+   "t": 1798043580,
+   "handle": "johncrickett",
+   "name": "John Crickett",
+   "followers": 17217,
+   "text": "Comparing software engineers to weavers and typesetters is silly.\n\nIt’s ignoring the complexities of software engineering, mistaking knowledge work for repetitive manual labour.\n\nYes, AI can generate code at incredible speed. And yes the code works. But code is the output of a much larger engineering process.\n\nUndersta…",
+   "views": 5467,
+   "replies": 32,
+   "why": "The author still answers in this thread.",
+   "add": "Bring one decision from last week that your agent could not make, and say who made it."
+  }
+ ]
+}

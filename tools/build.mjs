@@ -19,7 +19,7 @@ const hash = createHash("sha256");
 for (const f of readdirSync(source, { recursive: true, withFileTypes: true }).filter((f) => f.isFile()).map((f) => join(f.parentPath, f.name)).sort()) hash.update(readFileSync(f));
 const id = hash.digest("hex").slice(0, 10);
 const uid = userInfo().uid;
-const caches = [join(process.env.XDG_CACHE_HOME ?? join(homedir(), ".cache"), "x-dashboards"), join(tmpdir(), `x-dashboards-${uid}`)];
+const caches = [join(process.env.XDG_CACHE_HOME ?? join(homedir(), ".cache"), "x-scout"), join(tmpdir(), `x-scout-pages-${uid}`)];
 // The temporary folder can be shared. Code that another person put there must not run.
 const mine = (p) => uid < 0 || statSync(p).uid === uid;
 let local = caches.map((c) => join(c, id)).find((p) => existsSync(p) && mine(p) && mine(dirname(p)));

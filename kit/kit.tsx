@@ -1,4 +1,4 @@
-// The shared parts of every dashboard. A recipe adds one Page.tsx on top of them.
+// The shared parts of every page. A job adds one Page.tsx on top of them.
 import type { ReactNode } from "react"
 import { useState } from "react"
 import { useCafeData } from "@artifact-cafe/app"
@@ -86,7 +86,7 @@ export function Header({ name, paste, sample }: About & { sample?: boolean }) {
 export const Footer = ({ on, source, paste }: Common & Pick<About, "paste">) => (
   <footer className="text-muted-foreground mx-auto flex max-w-6xl flex-wrap justify-between gap-x-8 gap-y-2 px-5 pb-16 text-sm">
     <p className="max-w-2xl text-pretty">{source} Updated {on}.</p>
-    {paste && <a className="hover:text-foreground underline underline-offset-4" href="https://github.com/yulonghe97/x-dashboards" target="_blank" rel="noreferrer">Made with x-dashboards</a>}
+    {paste && <a className="hover:text-foreground underline underline-offset-4" href="https://github.com/yulonghe97/x-scout" target="_blank" rel="noreferrer">Made with x-scout</a>}
   </footer>
 )
 

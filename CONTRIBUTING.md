@@ -1,56 +1,47 @@
-# Add a recipe
+# Add a job
 
-A recipe is one job with X data, in one folder. Your agent can make it for you. Paste this in the folder of a page you like:
+A job is something that people do for work, done with X data and an agent. Your agent can write it. Paste this after a run that helped you:
 
 ```text
-Turn this page into a recipe for https://github.com/yulonghe97/x-dashboards. Follow CONTRIBUTING.md, take my data out, and open a pull request.
+Turn what we just did into a job for https://github.com/yulonghe97/x-scout. Follow CONTRIBUTING.md, take my data out, and open a pull request.
 ```
 
-## What goes in
+## What makes one good
+
+- **Somebody does it by hand today.** Link to them, or say how you did it before. "A dashboard of my mentions" is not a job. "Find who asked for a price and got no answer" is.
+- **It ends in an action.** Someone writes, approves, picks, or fixes something.
+- **It needs more than the reader.** The reader brings posts. The job adds a web search, a judgement, a tool, or a schedule.
+- **It holds judgement.** What to leave out, what "good" means, what the numbers can't tell. The steps are the easy part.
+- **You ran it on real accounts.** Say how much it read, and what came back.
+
+## Small: one line
+
+Add a row to the second table in [SKILL.md](SKILL.md), and the line that people paste to "Ten more" in both READMEs. If you don't write Chinese, leave the English line there. This is enough for most ideas.
+
+## Bigger: a folder
 
 ```text
-recipes/<verb>-<thing>/
-  RECIPE.md      what it needs, how to get the data, how to judge it
+jobs/<verb>-<thing>/
+  JOB.md         what it needs, where to look, how to judge, what a good answer is
+```
+
+Copy the closest `JOB.md` and change it. Link it from SKILL.md and from both READMEs.
+
+A page is optional. Add one when somebody else must act on the answer, or when people work through it for days. Then these three files go beside `JOB.md`, and [references/page.md](references/page.md) says how to build it:
+
+```text
   Page.tsx       the page, built from kit/
   sample.json    data that shows it at its best
   preview.png    the first screen, 1280 × 800, in the light theme
 ```
 
-Copy the closest folder in `recipes/` and change it. `RECIPE.md` starts with these fields:
-
-| Field | What |
-|---|---|
-| `title` | A verb and a thing, at most 24 characters |
-| `pain` | One sentence that a person with the problem would say |
-| `paste` | What people paste. The READMEs put "Use https://github.com/yulonghe97/x-dashboards to " before it. `about.paste` in `Page.tsx` is the two together. |
-| `by` | Your GitHub name |
-| `demo` | A live page, if you have one. Leave it out if you don't. |
-| `zh_title`, `zh_pain`, `zh_paste` | The same three in Chinese. Without them, the Chinese README shows English. |
-
-## What makes one good
-
-- **It ends in an action.** Someone answers, approves, picks, or fixes something. A page to look at is not enough.
-- **It looks like its job.** A launch is a line of time, a week of posts is a board. If your page looks like one that is already here, change that one instead.
-- **`paste` works by itself.** Someone who has never seen this repo pastes it and gets the page.
-- **`RECIPE.md` holds judgement.** What to leave out, what "good" means, what the numbers cannot tell. The steps are the easy part.
-
 ## Rules
 
-- No private data. Use invented people, or public posts by companies. If anything is invented or changed, set `"sample": true` and say so in `source`. Links then stay on the page.
-- A page shows `data.json` and what people click. It cannot call other sites.
-- No new packages and no script files. Put a short command or a query in `RECIPE.md`, and say in words what your script did. If that is not enough, open an issue first.
+- No private data. Use invented people, or public posts by companies and by people who post for their work. If anything is invented or changed, set `"sample": true` and say so in `source`.
+- A page shows `data.json` and what people click. It can't call other sites. No new packages.
 - Nothing that spams, scrapes behind a login, or profiles private people.
+- `node tools/check.mjs --build` passes.
 
-## Before you open the pull request
+## Only an idea?
 
-```sh
-node tools/check.mjs --write --build
-```
-
-It checks the folder, updates the lists in the READMEs, and builds every page. Then build your own page once more, click everything, and take `preview.png`: `references/new.md` has the commands, under "Before you show it".
-
-If your idea is on the list "Nobody has built these yet" in the READMEs, take it off. Send one recipe in each pull request, with the picture in its description.
-
-## No time to build it?
-
-[Ask for a page](https://github.com/yulonghe97/x-dashboards/issues/new?template=idea.yml). Say what you do by hand today.
+[Tell us what you do by hand today](https://github.com/yulonghe97/x-scout/issues/new?template=idea.yml).

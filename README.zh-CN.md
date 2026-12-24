@@ -1,213 +1,212 @@
-# X Dashboards
+# X Scout
 
-**贴一句话，拿到一个团队能直接干活的页面。**
+**派你的 agent 去 X 上找客户、找值得回的帖子、搞清楚什么内容真的有效。**
 
-该回谁、哪条能发、这个 KOL 值多少钱。不用 API key，不用登录 X，也绝不会替你发任何东西。
+不用 API key，不用登录。它负责读和想，你来写，发送键由你按。
 
-![三个页面：客户逐条审批的一周帖子、发布后还在等回答的九个人、按浏览和收藏对比的几个竞品](docs/hero.gif)
+![粘贴一句话，得到：钱被扣住的 16 个人、今天该回的十条帖子、一个账号里真正有效的内容](docs/hero.zh-CN.gif)
 
 [English](README.md)
 
-## 现在就试
+## 从这里开始
 
-把这句话贴给 Claude Code、Codex、Cursor，或任何能跑命令的 agent：
-
-```text
-用 https://github.com/yulonghe97/x-dashboards 帮我的产品找客户。缺什么就问我。
-```
-
-就这一步。agent 会自己读这个 repo，最多问你三个问题，然后把页面给你。如果它问命令能不能联网，点同意：它要下载这个 repo，还要读 X。
-
-## 为什么要页面，聊天里回答不就行了
-
-聊天里的回答，你一个人看，看一次就沉了。页面会接着干活：
-
-| 你 | 然后 |
-|---|---|
-| 把链接发给客户 | 客户用手机打开，不用注册，逐条点通过 |
-| 和同事一起回评论 | 点一下“我来”，谁在回谁一清二楚，不会撞车 |
-| 在某个词上留一条评论 | agent 会读到，改好页面，再告诉你改了什么 |
-| 明天打开同一个链接 | 新的人已经加进来，回过的人已经归档 |
-| 页面上有真人名字 | 设个密码，或者只让你邀请的人看 |
-
-链接来自我们自己做的 [Artifact Cafe](https://artifact.cafe)。不用它也行：跟 agent 说“给我一个文件”，就会拿到一个 `dashboard.html`，任何浏览器都能打开，只是点过的记录只留在你自己的浏览器里。
-
-## 你想做哪件事
-
-<!-- recipes:start -->
-### 抢客户
-
-不知道第一批客户在哪。其实他们已经在竞品的发布帖下面说出来了。
+把这句话粘贴给 Claude Code、Codex、Cursor，或者任何能运行命令的 agent，填上两个空：
 
 ```text
-用 https://github.com/yulonghe97/x-dashboards 在这条帖子下帮我找客户：<竞品发布帖链接>。我的产品：<一句话介绍>。
+用 https://github.com/yulonghe97/x-scout 在 X 上找对 <某个竞品> 不满、可能成为我客户的人。我做的是 <一句话介绍>。
 ```
 
-<a href="https://artifact.cafe/a/find-customers-p9jtyl"><img src="recipes/find-customers/preview.png" alt="抢客户" width="100%"></a>
+不用装别的。你的 agent 会读这个仓库，最多问三个问题，然后直接在对话里给结果。它问能不能联网时，选可以。
 
-[在线看](https://artifact.cafe/a/find-customers-p9jtyl) · [做法](recipes/find-customers/RECIPE.md) · 作者 [@yulonghe97](https://github.com/yulonghe97)
+## 四件事，和真实跑出来的结果
 
-### 接住发布
+下面都是 2026 年 12 月 24 日真实跑的。
 
-发布帖下面几百条回复。想付钱的那个人夹在玩笑中间，没等到回答就走了。
+### 1. 找客户
+
+用户会公开抱怨一家公司，这家公司的客服账号也会公开回复。所以竞品客服的回复列表，就是一份你该去聊的人的名单。
 
 ```text
-用 https://github.com/yulonghe97/x-dashboards 看看我的发布帖下面还有谁在等回答：<你的帖子链接>。我的产品：<一句话介绍>。
+用 https://github.com/yulonghe97/x-scout 在 X 上找对 <某个竞品> 不满、可能成为我客户的人。我做的是 <一句话介绍>。
 ```
 
-<a href="https://artifact.cafe/a/answer-your-launch-9y9xrp"><img src="recipes/answer-launch/preview.png" alt="接住发布" width="100%"></a>
+我们替"做收款工具的人"跑了一次：
 
-[在线看](https://artifact.cafe/a/answer-your-launch-9y9xrp) · [做法](recipes/answer-launch/RECIPE.md) · 作者 [@yulonghe97](https://github.com/yulonghe97)
+> **@ShopifySupport 两周里回复了 56 个人，其中 16 个人的钱被扣住了。**
 
-### 审稿
+| 他们在烦什么 | 人数 |
+|---|---:|
+| 钱被扣住，或收款被关 | 16 |
+| 平台上有假店 | 16 |
+| 登不进去，或店被封 | 10 |
+| 等了好几天没人回 | 7 |
 
-稿子在聊天里来回改，最后没人说得清哪一版才是定稿。
+接着是最该先联系的人：原话、为什么是他们、一句可以改的开场白。有人在问别的收款公司是不是也这样；有人在考虑换回以前的工具；有位创始人等客服等了十天，说就盼着有人做个新的出来。
+
+**怎么配合：** 搜索找到客服账号，读取器拿到它回复过的所有人，agent 读原话和简介，再挑人。
+
+[判断标准](jobs/find-customers/JOB.md) · [做成页面的样子（人物是虚构的）](https://artifact.cafe/a/find-customers-p9jtyl) · 已经有人在用付费工具做这件事：[1](https://x.com/chrispisarski/status/2085846429956763655)、[2](https://x.com/jasonzhou1993/status/2104526470760792424)
+
+### 2. 今天早上该回的十条帖子
+
+在别人的帖子下面好好回复，能让人认识你。难的是刷一个小时，才找到十条你真有话可说的。
 
 ```text
-用 https://github.com/yulonghe97/x-dashboards 按 @账号 里真正有效的内容写下周的帖子，再做一个页面，让客户逐条通过。
+用 https://github.com/yulonghe97/x-scout 从最近 48 小时里找十条我今天该回的帖子。我是 @账号，我最懂 <某个主题>。
 ```
 
-<a href="https://artifact.cafe/a/approve-posts-vue7sn"><img src="recipes/approve-posts/preview.png" alt="审稿" width="100%"></a>
+它先看你关注了谁，从中挑 40 个人，读他们这两天发的帖子，再去读下面的回复，看还缺什么没人说。这次是替"给编程 agent 做工具的人"跑的，从 150 条里挑出十条。其中三条：
 
-[在线看](https://artifact.cafe/a/approve-posts-vue7sn) · [做法](recipes/approve-posts/RECIPE.md) · 作者 [@yulonghe97](https://github.com/yulonghe97)
+| 帖子 | 为什么是现在 | 该补充什么 |
+|---|---|---|
+| [@Dimillian](https://x.com/Dimillian/status/2135648601242317032)，7.2 万粉 | 30,388 次浏览，只有 8 条回复 | 有人问能不能中途换模型、接着上一个 agent 停下的地方继续。没人回答。说说要在磁盘上留下什么才做得到。 |
+| [@pauliusztin_](https://x.com/pauliusztin_/status/2136031628590014852)，3,800 粉 | 刚发一小时，作者会回复 | 这条讲的是写文章，审三轮就够。说说你的代码要审几轮，最后一轮还能查出什么。 |
+| [@LandseerEnga](https://x.com/LandseerEnga/status/2135422459742675046)，3,600 粉 | 7 小时后就掉出推荐 | 大家都在说"验证"，没人说到底验证什么。写出你合并前必查的三样。 |
 
-### 听反馈
+它给的是该说的点，不是让你粘贴的回复。X 公开了推荐算法的代码，里面会[告诉回复评分模型：这条回复是不是粘贴的](https://github.com/xai-org/x-algorithm/blob/303c941ad2758d42e51c1224782d25782e9dcdb6/grox/core/lm/thread.py#L63)。代码里还写着[帖子超过 48 小时就不再推荐](https://github.com/xai-org/x-algorithm/blob/303c941ad2758d42e51c1224782d25782e9dcdb6/home-mixer/params/config.rs#L42)，所以更旧的不会出现在名单里。
 
-几百条回复，真正有用的五条淹没在玩笑和夸奖里。
+**怎么配合：** 读取器拿到人和帖子，agent 找出还没人说的话。定时任务每天早上跑一次，页面让你在手机上一条条处理。
+
+[判断标准](jobs/ten-posts/JOB.md) · [做成页面的样子](https://artifact.cafe/a/l32w0mu73i) · 已经有人在手动做这件事：[1](https://x.com/itsmarcosruiz/status/2047298062541005149)、[2](https://x.com/KinGao476942/status/2112198262661017812)
+
+### 3. 和你刚发的帖子最相关的几条
+
+你刚发完一条帖子。接下来几个小时，对的人正在别的帖子下面聊同一件事。
 
 ```text
-用 https://github.com/yulonghe97/x-dashboards 读这条帖子的回复，告诉我大家想要什么：<发布帖链接>。
+用 https://github.com/yulonghe97/x-scout 看我刚发的帖子：<链接>。找出最近 48 小时里在聊同一件事、我又能补充点什么的帖子，最多十条。
 ```
 
-<a href="https://artifact.cafe/a/hear-feedback-q2ucaq"><img src="recipes/hear-feedback/preview.png" alt="听反馈" width="100%"></a>
+我们拿这样一条帖子试过："我的 agent 改写了自己的说明，我拿它没见过的任务做了测试。"搜索找到 18 个常写这个话题的人，他们两天里发了 63 条，真正相关的有六条。比如[这一条](https://x.com/AlphaSignalAI/status/2135401908751978562)在问：怎么知道是真的变好了，而不是碰巧？下面只有两条回复。只有六条，它就说六条，不会硬凑。
 
-[在线看](https://artifact.cafe/a/hear-feedback-q2ucaq) · [做法](recipes/hear-feedback/RECIPE.md) · 作者 [@yulonghe97](https://github.com/yulonghe97)
+**怎么配合：** 搜索找到谁在写这个话题（搜到的多半是旧帖），读取器拿到这些人今天在说什么。
 
-### 拆账号
+[判断标准](jobs/ten-posts/JOB.md)
 
-天天发帖，却说不清什么有效，也说不清别人为什么行。
+### 4. 拆解一个账号
+
+同行有人做得很好，你说不清为什么。或者你自己天天发，说不清什么有效。
 
 ```text
-用 https://github.com/yulonghe97/x-dashboards 拆解 @账号：哪些帖子远超平时，有什么共同点，我该照做什么。
+用 https://github.com/yulonghe97/x-scout 拆解 @账号：哪些帖子远超平时，有什么共同点，我该照做什么。
 ```
 
-<a href="https://artifact.cafe/a/study-an-account-b588m4"><img src="recipes/study-account/preview.png" alt="拆账号" width="100%"></a>
+> **Replit 只要重做一个付费产品，浏览量就是平时的 18 倍。**
+> 60 天 133 条帖子，平时一条 7,730 次浏览。
 
-[在线看](https://artifact.cafe/a/study-an-account-b588m4) · [做法](recipes/study-account/RECIPE.md) · 作者 [@yulonghe97](https://github.com/yulonghe97)
-
-### 盯竞品
-
-竞品发布了新东西，你一周后才从客户嘴里听说。
-
-```text
-用 https://github.com/yulonghe97/x-dashboards 盯住这几个竞品：@rival1 @rival2 @rival3。告诉我这周发了什么、什么有效。
-```
-
-<a href="https://artifact.cafe/a/watch-rivals-ymzt32"><img src="recipes/watch-rivals/preview.png" alt="盯竞品" width="100%"></a>
-
-[在线看](https://artifact.cafe/a/watch-rivals-ymzt32) · [做法](recipes/watch-rivals/RECIPE.md) · 作者 [@yulonghe97](https://github.com/yulonghe97)
-
-### KOL 验货
-
-KOL 按粉丝数报价，给你看的是最好的一条，你买到的是普通的一条。
-
-```text
-用 https://github.com/yulonghe97/x-dashboards 付钱之前先帮我查这几个 KOL：@name1 @name2 @name3。算出一条帖子最多值多少钱。
-```
-
-<a href="https://artifact.cafe/a/check-creators-ygufez"><img src="recipes/check-creators/preview.png" alt="KOL 验货" width="100%"></a>
-
-[在线看](https://artifact.cafe/a/check-creators-ygufez) · [做法](recipes/check-creators/RECIPE.md) · 作者 [@yulonghe97](https://github.com/yulonghe97)
-<!-- recipes:end -->
-
-## 只想要答案？
-
-只贴一个账号或一条链接就行：
-
-```text
-用 https://github.com/yulonghe97/x-dashboards 看看 @Replit
-```
-
-答案直接写在聊天里。下面是 2026 年 12 月 24 日的真实结果：
-
-> **Replit 只要“自己重做一个收费产品”，浏览就是平时的 18 倍。**
-> 60 天发了 133 条，普通一条 7,730 次浏览。
-
-```text
-   100×                         1
-
-                                 2
-    10× 4                 5       3
-          •        •   •        •  •                          •     ••
-           •              • •                     •    ••      • •   •
-     1× ••••─•──••─••───•─•••──•••••─••••─────•••••─••••••──•••─•───•─ normal
-                 •     ••      •              •   •   •  •  ••      ••
-
-   0.1×
-        2026-10-26                                          2026-12-23
-```
-
-| 这条帖子在做什么 | 条数 | 中间那条 |
+| 这条帖子在做什么 | 条数 | 中间那条的表现 |
 |---|---:|---:|
-| 重做一个收费产品 | 4 | **18×** |
+| 重做一个付费产品 | 4 | **18×** |
 | 讲自己相信什么 | 11 | 1.1× |
 | 发布功能 | 45 | 1.1× |
 | 讲客户的故事 | 16 | 1.0× |
 | 公司新闻 | 22 | 1.0× |
-| 周报和直播 | 30 | 0.7× |
+| 回顾和直播 | 30 | 0.7× |
 
-后面还有三到五个可以照做的动作，每个都附上能证明它的帖子。贴一条帖子的链接，得到的是大家想要什么；贴几个账号，得到的是并排对比。
+接着是三到五件可以照做的事，和一件该停的事，每一条都附上能证明它的帖子。
 
-## 还可以这样贴
+**怎么配合：** 读取器拿每条帖子和平时比，agent 按"这条帖子在做什么"分类，再由读取器计数，所以数字不会错。
 
-每句前面都加上 `用 https://github.com/yulonghe97/x-dashboards`：
+[判断标准](jobs/study-account/JOB.md) · [做成页面的样子](https://artifact.cafe/a/study-an-account-b588m4) · [有人拿 60 个账号做过这件事](https://x.com/HanZhang415188/status/2109608094972211302)
 
-- `帮我准备和 @账号 的会：他们这个月在关心什么，我可以问哪三个问题。`
-- `转发之前，逐条核实这篇文章里的说法：<链接>。`
-- `把这个 thread 连图一起存进我的笔记，用 Markdown：<链接>。`
-- `列出大家在 <链接> 下面报的 bug，我挑好之后逐个开 GitHub issue。`
-- `每周一告诉我 @竞品1 和 @竞品2 发布了什么，一直用同一个链接。`
+## 再给你十句，粘贴就能用
 
-## 接进你自己的工具
+**付钱之前，先查一查这个博主**
 
-读 X 的部分只有一个文件，没有依赖，不用 agent 也能跑：
-
-```sh
-npx github:yulonghe97/x-dashboards @Replit --days 60
-npx github:yulonghe97/x-dashboards https://x.com/claudeai/status/2130738235211129256 --replies --json
+```text
+用 https://github.com/yulonghe97/x-scout 帮我在付费合作前查一下 @博主1 @博主2 @博主3：平时一条帖子有多少浏览，广告占多少，哪些数字不对劲，一条最多该付多少钱。
 ```
 
-其余参数看 `--help`。
+**整理发布帖下面的回复**
 
-## 先说清楚
-
-- **“平时”指排在中间的那条。** 一条爆款盖不住十条没人看的。
-- **没读到的会直说。** 不登录的话，X 只给看一部分回复；背后的免费服务忙起来也会中断。同一条命令再跑一次，就会接着上次读。
-- **不能搜 X。** 从一条链接或一个账号开始。
-- **只写草稿。** 发不发，你自己在 X 上点。
-- **有真人名字的页面归你管。** 发布任何东西之前，agent 都会先问你。
-
-## 装下来，以后直接说
-
-```sh
-npx skills add yulonghe97/x-dashboards
+```text
+用 https://github.com/yulonghe97/x-scout 读完 <我的发布帖链接> 下面的每条回复。告诉我谁想买，谁遇到了 bug，谁还在等回答。
 ```
 
-下次说一句“我的发布帖下面还有谁在等回答”就够了，不用再贴这个 repo。
+**听听竞品的用户想要什么**
 
-## 做一个别人也能直接贴的
+```text
+用 https://github.com/yulonghe97/x-scout 读 <竞品发布帖链接> 下面的回复，数一数大家在要什么，告诉我该先做哪个。
+```
 
-agent 帮你做的页面，你每周都会打开？[把它变成 recipe](CONTRIBUTING.md)。只要一个文件夹，agent 就能做，署你的名字。这几个还没人做：
+**写发布帖**
 
-- **收集好评：** 发布帖下面最真心的几条夸奖，点一下就能问对方能不能引用。
-- **对比两次发布：** 逐小时比，看更好的那次在头三个小时做了什么。
-- **准备一场会：** 对方这个月说了什么，你该问什么。
-- **修 bug：** 大家在帖子下面报的每个 bug、几个人遇到、修好后该告诉谁。
+```text
+用 https://github.com/yulonghe97/x-scout 对比这几条发布帖：<链接> <链接> <链接>。最好的那条做了什么别人没做的？然后帮我写我的发布帖和第一条评论。我要发布的是 <一句话介绍>。
+```
 
-没空做？[告诉我们你现在手动在做什么](https://github.com/yulonghe97/x-dashboards/issues/new?template=idea.yml)。
+**找你这个领域里有效的选题**
+
+```text
+用 https://github.com/yulonghe97/x-scout 读 @账号1 @账号2 @账号3 最近 30 天的帖子，给我十个远超他们平时表现的选题，每个都配一个只有我能写的角度。我做的是 <一句话介绍>。
+```
+
+**改进自己的账号**
+
+```text
+用 https://github.com/yulonghe97/x-scout 看看我的账号 @账号：该停什么，该多做什么，再用我的口吻写三条这周能发的草稿。
+```
+
+**每天早上的简报**
+
+```text
+用 https://github.com/yulonghe97/x-scout 每天早上 8 点读 @账号1 @账号2 @账号3 从昨天到现在发了什么，告诉我五件该知道的事，附上链接。
+```
+
+**盯竞品**
+
+```text
+用 https://github.com/yulonghe97/x-scout 每周一告诉我 @竞品1 和 @竞品2 上周发布了什么，用户在抱怨什么。
+```
+
+**开会前做功课**
+
+```text
+用 https://github.com/yulonghe97/x-scout 帮我准备和 @对方账号 的通话：这个月在关心什么，以及三个只有认真读过他们帖子的人才问得出来的问题。我是 <一句话介绍>。
+```
+
+**找值得认识的小账号**
+
+```text
+用 https://github.com/yulonghe97/x-scout 看看 @大账号 关注了谁，从里面找 20 个粉丝在 1,000 到 20,000、常写 <某个主题>、又会回复别人的人。
+```
+
+## 不想用完就丢在聊天记录里
+
+说一句"做成页面"，你会拿到一个手机上就能用的链接。回完一条打个勾；把一个客户挪到"正在聊"，同事也能看到；哪个词不对，直接在上面评论。明天 agent 会先看你勾了什么、跳过了什么、说了什么，再把新的十条放进同一个链接。
+
+这个链接由 [Artifact Cafe](https://artifact.cafe) 提供，是我们做的。不用它也行：说"做成文件"，你会得到一个 HTML 文件，任何浏览器都能打开。
+
+## 只用读取器
+
+它只有一个文件，没有依赖，不用 agent 也能跑：
+
+```sh
+npx github:yulonghe97/x-scout @Replit --days 60            # 每条帖子和平时比
+npx github:yulonghe97/x-scout @ShopifySupport --answered   # 它在回复谁，对方说了什么
+npx github:yulonghe97/x-scout @Replit --following          # 它关注了谁，附简介
+npx github:yulonghe97/x-scout @one @two @three --new 48    # 这些人两天里发了什么
+npx github:yulonghe97/x-scout <帖子链接> --replies          # 所有回复，以及谁没等到回答
+```
+
+加 `--json` 输出数据，其余选项见 `--help`。
+
+## 需要知道的
+
+- **它不能按关键词搜索 X。** 名字靠 agent 的搜索去找，读取器负责看这些人现在在说什么。
+- **"平时"指排在正中间的那条帖子。** 一条爆款遮不住十条没人看的。
+- **没读到的，它会直说。** 不登录时，X 只展示一部分回复；背后的免费服务有时也会忙。同一条命令再跑一次，会接着上次的位置继续。
+- **它不会替你发帖、关注或私信任何人。**
+- **有真实姓名的页面只归你。** 发布之前，agent 会先问你。
+
+想留着用，运行 `npx skills add yulonghe97/x-scout`。以后说一句"给我今天的十条帖子"就行，不用再贴链接。
+
+## 加一件事
+
+你是不是每周都在 X 上手动做某件事？[把它加进来](CONTRIBUTING.md)。写一行就够，让 agent 写也行。或者[直接告诉我们](https://github.com/yulonghe97/x-scout/issues/new?template=idea.yml)。
 
 ## 感谢
 
-X 的内容来自志愿者维护的免费服务 [FxTwitter](https://github.com/FxEmbed/FxEmbed)，请温柔一点用。
+X 的帖子通过 [FxTwitter](https://github.com/FxEmbed/FxEmbed) 读取。这是志愿者维护的免费服务，请对它好一点。
 
 MIT

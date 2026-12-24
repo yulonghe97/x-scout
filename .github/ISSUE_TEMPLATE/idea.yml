@@ -1,16 +1,16 @@
-name: Ask for a page
-description: Tell us what you do by hand today.
-title: "Page: "
+name: Suggest a job
+description: Tell us what you do by hand on X today.
+title: "Job: "
 labels: [idea]
 body:
   - type: textarea
     id: today
-    attributes: { label: What do you do by hand today?, placeholder: "Every Monday I scroll through five accounts and note what they launched." }
+    attributes: { label: What do you do by hand today?, placeholder: "Every morning I open six accounts and look for posts where I can say something useful." }
     validations: { required: true }
   - type: textarea
     id: action
-    attributes: { label: What would you do when the page opens?, placeholder: "Pick the one post to answer today." }
+    attributes: { label: What do you do with the result?, placeholder: "I answer two or three of them." }
     validations: { required: true }
   - type: input
     id: data
-    attributes: { label: Which X accounts or posts?, placeholder: "Our own launch posts, and three rivals" }
+    attributes: { label: Which X accounts or posts?, placeholder: "People who write about home coffee roasting" }

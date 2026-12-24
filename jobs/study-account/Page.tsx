@@ -12,7 +12,7 @@ import { day, dayYear, Focus, Hero, median, month, months, num, Out, Panel, Rise
 
 export const about: About = {
   name: "Study an account",
-  paste: "Use https://github.com/yulonghe97/x-dashboards to study @handle: which posts beat a normal one, what they share, and what I should copy." }
+  paste: "Use https://github.com/yulonghe97/x-scout to study @handle: which posts beat a normal one, what they share, and what I should copy." }
 
 /** m: views divided by a normal post. g: the group you put the post in. name: a short label for the few best. */
 export interface Post { id: string; t: number; text: string; v: number; b: number; m: number; g: string; name?: string }
