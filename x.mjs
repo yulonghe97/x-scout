@@ -18,7 +18,7 @@ const HELP = `Read public X posts. No key, no login.
   node x.mjs <post link> --replies       the replies too, and which ones the author answered
   node x.mjs <post link> --reposts       who reposted it, with their bios
   node x.mjs @handle                     every original post against a normal one
-  node x.mjs @handle --answered          the people that this account answers, and what they said
+  node x.mjs @one @two --answered        the people that these accounts answer, and what they said
   node x.mjs @handle --following         who it follows, with their bios. Also: --followers
   node x.mjs @one @two @three            the accounts side by side
   node x.mjs @one @two @three --new 48   what they posted in the last 48 hours, fastest first
@@ -238,6 +238,8 @@ async function findUser(name, end, tries = 6) {
   return ids[key];
 }
 
+const nick = (name) => (name.startsWith("id:") ? name : `@${name}`);
+const nothing = (why) => `Nothing came back: ${why.replace(/\.$/, "")}.`;
 const at = (cursor) => (cursor ? `&cursor=${encodeURIComponent(cursor)}` : "");
 
 /** One page of an account: its posts, its replies, and the posts that it replied to. */
@@ -285,7 +287,7 @@ export async function readUser(name, { days = 30, seconds = 100, saved = false }
   }
   if (!saved) save(`${name}-${days}`, s);
   if (!s.who && stop) throw new Error(stop);
-  if (!s.who) throw new Error(`No posts came back for ${name.startsWith("id:") ? name : `@${name}`}. The account may be private or empty. If it is not, try again in a few minutes.`);
+  if (!s.who) throw new Error(`No posts came back for ${nick(name)}. The account may be private or empty. If it is not, try again in a few minutes.`);
 
   // Everything counts from the time of the read, so the same copy gives the same numbers later.
   const since = (d) => (p) => p.t >= s.at - d * DAY;
@@ -342,26 +344,50 @@ export async function readPeople(kind, name, { max = 500, seconds = 100, saved =
 
 // ---- who an account answers
 
-/** A help account answers unhappy customers in public. Its replies show what they said, with no search. */
-export async function readAnswered(name, { days = 30, max = 500, seconds = 100, saved = false } = {}) {
-  if (saved) return load(`answered-${name}`) ?? (() => { throw unread(); })();
+/** A help account answers unhappy customers in public. Its replies show what they said, with no search. Several accounts make one list, so one count covers them all. */
+export async function readAnswered(names, { days = 30, max = 500, seconds = 100, saved = false } = {}) {
+  const key = `answered-${names.join("-")}`.slice(0, 200);
+  if (saved) return load(key) ?? (() => { throw unread(); })();
   const end = Date.now() + seconds * 1000;
+  const [seen, lost, reads, left] = [new Map(), [], [], new Set(names).values()];
+  let [why, stop] = ["", false];
+  // The service is free and shared, so two at a time.
+  await Promise.all([1, 2].map(async () => {
+    for (const name of left) {
+      if (stop) lost.push(name);
+      else await answered(name, { days, max, end, seen }).then((r) => { reads.push(r); stop ||= r.stop; }, (e) => { lost.push(name); why = e.message; stop ||= e.wall; });
+    }
+  }));
+  // A help account also answers its main account.
+  const own = new Set(reads.map((r) => r.uid));
+  const replies = [...seen.values()].filter((r) => r.t >= now() - days * DAY && !own.has(ids[r.by.handle.toLowerCase()])).sort((a, b) => b.t - a.t || b.id - a.id);
+  // A limit that the user set says less than a read that broke off.
+  const missing = reads.map((r) => r.missing).sort((a, b) => /--max/.test(a) - /--max/.test(b)).find(Boolean) ?? "";
+  if (!replies.length) throw new Error(why || (missing ? nothing(missing) : `${names.map(nick).join(" and ")} answered nobody in the last ${days} days.`));
+  replies.forEach((r, i) => { r.n = i + 1; });
+  const d = { kind: "answered", names: names.filter((x) => !lost.includes(x)), lost, days, back: date(Math.max(...reads.map((r) => r.back), now() - days * DAY)), replies, missing };
+  save("ids", ids);
+  save(key, d);
+  return d;
+}
+
+async function answered(name, { days, max, end, seen }) {
   const uid = await findUser(name, end);
-  const seen = new Map();
-  let [cursor, failed, back, missing] = ["", 0, now(), "stopped at --seconds"];
+  let [cursor, failed, back, missing, stop, read] = ["", 0, now(), "stopped at --seconds", "", false];
   while (Date.now() < end) {
-    const { page, stop } = await timeline(uid, cursor);
+    const { page, stop: no } = await timeline(uid, cursor);
+    stop = no;
     if (!page) {
       missing = stop || "the reader did not answer. Try again in a few minutes";
       if (stop || ++failed > 6) break;
       await wait(1000 * failed);
       continue;
     }
-    failed = 0;
+    [failed, read] = [0, true];
     let newest = 0;
     for (const r of page.results) {
       if (r.reposted_by || !r.author) continue;
-      if (String(r.author.id) !== uid) { seen.set(r.id, tidy(r)); ids[r.author.screen_name.toLowerCase()] = String(r.author.id); }
+      if (String(r.author.id) !== uid) { seen.set(r.id, { ...tidy(r), answeredBy: name }); ids[r.author.screen_name.toLowerCase()] = String(r.author.id); }
       else { back = Math.min(back, r.created_timestamp); newest = Math.max(newest, r.created_timestamp); }
     }
     const next = page.cursor?.bottom;
@@ -369,13 +395,8 @@ export async function readAnswered(name, { days = 30, max = 500, seconds = 100, 
     if (missing || !next || next === cursor || (newest && newest < now() - days * DAY)) break;
     [cursor, missing] = [next, "stopped at --seconds"];
   }
-  const replies = [...seen.values()].filter((r) => r.t >= now() - days * DAY).sort((a, b) => b.t - a.t);
-  if (!replies.length) throw new Error(missing ? `Nothing came back: ${missing.replace(/\.$/, "")}.` : `@${name} answered nobody in the last ${days} days.`);
-  replies.forEach((r, i) => { r.n = i + 1; });
-  const d = { kind: "answered", name, days, back: date(Math.max(back, now() - days * DAY)), replies, missing };
-  save("ids", ids);
-  save(`answered-${name}`, d);
-  return d;
+  if (!read) throw Object.assign(new Error(nothing(missing)), { wall: Boolean(stop) });
+  return { uid, back, missing, stop };
 }
 
 // ---- what many accounts posted since yesterday
@@ -445,7 +466,7 @@ const cut = (t, max) => ([...t].length > max ? `${[...t].slice(0, max).join("").
 // Quoted, so text from a post never looks like part of the report.
 const quote = (t) => t.split("\n").map((l) => `> ${l}`).join("\n");
 const cell = (t, max = 70) => cut(t.replace(/https?:\S+/g, "").replace(/[|`[\]<>*_#\\\s]+/g, " ").trim(), max) || "(no words)";
-const words = (r, none = "(no words)") => ({ ...r, text: r.text.replace(/^(@\w+\s*)+/, "") || none });
+const words = (r, none = "(no words)") => ({ ...r, text: r.text.replace(/^(@\w+[\s,:]*)+/, "") || none });
 const body = (p) => [p.article && quote(`${p.text}\n`), p.title && quote(`Article: ${p.title}\n`), quote(p.article ?? p.text), p.quotes && `>\n> Quotes @${p.quotes.by}:\n${quote(quote(p.quotes.text ?? ""))}`, p.images && `\nImages: ${p.images.join(" ")}`].filter(Boolean).join("\n");
 const line = (p) => `${date(p.t)}, ${n(p.views)} views, ${n(p.likes)} likes, ${n(p.saves)} saves, ${p.media}${p.young ? ", less than a day old" : ""}`;
 // In a list, each post is one line of facts and one line of words. The link has the rest.
@@ -505,10 +526,10 @@ function account(d) {
   const drawn = chart(d.posts);
   const young = d.posts.filter((p) => p.young);
   return [
-    `# @${d.user?.handle}: a normal post gets ${n(d.normal)} views`,
+    `# @${d.user?.handle}: ${d.normal ? `a normal post gets ${n(d.normal)} views` : d.posts.length ? "its posts are too new to compare" : `no posts of its own in the last ${d.days} days`}`,
     half(d),
     bio(d),
-    `${head(d)} Normal is the middle one. ${d.per1k} saves for every 1,000 views.`,
+    `${head(d)}${d.normal ? ` Normal is the middle one. ${d.per1k} saves for every 1,000 views.` : ""}`,
     drawn && `\`\`\`text\n${drawn}\n\`\`\``,
     d.posts.length && table(d.posts),
     kinds(d.posts) && `The middle post of each kind: ${kinds(d.posts)}.`,
@@ -535,13 +556,16 @@ function accounts(ds, week) {
 function post(d) {
   const me = d.post.by.handle;
   const parent = d.thread[0].to;
-  const out = [`# ${d.post.title ? "Article" : "Post"} by @${me}`, `${line(d.post)}. ${d.post.url}`, parent && `A reply to https://x.com/i/status/${parent}`, ...d.thread.map(body)];
+  // Above the replies, the start of an article is enough.
+  const start = (p) => (d.replies && p.title ? { ...p, text: cut(p.text, 600), ...(p.article && { article: cut(p.article, 600) }) } : p);
+  const out = [`# ${d.post.title ? "Article" : "Post"} by @${me}`, `${line(d.post)}. ${d.post.url}`, parent && `A reply to https://x.com/i/status/${parent}`, ...d.thread.map((p) => body(start(p)))];
   if (!d.replies) return out;
   const list = others(d);
   const own = new Set([d.post, ...d.thread].map((p) => p.id));
   const direct = list.filter((r) => own.has(r.to));
   return [
     ...out,
+    d.post.title && "This is the start of the article. For all of it, run the same command without --replies.",
     `## Replies: read ${n(d.got)} of ${n(d.of)}${d.missing ? ` (${d.missing})` : ""}`,
     `${n(direct.length)} of them answer this post directly. @${me} answered ${n(direct.filter((r) => r.answer != null).length)} of those. The last number of a line is the reply ID. Its link is https://x.com/<handle>/status/<ID>`,
     ...list.map((r, i) => [
@@ -562,16 +586,18 @@ const people = (d) => [
   half(d),
   ...d.people.map((p) => `#${p.n} ${who(p)}, ${n(p.posts)} posts${p.place ? `, ${flat(p.place, 40)}` : ""}\n> ${flat(p.bio, 200) || "(no bio)"}`),
 ];
+const lost = (d) => d.lost.length && `Not read: ${d.lost.map(nick).join(" ")}. The service did not answer, or the name is wrong.`;
 const asked = (d) => [
-  `# Who @${d.name} answers: ${n(d.replies.length)} posts by ${n(new Set(d.replies.map((r) => r.by.handle)).size)} accounts, back to ${d.back}`,
+  `# Who ${d.names.map(nick).join(" and ")} answer${d.names.length > 1 ? "" : "s"}: ${n(d.replies.length)} posts by ${n(new Set(d.replies.map((r) => r.by.handle)).size)} accounts, back to ${d.back}`,
   half(d),
+  lost(d),
   `The newest first${limit(d)}. The last number of a line is the post ID. Its link is https://x.com/<handle>/status/<ID>`,
-  ...d.replies.map((r) => `#${r.n} ${date(r.t)}, ${who(r.by)}, ${n(r.likes)} likes, ${r.id}${r.by.bio ? `\nBio: > ${flat(r.by.bio, 160)}` : ""}\n> ${flat(words(r).text, 600)}`),
+  ...d.replies.map((r) => `#${r.n} ${date(r.t)}, ${who(r.by)}, ${n(r.likes)} likes, ${d.names.length > 1 ? `answered by ${nick(r.answeredBy)}, ` : ""}${r.id}${r.by.bio ? `\nBio: > ${flat(r.by.bio, 160)}` : ""}\n> ${flat(words(r).text, 600)}`),
 ];
 const fresh = (d) => [
   `# The last ${d.hours} hours: ${n(d.posts.length)} posts from ${n(d.names.length - d.lost.length)} accounts`,
   half(d),
-  d.lost.length && `Not read: ${d.lost.map((x) => (x.startsWith("id:") ? x : `@${x}`)).join(" ")}. The service did not answer, or the name is wrong.`,
+  lost(d),
   'The fastest first. "Answers 12 a day" is how often the author replies to people. The last number of a line is the post ID. Its link is https://x.com/<handle>/status/<ID>',
   ...d.posts.map((p) => `#${p.n} ${n(p.pace)} views an hour, ${p.age} h old, ${n(p.views)} views, ${n(p.replies)} replies, ${p.media}, ${who(p.by)}, answers ${p.answers} a day, ${p.id}\n> ${p.title ? `Article: ${flat(p.title, 120)}. ` : ""}${flat(p.text, 280)}${p.quotes ? ` [quotes @${p.quotes.by}: ${flat(p.quotes.text ?? "", 120)}]` : ""}`),
 ];
@@ -622,13 +648,13 @@ async function main() {
   const link = ["replies", "reposts"].includes(one[0]);
   if (one.length > 1 || (one.length && o.new)) throw new Error("Ask for one list at a time.");
   if (asked.length > 1 && !users.every(Boolean)) throw new Error("Give one post link, or one or more @handles.");
-  if (one.length && (asked.length > 1 || (link ? !id : !user))) throw new Error(`--${one[0]} takes one ${link ? "post link" : "@handle"}.`);
+  if (one.length && ((asked.length > 1 && !o.answered) || (link ? !id : !user))) throw new Error(`--${one[0]} takes ${link ? "one post link" : o.answered ? "one or more @handles" : "one @handle"}.`);
   if (o.new && !user) throw new Error("--new takes one or more @handles.");
   // Groups count the copy that their numbers came from, never a new read.
   const how = { ...opt, saved: Boolean(o.saved || o.groups) };
   let d;
   if (o.new) d = await readNew(users, how);
-  else if (o.answered) d = await readAnswered(user, how);
+  else if (o.answered) d = await readAnswered(users, how);
   else if (one.length && !o.replies) d = await readPeople(one[0], user ?? id, how);
   else if (id) d = await (o.replies || o.groups ? readReplies : readPost)(id, how);
   else if (users.length === 1) d = await readUser(user, how);

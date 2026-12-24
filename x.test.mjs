@@ -29,14 +29,14 @@ const server = createServer((req, res) => {
     if (broken-- > 0) return send(500, {});
     return send(200, { results: [post(11, { created_timestamp: now - 90 * 86400 })], cursor: { bottom: "p3" } });
   }
-  if (u.pathname === "/2/profile/id:8/statuses") return send(200, { results: [post(80, { author: other, views: 40, bookmarks: 4, created_timestamp: now - 2 * 86400 }), post(81, { author: other, created_timestamp: now - 90 * 86400 })], cursor: { bottom: "end" } });
+  if (u.pathname === "/2/profile/id:8/statuses") return send(200, { results: [post(80, { author: other, views: 40, bookmarks: 4, created_timestamp: now - 2 * 86400 }), post(82, { author: { ...who, id: "12", screen_name: "Cy" }, text: "@bob, is it down?" }), post(81, { author: other, created_timestamp: now - 90 * 86400 })], cursor: { bottom: "end" } });
   if (u.pathname === "/2/thread/50") return send(200, { status: post(50, { replies: 5 }), thread: null });
   if (u.pathname === "/2/conversation/50") return send(200, { replies: [post(51, { author: other, likes: 1, text: "@ada when?", replying_to: { status: "50" } }), post(53, { likes: 0, text: "@bob soon", replying_to: { status: "51" } }), post(52, { author: other, likes: 8, replying_to: { status: "50" }, media: { photos: [{ url: "https://i.mg/a.jpg" }], videos: [{ thumbnail_url: "https://i.mg/b.jpg" }] }, quote: { author: who, text: "the source" } })], cursor: { bottom: "same" } });
   if (u.pathname === "/2/thread/70") return send(200, { status: post(70, { text: "We built our own. https://x.com/i/article/9", article: { title: "How", preview_text: "Imagine this" } }), thread: null });
   if (u.pathname === "/2/thread/60") return send(200, { status: post(60, { replies: 4 }), thread: null });
   if (u.pathname === "/2/conversation/60") {
     const say = (id, text) => post(id, { author: other, text, replying_to: { status: "60" } });
-    if (!u.searchParams.has("cursor")) return send(200, { replies: [say(61, "@ada how much?"), say(62, "@ada nice")], cursor: { bottom: "p2" } });
+    if (!u.searchParams.has("cursor")) return send(200, { replies: [say(61, "@ada, how much?"), say(62, "@ada nice")], cursor: { bottom: "p2" } });
     return wall-- > 0 ? send(403, {}) : send(200, { replies: [say(63, "@ada 🎉"), say(64, "@ada")] });
   }
   if (u.pathname === "/2/profile/id:7/following") return u.searchParams.has("cursor") ? send(200, { results: [{ ...who, id: "12", screen_name: "Cy", location: "Lyon", statuses: 40 }] }) : send(200, { results: [{ ...other, statuses: 3 }], cursor: { bottom: "p2" } });
@@ -156,6 +156,9 @@ test("it shows who an account answers, and counts them by person", async () => {
   const groups = join(process.env.TMPDIR, "asked.json");
   writeFileSync(groups, JSON.stringify({ "Money on hold": [1] }));
   assert.match((await run(["@ada", "--answered", "--groups", groups])).out, /^\| Theme \| People \| Posts \| Most liked \|\n.*\n\| Money on hold \| 1 \| 1 \| \[post 5\]\(\S+\) \|\n\n1 of 1 posts are in a group\./);
+  const both = ["@ada", "id:8", "id:404", "--answered"];
+  assert.match((await run([...both, "--seconds", "2"])).out, /^# Who @ada and id:8 answer: 1 posts by 1 accounts, .*\n\nNot read: id:404\. .*\n\nThe newest.*\n\n#1 \S+, @Cy, 9 followers, 2 likes, answered by id:8, 82\nBio: > Builds engines\n> is it down\?\n$/, "several accounts make one list, without the accounts themselves");
+  assert.match((await run([...both, "--groups", groups])).out, /\| Money on hold \| 1 \| 1 \| \[is it down\?\]/);
 });
 
 test("new posts from many accounts come fastest first, and it says whom it could not read", async () => {
@@ -171,7 +174,7 @@ test("new posts from many accounts come fastest first, and it says whom it could
 });
 
 test("it says which list needs a link and which needs a handle", async () => {
-  for (const [args, say] of [[["@ada", "--replies"], /--replies takes one post link/], [["50", "--answered"], /--answered takes one @handle/], [["50", "--new", "48"], /--new takes one or more @handles/], [["@ada", "@bob", "--following"], /--following takes one @handle/], [["@ada", "--following", "--answered"], /one list at a time/]]) assert.match((await run(args)).err, say);
+  for (const [args, say] of [[["@ada", "--replies"], /--replies takes one post link/], [["50", "--answered"], /--answered takes one or more @handles/], [["50", "--new", "48"], /--new takes one or more @handles/], [["@ada", "@bob", "--following"], /--following takes one @handle/], [["@ada", "--following", "--answered"], /one list at a time/]]) assert.match((await run(args)).err, say);
 });
 
 test("a missing post is an error, not an empty answer", () => assert.rejects(readPost("404"), /no public post/));
@@ -221,6 +224,19 @@ test("a post keeps its own words when it also has an article", async () => {
   const { post: p, thread } = await readPost("70");
   assert.deepEqual([p.text, p.title, p.article], ["We built our own.", "How", "Imagine this"]);
   assert.match(markdown({ post: p, thread }), /> We built our own\.\n> \n> Article: How\n> \n> Imagine this$/);
+});
+
+test("above the replies, an article shows only its start", async () => {
+  const { post: p } = await readPost("70");
+  const long = { ...p, article: "word ".repeat(400) };
+  assert.match(markdown({ post: long, thread: [long], replies: [], got: 0, of: 0, missing: "" }), /> We built our own\.\n[^]* word…\n\nThis is the start of the article\. [^]*## Replies: read 0 of 0/);
+});
+
+test("an account with no posts of its own has no normal post", () => {
+  const d = { user: { handle: "a", name: "A", bio: "", followers: 10 }, days: 45, normal: 0, per1k: 0, week: 0, read: 59, back: "2023-10-02", missing: "", posts: [] };
+  const text = markdown(d);
+  assert.match(text, /^# @a: no posts of its own in the last 45 days\n/);
+  assert.doesNotMatch(text, /Normal is|gets 0 views/);
 });
 
 test("the median is the middle", () => assert.deepEqual([median([3, 1, 2]), median([4, 1, 2, 3]), median([])], [2, 2.5, 0]));

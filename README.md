@@ -45,6 +45,8 @@ Then come the people to write to first, each with their own words, why them, and
 | Payouts were put on hold today. Are Klarna, PayPal and Stripe the same? | Asks what else there is | They can all hold money, and the reasons differ. I make a payments tool, so I know these rules. What reason did they give you? |
 | Day three of automatic answers about a loan. Thinks about going back to the tool they had before. | Says that they may leave | Three days is a lot when money is stuck. If you do go back, export your orders first. What did they promise you on day one? |
 
+A quieter rival still gives some. Mailchimp's two accounts answered 28 people in three months, and six of them were worth a message.
+
 **Works together:** web search finds the help account. The reader gets everyone it answered. Your agent reads their words and bios, and picks.
 
 [How it decides](jobs/find-customers/JOB.md) · [As a page, with invented people](https://artifact.cafe/a/find-customers-p9jtyl) · People already do this with paid tools: [1](https://x.com/chrispisarski/status/2085846429956763655), [2](https://x.com/jasonzhou1993/status/2104526470760792424)

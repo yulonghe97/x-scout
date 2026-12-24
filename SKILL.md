@@ -55,7 +55,7 @@ node x.mjs <post link>                    # the post, its thread, or the full ar
 node x.mjs <post link> --replies          # the replies, and which ones the author answered
 node x.mjs <post link> --reposts          # who reposted it, with their bios
 node x.mjs @handle --days 60              # every original post against a normal one
-node x.mjs @handle --answered --days 14   # the people that this account answers, and what they said
+node x.mjs @one @two --answered --days 14 # the people that they answer, and what those said, in one list
 node x.mjs @handle --following            # who it follows, with their bios. Also: --followers
 node x.mjs @one @two @three               # the accounts side by side
 node x.mjs @one @two @three --new 48      # what they posted in the last 48 hours, fastest first
