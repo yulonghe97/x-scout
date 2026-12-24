@@ -26,11 +26,7 @@ Each one is a real run from 24 December 2026.
 
 People complain to a company in public, and its help account answers them in public. So the replies of your rival's help account are a list of people to talk to.
 
-```text
-Use https://github.com/yulonghe97/x-scout to find people on X who are unhappy with <a rival> and could be my customers. I make <one sentence>.
-```
-
-We ran it for somebody who sells another way to take payments:
+The line above does this. We ran it for somebody who sells another way to take payments:
 
 > **16 of the 56 people that @ShopifySupport answered in two weeks have money on hold.**
 
@@ -174,6 +170,8 @@ Use https://github.com/yulonghe97/x-scout to go through who @bigname follows, an
 ## When it should last longer than a chat
 
 Say "as a page", and you get a link that works on your phone. Tick off the posts that you answered. Move a customer to "Talking", and your colleague sees it. Leave a comment on one word. Tomorrow your agent reads what you ticked, skipped and said, and the same link has the next ten.
+
+<a href="https://artifact.cafe/a/ten-posts-to-answer-rfl0jz"><img src="jobs/ten-posts/preview.png" alt="Ten posts to answer, each with what to add and the hours that it has left" width="100%"></a>
 
 The link comes from [Artifact Cafe](https://artifact.cafe), which we make. You don't need it. Say "as a file", and you get one HTML file that opens in any browser.
 
