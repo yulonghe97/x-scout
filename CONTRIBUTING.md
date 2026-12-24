@@ -16,7 +16,7 @@ Turn what we just did into a job for https://github.com/yulonghe97/x-scout. Foll
 
 ## Small: one line
 
-Add a row to the second table in [SKILL.md](SKILL.md), and the line that people paste to "Ten more" in both READMEs. If you don't write Chinese, leave the English line there. This is enough for most ideas.
+Add a row to the second table in [SKILL.md](SKILL.md), and the prompt that people paste to "More prompts" in both READMEs. If you don't write Chinese, leave the English line there. This is enough for most ideas.
 
 ## Bigger: a folder
 

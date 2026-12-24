@@ -1,7 +1,7 @@
 {
   "name": "x-scout",
   "version": "1.0.0",
-  "description": "Read public X posts with no API key: an account against its own normal, replies and who got no answer, who an account answers, and what many accounts posted since yesterday.",
+  "description": "A skill that lets AI agents read public X posts to find customers, pick posts to answer, and study accounts. No API key, no login.",
   "type": "module",
   "bin": "x.mjs",
   "exports": "./x.mjs",
