@@ -13,6 +13,7 @@ const who = { id: "7", screen_name: "ada", name: "Ada", description: "Builds\n e
 const post = (id, over = {}) => ({ id: String(id), text: `post ${id}`, created_timestamp: now - 3 * 86400, views: 100, bookmarks: 1, likes: 2, replies: 0, reposts: 0, author: who, media: {}, ...over });
 const other = { ...who, id: "8", screen_name: "bob" };
 let broken = 1;
+let wall = 1;
 const calls = [];
 const server = createServer((req, res) => {
   const u = new URL(req.url, "http://x");
@@ -29,6 +30,12 @@ const server = createServer((req, res) => {
   if (u.pathname === "/2/profile/id:8/statuses") return send(200, { results: [post(80, { author: other, views: 40, bookmarks: 4, created_timestamp: now - 2 * 86400 }), post(81, { author: other, created_timestamp: now - 90 * 86400 })], cursor: { bottom: "end" } });
   if (u.pathname === "/2/thread/50") return send(200, { status: post(50, { replies: 5 }), thread: null });
   if (u.pathname === "/2/conversation/50") return send(200, { replies: [post(51, { author: other, likes: 1, text: "@ada when?", replying_to: { status: "50" } }), post(53, { likes: 0, text: "@bob soon", replying_to: { status: "51" } }), post(52, { author: other, likes: 8, replying_to: { status: "50" }, media: { photos: [{ url: "https://i.mg/a.jpg" }], videos: [{ thumbnail_url: "https://i.mg/b.jpg" }] }, quote: { author: who, text: "the source" } })], cursor: { bottom: "same" } });
+  if (u.pathname === "/2/thread/60") return send(200, { status: post(60, { replies: 4 }), thread: null });
+  if (u.pathname === "/2/conversation/60") {
+    const say = (id, text) => post(id, { author: other, text, replying_to: { status: "60" } });
+    if (!u.searchParams.has("cursor")) return send(200, { replies: [say(61, "@ada how much?"), say(62, "@ada nice")], cursor: { bottom: "p2" } });
+    return wall-- > 0 ? send(403, {}) : send(200, { replies: [say(63, "@ada 🎉"), say(64, "@ada")] });
+  }
   if (u.pathname === "/2/thread/404") return send(404, {});
   return send(500, {});
 });
@@ -52,9 +59,9 @@ test("an account survives a failed name lookup, a dead route, and a broken page"
   assert.equal(d.normal, 550, "a post from the last day does not move the normal post");
   assert.equal(d.posts.find((p) => p.id === "2").times, 1.82);
   assert.equal(d.missing, "");
-  assert.match(markdown(d), /Quotes @bob:\n> > the point/);
-  assert.match(markdown(d), /> Article: Long read\n> \n> It starts/);
-  assert.match(markdown(d), /a normal post gets 550 views\n\n9 followers\.\n\n> Ada\. Builds engines\n\nRead 8 posts/);
+  assert.match(markdown(d), /#1 1\.8× \S+, text, 1,000 views, 2 likes, 1 saves, 2\n> Article: Long read\. It starts\n\n#2 0\.2× .*, 1\n> post 1 \[quotes @bob: the point\]\n\nNew 0\.01× .*, 10\n> post 10$/, "best first, with a number, and a young post has none");
+  assert.match(markdown(d), /not counted yet: 1\. The best of them has 0\.01× so far/);
+  assert.match(markdown(d), /a normal post gets 550 views\n\n9 followers\.\n\n> Ada\. Builds engines\n\nRead 8 posts, replies and reposts, back to \d{4}-/);
   assert.equal(d.per1k, 1.82, "2 saves for 1,100 views");
   const before = calls.length;
   await readUser("ada", { days: 30, seconds: 20 });
@@ -64,8 +71,8 @@ test("an account survives a failed name lookup, a dead route, and a broken page"
 test("several accounts stand side by side, and one bad name does not stop the others", async () => {
   const { code, out, err } = await run(["@ada", "id:8", "id:404", "--week", "--seconds", "2"]);
   assert.equal(code, 1);
-  assert.match(out, /\| @ada \| 9 \| 550 \|.*\n\| @bob \| 9 \| 40 \| 444\.4 \| 100\.0 \| 1 \| \[1\.0×, 40 views\]\(https:\/\/x\.com\/bob\/status\/80\) \|/);
-  assert.match(out, /1 posts in the last 7 days:\n\n### 1\.0× https:\/\/x\.com\/bob\/status\/80/);
+  assert.match(out, /\| @ada \| 9 \| 550 \|.*\n\| @bob \| 9 \| 40 \| 444\.4 \| 100\.0 \| 1 \| \[1\.0×, 40 views, \d{4}-\d\d-\d\d\]\(https:\/\/x\.com\/bob\/status\/80\) \|/);
+  assert.match(out, /Posts in the last 7 days: 1\.\n\n1\.0× .*, 80\n> post 80/);
   assert.match(err, /id:404/);
 });
 
@@ -74,20 +81,36 @@ test("replies say how many are missing, and who got no answer", async () => {
   assert.deepEqual([d.got, d.of, d.replies[0].id], [3, 5, "52"]);
   assert.deepEqual(d.replies.map((r) => r.answer), [null, "@bob soon", undefined]);
   assert.match(markdown(d), /read 3 of 5 \(X shows no more of them without a login\)\n\n2 of them answer this post directly\. @ada answered 1 of those\./);
-  assert.match(markdown(d), /> when\?\n\n@ada answered:\n> soon$/, "the answer is under its reply, one time, with no @names");
-  assert.match(markdown(d), /> post 52\n>\n> Quotes @ada:\n> > the source\n\nImages: https:\/\/i\.mg\/a\.jpg https:\/\/i\.mg\/b\.jpg/, "a reply can say it with a picture or a quote");
+  assert.match(markdown(d), /\n#2 1 likes, @bob, 9 followers, \S+, 51\n> when\?\n@ada answered: > soon$/, "the answer is under its reply, one time, with no @names");
+  assert.match(markdown(d), /> post 52 \[quotes @ada: the source\]\nImages: https:\/\/i\.mg\/a\.jpg https:\/\/i\.mg\/b\.jpg/, "a reply can say it with a picture or a quote");
+});
+
+test("a reply read that is refused half way is kept, and the next run continues it", async () => {
+  const half = await readReplies("60", { seconds: 10 });
+  assert.deepEqual([half.got, half.of], [2, 4]);
+  assert.match(half.missing, /^not complete: .* refuses requests from this network now \(403\)/);
+  const before = calls.length;
+  const all = await readReplies("60", { seconds: 10 });
+  assert.deepEqual([all.got, all.missing], [4, ""]);
+  assert.match(calls[before], /cursor=p2/, "it does not start again from the top");
+  writeFileSync(join(process.env.TMPDIR, "g.json"), JSON.stringify({ Price: [1] }));
+  const table = (await run(["60", "--groups", join(process.env.TMPDIR, "g.json")])).out;
+  assert.match(table, /^\| Theme \| Replies \| Likes \| Most liked \|/, "nobody got an answer, so there is no column for it");
+  assert.match(table, /1 of 4 replies by other people are in a group\. 2 have no words\. Not in a group: #2/);
 });
 
 test("it counts the groups that an agent made, and says what it could not count", async () => {
   const groups = join(process.env.TMPDIR, "groups.json");
-  writeFileSync(groups, JSON.stringify({ Notes: ["1"], "Long | reads": ["2", "1", "999"] }));
+  writeFileSync(groups, JSON.stringify({ Notes: [2], "Long | reads": [1, 2, 999] }));
+  assert.match((await run(["@nobody", "--groups", groups])).err, /no copy of this read/);
   const posts = (await run(["@ada", "--groups", groups])).out;
   assert.match(posts, /\| Long reads \| 1 \| 1\.8× \| \[It starts\]\(\S+\) \|\n\| Notes \| 1 \| 0\.2× \|/);
-  assert.match(posts, /1 of 3 are in no group: 10\.\n\n\*\*Not counted\*\*.*: 1 999\./);
-  writeFileSync(groups, JSON.stringify({ When: ["51"], Praise: ["52"] }));
+  assert.match(posts, /2 of 2 posts are in a group\.\n\n\*\*Not counted\*\*.*: #2 #999\./);
+  writeFileSync(groups, JSON.stringify({ When: [2], Praise: [1] }));
   const before = calls.length;
   const replies = (await run(["50", "--groups", groups])).out;
-  assert.match(replies, /\| When \| 1 \| 1 \| 0 \| \[when\?\]\(\S+\) \|\n\| Praise \| 1 \| 8 \| 1 \|/);
+  assert.match(replies, /No answer from @ada.*\n.*\n\| When \| 1 \| 1 \| 0 \| \[when\?\]\(\S+\) \|\n\| Praise \| 1 \| 8 \| 1 \|/);
+  assert.match(replies, /2 of 2 replies by other people are in a group\.\n/);
   assert.equal(calls.length, before, "it counts the read that the groups came from");
 });
 
@@ -112,8 +135,16 @@ test("when the service says no, it stops after one request", async () => {
   const { code, err } = await run(["https://x.com/jack/status/20"], { X_API: `http://127.0.0.1:${wall.address().port}` });
   wall.close();
   assert.equal(code, 1);
-  assert.match(err, /refuses requests from this network now \(403\).*wait an hour/);
+  assert.match(err, /refuses requests from this network now \(403\).*Wait ten minutes/);
   assert.equal(asked, 1);
+});
+
+test("a half read is marked in the comparison, and views that nobody saved are counted", () => {
+  const one = (handle, missing, saves) => ({ user: { handle, name: handle, bio: "", followers: 10 }, days: 30, normal: 30000, per1k: 0, week: 0, read: 1, back: "2026-12-01", missing, posts: [{ id: "1", url: "u", t: now, text: "hi", views: 30000, likes: 0, saves, media: "text", times: 1 }] });
+  const text = markdown([one("a", "it reaches back to 2026-12-01 only", 2), one("b", "", 3)]);
+  assert.match(text, /^# 2 accounts side by side\n\n@a: \*\*Not complete:\*\* it reaches back to 2026-12-01 only\.\n/);
+  assert.match(text, /\| @a, \*\*not complete\*\* \|.*\n\| @b \|/);
+  assert.equal(text.match(/1 of the 1 posts with over 20,000 views have under 1 save for every 10,000\./g).length, 1);
 });
 
 test("text from a post stays quoted", () => {
