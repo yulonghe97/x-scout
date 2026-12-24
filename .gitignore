@@ -1,2 +1,5 @@
 node_modules/
+.work/
+.artifactcafe/
 .DS_Store
+/my-*/

@@ -1,0 +1,112 @@
+{
+ "on": "24 Dec 2026",
+ "sample": true,
+ "source": "Invented people and an invented product, to show the page.",
+ "product": "Northdesk",
+ "run": {
+  "at": "24 Dec 2026, 09:15",
+  "read": 354,
+  "added": 7
+ },
+ "people": [
+  {
+   "id": "1",
+   "t": 1796385600,
+   "handle": "sample_mia",
+   "name": "Mia Torres",
+   "bio": "Flowers, weddings, very early mornings",
+   "place": "Lisbon",
+   "followers": 412,
+   "quote": "Three phones, one inbox, and we still lost two orders this week. Does yours sort that out?",
+   "need": "Loses orders",
+   "why": "Wrote to you on 4 Dec and has no answer yet.",
+   "draft": "Sorry for the slow answer, Mia. Yes: every order lands in one list, and each one shows who took it. Which of the three phones gets the most orders today? I’ll set that one up with you first.",
+   "warm": true,
+   "by": "northdesk"
+  },
+  {
+   "id": "2",
+   "t": 1796212800,
+   "handle": "sample_tom",
+   "name": "Tom Becker",
+   "bio": "Bike repair. Two people and a dog.",
+   "place": "Leipzig",
+   "followers": 189,
+   "quote": "$49 a seat for two of us? We fix bikes, we don’t run a call center.",
+   "need": "Price too high",
+   "why": "Asked about price in public. Your plan for two costs less.",
+   "draft": "Same thought here. Northdesk is $12 for the whole shop, not per seat. Do you two answer the same messages, or split them?",
+   "by": "bigdesk"
+  },
+  {
+   "id": "3",
+   "t": 1796212800,
+   "handle": "sample_aiko",
+   "name": "Aiko Mori",
+   "bio": "Ceramics studio, online shop, night owl",
+   "place": "Kyoto",
+   "followers": 2310,
+   "quote": "Great launch. Does it read Instagram messages, or only email? All my orders come from Instagram.",
+   "need": "Needs Instagram",
+   "why": "Asked a question nobody answered. You support Instagram.",
+   "draft": "Ours reads Instagram and email side by side (I make Northdesk). Do your customers send photos with their orders? Those stay with the order too.",
+   "by": "bigdesk"
+  },
+  {
+   "id": "4",
+   "t": 1796212800,
+   "handle": "sample_leo",
+   "name": "Leo Marques",
+   "bio": "Runs support at a 12-person outdoor brand",
+   "place": "Porto",
+   "followers": 954,
+   "quote": "We tried it for a month. Setup took two weeks and nobody on the team could change a rule after that.",
+   "need": "Setup too hard",
+   "why": "Already paid for a tool like yours and gave up.",
+   "draft": "Two weeks is a lot. With Northdesk (I make it) rules are plain sentences, so anyone on the team can change one. Which rule did you need most?",
+   "by": "bigdesk"
+  },
+  {
+   "id": "5",
+   "t": 1796212800,
+   "handle": "sample_nina",
+   "name": "Nina Okafor",
+   "bio": "Bakery owner. Sourdough and spreadsheets.",
+   "place": "Bristol",
+   "followers": 760,
+   "quote": "Can I get my data out if I stop paying? Asking because last time I couldn’t.",
+   "need": "Wants an export",
+   "why": "Was locked in before. An honest answer wins this one.",
+   "draft": "Fair question. On Northdesk (I make it) you can download everything as a spreadsheet at any time, on any plan. What did you lose last time?",
+   "by": "bigdesk"
+  },
+  {
+   "id": "6",
+   "t": 1796212800,
+   "handle": "sample_sam",
+   "name": "Sam Whitlock",
+   "bio": "Two coffee carts, one van",
+   "place": "Portland",
+   "followers": 301,
+   "quote": "Cool, but do I need a laptop? I’m on a cart all day.",
+   "need": "Phone only",
+   "why": "Your phone app does all of it.",
+   "draft": "No laptop needed. Northdesk (I make it) works from the phone, and you can answer with one hand. How do people order from you now, by text or by call?",
+   "by": "bigdesk"
+  },
+  {
+   "id": "7",
+   "t": 1796212800,
+   "handle": "sample_ines",
+   "name": "Ines Prado",
+   "bio": "Agency for local shops. 30 clients.",
+   "place": "Madrid",
+   "followers": 5120,
+   "quote": "I set this up for clients. Is there one login for all of them, or thirty?",
+   "need": "Manages many shops",
+   "why": "One yes here is thirty shops.",
+   "draft": "One login, with a switch between shops. I make Northdesk, and I’d like to see how you run thirty at once. Do you answer for them, or only set things up?",
+   "by": "bigdesk"
+  }
+ ]
+}

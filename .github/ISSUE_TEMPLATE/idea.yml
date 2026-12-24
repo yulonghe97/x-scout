@@ -1,0 +1,16 @@
+name: Ask for a page
+description: Tell us what you do by hand today.
+title: "Page: "
+labels: [idea]
+body:
+  - type: textarea
+    id: today
+    attributes: { label: What do you do by hand today?, placeholder: "Every Monday I scroll through five accounts and note what they launched." }
+    validations: { required: true }
+  - type: textarea
+    id: action
+    attributes: { label: What would you do when the page opens?, placeholder: "Pick the one post to answer today." }
+    validations: { required: true }
+  - type: input
+    id: data
+    attributes: { label: Which X accounts or posts?, placeholder: "Our own launch posts, and three rivals" }

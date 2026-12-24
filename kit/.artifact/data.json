@@ -1,0 +1,19 @@
+{
+  "collections": {
+    "rows": {
+      "fields": {
+        "kind": { "type": "string", "required": true, "maxLength": 12 },
+        "key": { "type": "string", "required": true, "maxLength": 40 },
+        "data": { "type": "object", "required": true }
+      },
+      "access": { "read": "public", "insert": "owner", "update": "owner", "delete": "owner" }
+    },
+    "log": {
+      "fields": {
+        "key": { "type": "string", "required": true, "maxLength": 60 },
+        "value": { "type": "string", "required": true, "maxLength": 40 }
+      },
+      "access": { "read": "public", "insert": "public", "update": "none", "delete": "none" }
+    }
+  }
+}

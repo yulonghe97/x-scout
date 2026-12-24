@@ -1,0 +1,50 @@
+/* One accent. It marks what beats normal by a lot, or what needs you now. Nothing else. */
+@theme inline {
+  --font-sans: "Geist Variable", sans-serif;
+  --font-heading: "Geist Variable", sans-serif;
+  --color-hit: var(--hit);
+  --color-hit-text: var(--hit-text);
+}
+
+:root {
+  --radius: 0.75rem;
+  --background: oklch(0.975 0.002 90);
+  --card: oklch(1 0 0);
+  --border: oklch(0.905 0.003 90);
+  --muted-foreground: oklch(0.49 0 0);
+  --hit: oklch(0.67 0.21 41);
+  --hit-text: oklch(0.51 0.17 39);
+}
+
+.dark {
+  --background: oklch(0.135 0 0);
+  --card: oklch(0.18 0 0);
+  --border: oklch(1 0 0 / 11%);
+  --muted-foreground: oklch(0.72 0 0);
+  --hit: oklch(0.71 0.19 45);
+  --hit-text: oklch(0.79 0.15 52);
+}
+
+html,
+body {
+  background: var(--background);
+}
+
+/* A long link in a post must wrap, also inside a grid or a row. */
+body {
+  overflow-wrap: anywhere;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+/* A label stays readable on top of a dot. */
+.recharts-label,
+.recharts-scatter text {
+  paint-order: stroke;
+  stroke: var(--card);
+  stroke-width: 4px;
+}

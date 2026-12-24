@@ -1,0 +1,676 @@
+{
+ "post": {
+  "id": "2130738235211129256",
+  "a": "claudeai",
+  "name": "Claude",
+  "v": 6764737,
+  "replies": 1107,
+  "t": 1796842557
+ },
+ "read": 200,
+ "themes": [
+  {
+   "id": "europe",
+   "name": "Let Europe in",
+   "kind": "complaint",
+   "so": "Say on your first screen where you work.",
+   "n": 20,
+   "likes": 565,
+   "cut": 1
+  },
+  {
+   "id": "store",
+   "name": "What is this, an app store?",
+   "kind": "confusion",
+   "so": "Name the category before they do. They reach for App Store and GitHub.",
+   "n": 20,
+   "likes": 715,
+   "cut": 0
+  },
+  {
+   "id": "making",
+   "name": "I’m already making things",
+   "kind": "praise",
+   "so": "Ask these people for a quote.",
+   "n": 18,
+   "likes": 39,
+   "cut": 0
+  },
+  {
+   "id": "same",
+   "name": "Everyone will copy everyone",
+   "kind": "complaint",
+   "so": "Show what changed from the original.",
+   "n": 10,
+   "likes": 101,
+   "cut": 0
+  },
+  {
+   "id": "private",
+   "name": "Who can see and copy my work?",
+   "kind": "worry",
+   "so": "Show who can open a page before it’s published.",
+   "n": 10,
+   "likes": 20,
+   "cut": 0
+  },
+  {
+   "id": "sell",
+   "name": "Can I sell what I make?",
+   "kind": "buying signal",
+   "so": "Answer it on the pricing page, even if the answer is no.",
+   "n": 6,
+   "likes": 6,
+   "cut": 0
+  },
+  {
+   "id": "how",
+   "name": "Export, approval, teamwork?",
+   "kind": "question",
+   "so": "Put these answers next to the publish button.",
+   "n": 6,
+   "likes": 11,
+   "cut": 0
+  },
+  {
+   "id": "find",
+   "name": "We lose track of what we made",
+   "kind": "buying signal",
+   "so": "Give a team one place with search and an owner.",
+   "n": 5,
+   "likes": 9,
+   "cut": 0
+  },
+  {
+   "id": "plan",
+   "name": "Which plan do I need?",
+   "kind": "question",
+   "so": "Write the plan on the feature.",
+   "n": 3,
+   "likes": 7,
+   "cut": 0
+  }
+ ],
+ "replies": [
+  {
+   "id": "2130765878199533580",
+   "t": "This is actually the beginning of something huge and I’m not sure people understand the magnitude of it. It’s GitHub for vibecoders. But bigger than that.",
+   "l": 454,
+   "th": "store"
+  },
+  {
+   "id": "2130741307375264247",
+   "t": "European Claude users right now",
+   "l": 374,
+   "th": "europe"
+  },
+  {
+   "id": "2130768807069471029",
+   "t": "Guys this is NOT \"the new app store\". The app store was only valuable because it took time, skill, and effort to build apps. When everyone can build the same app in 30 minutes flat, a \"store\" cant exist because there is no demand, only unlimited supply.",
+   "l": 168,
+   "th": "store"
+  },
+  {
+   "id": "2130753585369546916",
+   "t": "Not available in EU. I mean, should have known ...",
+   "l": 149,
+   "th": "europe"
+  },
+  {
+   "id": "2130742673904472364",
+   "t": "browse what others built and make your own version?! in school that was called CHEATING",
+   "l": 79,
+   "th": "same"
+  },
+  {
+   "id": "2130739841520594953",
+   "t": "literally pinterest for vibe coders",
+   "l": 32,
+   "th": "store"
+  },
+  {
+   "id": "2130752160715715031",
+   "t": "holy f*ck. RIP the App Store.",
+   "l": 28,
+   "th": "store"
+  },
+  {
+   "id": "2130758953181016486",
+   "t": "The Euro zone is dying of its regulation.",
+   "l": 24,
+   "th": "europe"
+  },
+  {
+   "id": "2130738617530171886",
+   "t": "Dang now I'm going to build so many things for people and create an entire library lol",
+   "l": 8,
+   "th": "making"
+  },
+  {
+   "id": "2130748279776289090",
+   "t": "how I feel when someone copies my artifacts",
+   "l": 8,
+   "th": "private"
+  },
+  {
+   "id": "2130748093952147670",
+   "t": "Anthropic just quietly launched an internal App Store for every company.",
+   "l": 7,
+   "th": "store"
+  },
+  {
+   "id": "2130745927656972500",
+   "t": "That’s how you turn users into an ecosystem.",
+   "l": 7,
+   "th": "making"
+  },
+  {
+   "id": "2130787835016044794",
+   "t": "This was a good idea but -- is it really the best idea that you took a Team's existing artifacts that were previously only viewable by coworkers with a secret link and made them browseable by the whole team??",
+   "l": 6,
+   "th": "private"
+  },
+  {
+   "id": "2130742406920237101",
+   "t": "Almost every company I've worked at had an internal tools and libraries catalog, and they all ended up as graveyards of code and dashboards nobody owned. Maybe the \"make your own version\" fixes that but I doubt it..",
+   "l": 6,
+   "th": "find"
+  },
+  {
+   "id": "2130749063805247674",
+   "t": "doesn't this risk making everyone create the same kind of stuff instead of coming up with their own ideas?",
+   "l": 6,
+   "th": "same"
+  },
+  {
+   "id": "2130744703524196569",
+   "t": "and thats how you kill the app store",
+   "l": 5,
+   "th": "store"
+  },
+  {
+   "id": "2130787668887814549",
+   "t": "European Claude users right now",
+   "l": 5,
+   "th": "europe"
+  },
+  {
+   "id": "2131027561136390324",
+   "t": "Missed opportunity to call it Slopshop",
+   "l": 5,
+   "th": "same"
+  },
+  {
+   "id": "2130799771837415484",
+   "t": "If only they activate this on the Pro plan :/",
+   "l": 5,
+   "th": "plan"
+  },
+  {
+   "id": "2130753338354606194",
+   "t": "Ideas are all people have left, why would you give them away for free",
+   "l": 5,
+   "th": "same"
+  },
+  {
+   "id": "2130748691850117618",
+   "t": "Make art with Claude",
+   "l": 4,
+   "th": "making"
+  },
+  {
+   "id": "2130756204066677086",
+   "t": "They are going for the takeover of the app store!",
+   "l": 4,
+   "th": "store"
+  },
+  {
+   "id": "2130802747893231665",
+   "t": "tested Claude Explore by turning our SF office into a playable 3D game 👇",
+   "l": 3,
+   "th": "making"
+  },
+  {
+   "id": "2130957617761771574",
+   "t": "Ctrl+C, but classy. 🧩",
+   "l": 3,
+   "th": "same"
+  },
+  {
+   "id": "2130759634701218077",
+   "t": "artifacts means any type of like .exe or .msi or .dll or .dmg? So what i understood is, i can edit game artifacts too? means all type of artifact. If yes, i am thinking what will be future of software industry or just artifacts present inside explore?",
+   "l": 3,
+   "th": "how"
+  },
+  {
+   "id": "2130738374508237283",
+   "t": "Nah that’s super cool! Going to make content on this soon",
+   "l": 3,
+   "th": "making"
+  },
+  {
+   "id": "2130740138649211033",
+   "t": "half my team is going to remix that garden planner instead of working",
+   "l": 3,
+   "th": "making"
+  },
+  {
+   "id": "2130739126110478421",
+   "t": "pinterest for people who actually ship",
+   "l": 3,
+   "th": "store"
+  },
+  {
+   "id": "2130761591436226586",
+   "t": "Wait till people can sell on this store",
+   "l": 3,
+   "th": "sell"
+  },
+  {
+   "id": "2130763600931246131",
+   "t": "still bullish on code as content / youtube of software, claude just needs to collab w creators well",
+   "l": 2,
+   "th": "making"
+  },
+  {
+   "id": "2130739016505143533",
+   "t": "cool toys. export button when",
+   "l": 2,
+   "th": "how"
+  },
+  {
+   "id": "2130739191881601076",
+   "t": "So grok bot template sort of",
+   "l": 2,
+   "th": "store"
+  },
+  {
+   "id": "2130940680415609108",
+   "t": "When does this come to Europe?",
+   "l": 2,
+   "th": "europe"
+  },
+  {
+   "id": "2130753700977115270",
+   "t": "Browsing shared artifacts sounds handy",
+   "l": 2,
+   "th": "making"
+  },
+  {
+   "id": "2130742662294597990",
+   "t": "Very good but as always only for US, should be faster for other countries as well",
+   "l": 2,
+   "th": "europe"
+  },
+  {
+   "id": "2130890342945989067",
+   "t": "I create a lot of artifacts and share publicly on X. Will those also been added here?",
+   "l": 2,
+   "th": "how"
+  },
+  {
+   "id": "2130755400727159011",
+   "t": "Can’t wait for the eventual App Store!",
+   "l": 2,
+   "th": "store"
+  },
+  {
+   "id": "2130750695292727372",
+   "t": "Remixing someone else's artifact is way easier than starting from a blank prompt",
+   "l": 2,
+   "th": "making"
+  },
+  {
+   "id": "2130751267534229618",
+   "t": "Yea, this seems odd. Find what other people share and copy it is a choice for a feature. Can people making their assets public opt out?",
+   "l": 2,
+   "th": "private"
+  },
+  {
+   "id": "2130767568243675200",
+   "t": "available for eu ppl?",
+   "l": 2,
+   "th": "europe"
+  },
+  {
+   "id": "2130750849722830948",
+   "t": "At this point what is stopping you from killing github",
+   "l": 1,
+   "th": "store"
+  },
+  {
+   "id": "2130757929884377500",
+   "t": "How do you know which tools to trust? How are they maintained when you can copy them and the original can be changed? And classic, UK/EU left out 😭",
+   "l": 1,
+   "th": "private"
+  },
+  {
+   "id": "2130755398730985512",
+   "t": "can't wait to browse 40,000 slightly different pomodoro timers",
+   "l": 1,
+   "th": "same"
+  },
+  {
+   "id": "2130941575979311276",
+   "t": "Claude Artifacts = already existed, Sharing Artifacts with others = already possible. So why does this exploration experience require the Ultra plan? I don't really get it. Side projects like this, combined with the flattened app design, are making me a little anxious.",
+   "l": 1,
+   "th": "plan"
+  },
+  {
+   "id": "2130954599217721566",
+   "t": "so it's basically an app store where every app is someone's weekend prompt",
+   "l": 1,
+   "th": "store"
+  },
+  {
+   "id": "2131044613842428059",
+   "t": "I call it...\"Templates\"",
+   "l": 1,
+   "th": "store"
+  },
+  {
+   "id": "2130750557166137618",
+   "t": "I dont want my public artifatcs available to the whole world. I make them public for those with the link to use them (collegues and friends).",
+   "l": 1,
+   "th": "private"
+  },
+  {
+   "id": "2130744037196140952",
+   "t": "So Pinterest, but make it AI-native? 🤔",
+   "l": 1,
+   "th": "store"
+  },
+  {
+   "id": "2130747940914565525",
+   "t": "When monetization? My are artefacts are premium.",
+   "l": 1,
+   "th": "sell"
+  },
+  {
+   "id": "2130760080085717333",
+   "t": "Gotta love restricting it from EU and UK users, great way to build hype. FOMO activated!",
+   "l": 1,
+   "th": "europe"
+  },
+  {
+   "id": "2130751793290469533",
+   "t": "when will it be out for EU and UK? @claudeai",
+   "l": 1,
+   "th": "europe"
+  },
+  {
+   "id": "2130769427981627413",
+   "t": "So basically infinity personalized apps. Nice.",
+   "l": 1,
+   "th": "making"
+  },
+  {
+   "id": "2130754202326421542",
+   "t": "When will a store where I share become public for my apps, even allowing me to make them paid? I’m tired of downloading and installing!!!",
+   "l": 1,
+   "th": "sell"
+  },
+  {
+   "id": "2130738728268341580",
+   "t": "great for indie devs and seo too",
+   "l": 1,
+   "th": "making"
+  },
+  {
+   "id": "2130751011535102248",
+   "t": "The number of artefacts produced and shared has outgrown the Google Docs at my company :)",
+   "l": 1,
+   "th": "find"
+  },
+  {
+   "id": "2130753390565355667",
+   "t": "GitHub for Claude artifacts lol.",
+   "l": 1,
+   "th": "store"
+  },
+  {
+   "id": "2130746670287843577",
+   "t": "We want \"Duet\" in Europe.... We didn't ask for the \"Explore\"... t.b.h.",
+   "l": 1,
+   "th": "europe"
+  },
+  {
+   "id": "2130748122863386819",
+   "t": "can i sell artifacts?",
+   "l": 1,
+   "th": "sell"
+  },
+  {
+   "id": "2130763493393535172",
+   "t": "RIP App Store",
+   "l": 1,
+   "th": "store"
+  },
+  {
+   "id": "2130741574783091131",
+   "t": "So, it’s a bit like SharePoint, isn’t it?",
+   "l": 1,
+   "th": "store"
+  },
+  {
+   "id": "2130747565389779034",
+   "t": "Great addition! Can we also get that team can work together and see each other's chats in shared artifacts?",
+   "l": 1,
+   "th": "how"
+  },
+  {
+   "id": "2130743933173211637",
+   "t": "So if we have to share something we have to be on Ultra plan?",
+   "l": 1,
+   "th": "plan"
+  },
+  {
+   "id": "2130743601022017628",
+   "t": "not in EU or UK again",
+   "l": 1,
+   "th": "europe"
+  },
+  {
+   "id": "2130739553803886913",
+   "t": "Nooo that’s where I store my keys aha",
+   "l": 1,
+   "th": "private"
+  },
+  {
+   "id": "2131190770791256157",
+   "t": "There's a very good chance somebody in the office has already built the thing you're about to spend your entire afternoon building. This could save a lot of afternoons.",
+   "l": 1,
+   "th": "find"
+  },
+  {
+   "id": "2131179122084782168",
+   "t": "That awkward moment when that End of Year bonus dashboard the CFO was grinding on all weekend is made public to the organization. 😳",
+   "l": 1,
+   "th": "private"
+  },
+  {
+   "id": "2130961817019248879",
+   "t": "I created one but being in EU, probably I can only watch USA users enjoy it.",
+   "l": 1,
+   "th": "europe"
+  },
+  {
+   "id": "2130752709091635525",
+   "t": "should have called it Copy Pasta?",
+   "l": 1,
+   "th": "same"
+  },
+  {
+   "id": "2130779886172127743",
+   "t": "If you don't release features in the UK or EU, can we get a discounted price. We essentially pay the same for less features",
+   "l": 1,
+   "th": "europe"
+  },
+  {
+   "id": "2130738776666427787",
+   "t": "finally a reason to name my artifacts something other than untitled",
+   "l": 1,
+   "th": "making"
+  },
+  {
+   "id": "2130748688137961799",
+   "t": "bye bye App store. By by traditional browser..",
+   "l": 1,
+   "th": "store"
+  },
+  {
+   "id": "2130758590214590876",
+   "t": "One of the best things yall made so far, thank you!!",
+   "l": 1,
+   "th": "making"
+  },
+  {
+   "id": "2130740985923539064",
+   "t": "vibecoders copying other vibecoders",
+   "l": 1,
+   "th": "same"
+  },
+  {
+   "id": "2130760964756918706",
+   "t": "Github for people who never touched git",
+   "l": 1,
+   "th": "store"
+  },
+  {
+   "id": "2130738569710842292",
+   "t": "Okay now how about organize and browse your artifacts with filters and stuff 🙏 that page is a MESS for me 💀",
+   "l": 1,
+   "th": "find"
+  },
+  {
+   "id": "2130739160306921534",
+   "t": "This will change the game for my day job",
+   "l": 1,
+   "th": "making"
+  },
+  {
+   "id": "2130743398911131926",
+   "t": "Does the EU and UK block hit the company Explore page too, or only the public one?",
+   "l": 1,
+   "th": "europe"
+  },
+  {
+   "id": "2130798201909260474",
+   "t": "I honestly think this will be more useful for inspiration for Claude and humans rather than being an “app store”. Personal software is here and will will continue becoming bigger, but both humans and Claude, I think will always benefit from inspiration and somebody who has iterated on a problem previously",
+   "l": 1,
+   "th": "store"
+  },
+  {
+   "id": "2131175439074734114",
+   "t": "I don’t find any stimulus in copying a person’s idea. I hope I still have some intelligence and originality to create my own. It seems AI wants to create a population of idiots.",
+   "l": 0,
+   "th": "same"
+  },
+  {
+   "id": "2131013235356705085",
+   "t": "si potranno vendere?",
+   "l": 0,
+   "th": "sell"
+  },
+  {
+   "id": "2131344736976040393",
+   "t": "Europe :(",
+   "l": 0,
+   "th": "europe"
+  },
+  {
+   "id": "2130802469093724551",
+   "t": "Can you send me some examples of artifacts ?",
+   "l": 0,
+   "th": "how"
+  },
+  {
+   "id": "2130812046468063535",
+   "t": "The Team page is the sleeper feature here. At a startup half the useful internal tools are someone's artifact buried in an old chat nobody can find. A shared place to find and remix them fixes that.",
+   "l": 0,
+   "th": "find"
+  },
+  {
+   "id": "2131088136759361880",
+   "t": "do they let people monetize through this or no?",
+   "l": 0,
+   "th": "sell"
+  },
+  {
+   "id": "2131086043495399830",
+   "t": "Tip para equipos: antes de adaptar un artifact compartido, revisa qué datos e instrucciones trae dentro y cámbialos por los tuyos. Reutilizar ahorra tiempo, pero copiar a ciegas también copia supuestos. ¿Se podrá ver el prompt con que se creó cada uno?",
+   "l": 0,
+   "th": "private"
+  },
+  {
+   "id": "2130965324883165562",
+   "t": "As always its not available in the UK 🥲 Any idea when we get it?",
+   "l": 0,
+   "th": "europe"
+  },
+  {
+   "id": "2130802353729114498",
+   "t": "Copy and paste🫣",
+   "l": 0,
+   "th": "same"
+  },
+  {
+   "id": "2131108562609016958",
+   "t": "ok this is basically a free lead magnet... make a little tool your customers would actually use, share it, let people remix it. no landing page needed.",
+   "l": 0,
+   "th": "making"
+  },
+  {
+   "id": "2133292266274046094",
+   "t": "This will obviously lead to data leaks. Reign yourselves in. Just because you can do something doesn’t mean you should 🤦‍♂️",
+   "l": 0,
+   "th": "private"
+  },
+  {
+   "id": "2133181381337317403",
+   "t": "Why not in Germany ?",
+   "l": 0,
+   "th": "europe"
+  },
+  {
+   "id": "2132954708603986084",
+   "t": "EU when...?",
+   "l": 0,
+   "th": "europe"
+  },
+  {
+   "id": "2132953713375359480",
+   "t": "Not available in EU, yet.",
+   "l": 0,
+   "th": "europe"
+  },
+  {
+   "id": "2132648780977635358",
+   "t": "Made this today. Every app does a year-in-review. Claude didn't, so I built one. Find more like it (and make your own) on Claude's new Explore.",
+   "l": 0,
+   "th": "making"
+  },
+  {
+   "id": "2132495191252877461",
+   "t": "This actually inspired me to start a challenge. 100 weeks. 100 tools. 100 real problems. Already shipped the first one. Let's see if I can survive the next 99 😂",
+   "l": 0,
+   "th": "making"
+  },
+  {
+   "id": "2132207873182888083",
+   "t": "Would love a 3D / Three.js section on Explore — been building entire 60fps animated YouTube Shorts in Claude Code with zero Blender. Here's one frame-by-frame QA pass on a deep-sea scene 👇",
+   "l": 0,
+   "th": "making"
+  },
+  {
+   "id": "2131577217226338457",
+   "t": "Anthropic using customer data to learn and killing every software",
+   "l": 0,
+   "th": "private"
+  }
+ ],
+ "title": "Europe can’t use Explore, and that’s the top complaint",
+ "on": "24 Dec 2026",
+ "note": "34 replies only asked for a new model.",
+ "source": "Public replies on X, read through FxTwitter and sorted by hand. 200 of 1,107, the most liked ones."
+}

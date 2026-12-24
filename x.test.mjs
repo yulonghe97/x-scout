@@ -115,6 +115,15 @@ test("it counts the groups that an agent made, and says what it could not count"
   assert.equal(calls.length, before, "it counts the read that the groups came from");
 });
 
+test("the data of a saved read has the numbers of its list, and asks for nothing", async () => {
+  const before = calls.length;
+  const [one, many, replies] = (await Promise.all([["@ada"], ["@ada", "id:8"], ["50", "--replies"]].map((a) => run([...a, "--saved", "--json"])))).map((r) => JSON.parse(r.out));
+  assert.deepEqual(one.posts.map((p) => [p.id, p.n]).sort(), [["1", 2], ["10", undefined], ["2", 1]].sort());
+  assert.deepEqual(many.map((d) => d.user.handle).sort(), ["ada", "bob"]);
+  assert.deepEqual(replies.replies.map((r) => [r.id, r.n]), [["52", 1], ["51", 2], ["53", undefined]]);
+  assert.equal(calls.length, before);
+});
+
 test("a missing post is an error, not an empty answer", () => assert.rejects(readPost("404"), /no public post/));
 
 test("with no network, it says so at once", async () => {
@@ -178,7 +187,7 @@ test("the chart puts the best post on top and a normal one on the line", () => {
 });
 
 test("it also runs through a link, as npx starts it", { skip: process.platform === "win32" }, async () => {
-  const link = join(process.env.TMPDIR, "x-teardown");
+  const link = join(process.env.TMPDIR, "x-dashboards");
   symlinkSync(cli, link);
   assert.match((await run(["--help"], {}, link)).out, /Read public X posts/);
 });

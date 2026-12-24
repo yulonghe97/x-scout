@@ -1,6 +1,5 @@
 #!/usr/bin/env node
 // Reads public X posts through the FxTwitter API. No key, no login, no dependencies. Node 20 or later.
-// This file lives in https://github.com/yulonghe97/x-teardown. dashboard-anything has a copy: change it here first.
 import { mkdirSync, readFileSync, realpathSync, writeFileSync } from "node:fs";
 import { tmpdir, userInfo } from "node:os";
 import { dirname, join } from "node:path";
@@ -23,9 +22,10 @@ const HELP = `Read public X posts. No key, no login.
   --days 30      how far back to read an account
   --week         with several accounts: also every post from the last 7 days
   --groups f     count your own groups, by the numbers in the list: {"name": [1, 4, 9]}
+  --saved        use the copy of the last run, with no network, so the numbers stay the same
   --max 500      most replies to read
   --seconds 100  stop after this long and say what is missing
-  --json         data instead of Markdown
+  --json         data instead of Markdown. "n" is the number in the list
 
 In PowerShell, write a handle without the @.`;
 
@@ -62,7 +62,7 @@ const ask = (url) => get(url).catch((e) => ({ code: 0, body: {}, stop: e.message
 
 // ---- a copy of each read, in the temporary folder
 
-const file = (name) => join(tmpdir(), `x-teardown-${userInfo().uid}`, `${name.toLowerCase().replace(":", "-")}.json`);
+const file = (name) => join(tmpdir(), `x-dashboards-${userInfo().uid}`, `${name.toLowerCase().replace(":", "-")}.json`);
 function save(name, data) {
   mkdirSync(dirname(file(name)), { recursive: true });
   writeFileSync(file(name), JSON.stringify(data));
@@ -70,7 +70,7 @@ function save(name, data) {
 function load(name) {
   try { return JSON.parse(readFileSync(file(name), "utf8")); } catch { return null; }
 }
-const unread = () => new Error("There is no copy of this read. Run the same command without --groups first.");
+const unread = () => new Error("There is no copy of this read. Run the same command without --saved or --groups first.");
 
 // ---- shapes
 
@@ -196,6 +196,7 @@ export async function readReplies(id, { max = 500, seconds = 100, saved = false 
   const replies = [...seen.values()].sort((a, b) => b.likes - a.likes);
   const answers = new Map(replies.filter((r) => r.by.handle === post.by.handle).map((r) => [r.to, r.text]).reverse());
   for (const r of replies) if (r.by.handle !== post.by.handle) r.answer = answers.get(r.id) ?? null;
+  others({ post, thread, replies }).forEach((r, i) => { r.n = i + 1; });
   if (!saved) save(`post-${id}`, { post, thread, replies, left: s.left, at: now() });
   const all = replies.length >= post.replies || !s.left.length;
   const why = replies.length >= post.replies ? "" : all ? "X shows no more of them without a login" : seen.size >= max ? `stopped at --max ${max}` : `not complete: ${stop || "run the same command again to continue"}`;
@@ -273,6 +274,7 @@ export async function readUser(name, { days = 30, seconds = 100, saved = false }
     p.times = p.views && normal ? Math.round((p.views / normal) * 100) / 100 : null;
     p.young = since(1)(p);
   }
+  ranked(posts).forEach((p, i) => { if (!p.young) p.n = i + 1; });
   const sum = (k) => settled.reduce((a, p) => a + p[k], 0);
   const per1k = settled.length ? Math.round((sum("saves") / sum("views")) * 1e5) / 100 : 0;
   const missing = s.done ? "" : `it reaches back to ${date(s.back)} only, and the normal post can still change. ${stop || "Run the same command again to continue"}`;
@@ -430,16 +432,16 @@ export const markdown = (d, { week = false } = {}) => (Array.isArray(d) ? accoun
 // ---- command line
 
 async function main() {
-  const { values: o, positionals } = parseArgs({ allowPositionals: true, options: { replies: { type: "boolean" }, week: { type: "boolean" }, groups: { type: "string" }, json: { type: "boolean" }, help: { type: "boolean", short: "h" }, days: { type: "string", default: "30" }, max: { type: "string", default: "500" }, seconds: { type: "string", default: "100" } } });
+  const { values: o, positionals } = parseArgs({ allowPositionals: true, options: { replies: { type: "boolean" }, saved: { type: "boolean" }, week: { type: "boolean" }, groups: { type: "string" }, json: { type: "boolean" }, help: { type: "boolean", short: "h" }, days: { type: "string", default: "30" }, max: { type: "string", default: "500" }, seconds: { type: "string", default: "100" } } });
   if (o.help || !positionals.length) { console.log(HELP); process.exitCode = o.help ? 0 : 1; return; }
   const opt = { days: Number(o.days), max: Number(o.max), seconds: Number(o.seconds) };
   if (Object.values(opt).some((v) => !(v > 0))) throw new Error("--days, --max and --seconds take a number above 0.");
   const asked = positionals.map(parse);
+  // Groups count the copy that their numbers came from, never a new read.
+  const how = { ...opt, saved: Boolean(o.saved || o.groups) };
   let d;
   if (asked.length === 1) {
     const { user, post: id } = asked[0];
-    // Groups count the copy that their numbers came from, never a new read.
-    const how = { ...opt, saved: Boolean(o.groups) };
     d = user ? await readUser(user, how) : await (o.replies || o.groups ? readReplies : readPost)(id, how);
     if (o.groups) {
       const c = counted(d, JSON.parse(readFileSync(o.groups, "utf8")));
@@ -453,7 +455,7 @@ async function main() {
     const next = asked.values();
     const end = Date.now() + opt.seconds * 1000;
     await Promise.all([1, 2].map(async () => {
-      for (const { user } of next) await readUser(user, { ...opt, seconds: (end - Date.now()) / 1000 }).then((x) => d.push(x), (e) => { console.error(e.message); process.exitCode = 1; });
+      for (const { user } of next) await readUser(user, { ...how, seconds: (end - Date.now()) / 1000 }).then((x) => d.push(x), (e) => { console.error(e.message); process.exitCode = 1; });
     }));
     if (!d.length) return;
   }

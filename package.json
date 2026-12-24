@@ -1,13 +1,13 @@
 {
-  "name": "x-teardown",
+  "name": "x-dashboards",
   "version": "1.0.0",
-  "description": "Read public X posts with no API key: every post against a normal one, the replies, and which ones got no answer.",
+  "description": "Read public X posts with no API key: every post against a normal one, the replies, and who still waits for an answer.",
   "type": "module",
   "bin": "x.mjs",
   "exports": "./x.mjs",
   "files": ["x.mjs"],
   "engines": { "node": ">=20" },
   "scripts": { "test": "node --test" },
-  "repository": "github:yulonghe97/x-teardown",
+  "repository": "github:yulonghe97/x-dashboards",
   "license": "MIT"
 }
