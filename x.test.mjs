@@ -23,13 +23,14 @@ const server = createServer((req, res) => {
   if (u.pathname === "/ada") return send(200, { id: 7 });
   if (u.pathname === "/2/profile/id:7/statuses") {
     if (!u.searchParams.has("with_replies")) return send(500, {});
-    if (!u.searchParams.has("cursor")) return send(200, { results: [post(1, { quote: { author: other, text: "the point" } }), post(2, { views: 1000, article: { title: "Long read", preview_text: "It starts" } }), post(3, { replying_to: { status: "9" } }), post(4, { text: "@bob hi" }), post(5, { author: other }), post(6, { reposted_by: who }), post(10, { created_timestamp: now - 60, views: 5 })], cursor: { bottom: "p2" } });
+    if (!u.searchParams.has("cursor")) return send(200, { results: [post(1, { quote: { author: other, text: "the point" } }), post(2, { views: 1000, text: "https://x.com/i/article/2", article: { title: "Long read", preview_text: "It starts" } }), post(3, { replying_to: { status: "9" } }), post(4, { text: "@bob hi" }), post(5, { author: other }), post(6, { reposted_by: who }), post(10, { created_timestamp: now - 60, views: 5 })], cursor: { bottom: "p2" } });
     if (broken-- > 0) return send(500, {});
     return send(200, { results: [post(11, { created_timestamp: now - 90 * 86400 })], cursor: { bottom: "p3" } });
   }
   if (u.pathname === "/2/profile/id:8/statuses") return send(200, { results: [post(80, { author: other, views: 40, bookmarks: 4, created_timestamp: now - 2 * 86400 }), post(81, { author: other, created_timestamp: now - 90 * 86400 })], cursor: { bottom: "end" } });
   if (u.pathname === "/2/thread/50") return send(200, { status: post(50, { replies: 5 }), thread: null });
   if (u.pathname === "/2/conversation/50") return send(200, { replies: [post(51, { author: other, likes: 1, text: "@ada when?", replying_to: { status: "50" } }), post(53, { likes: 0, text: "@bob soon", replying_to: { status: "51" } }), post(52, { author: other, likes: 8, replying_to: { status: "50" }, media: { photos: [{ url: "https://i.mg/a.jpg" }], videos: [{ thumbnail_url: "https://i.mg/b.jpg" }] }, quote: { author: who, text: "the source" } })], cursor: { bottom: "same" } });
+  if (u.pathname === "/2/thread/70") return send(200, { status: post(70, { text: "We built our own. https://x.com/i/article/9", article: { title: "How", preview_text: "Imagine this" } }), thread: null });
   if (u.pathname === "/2/thread/60") return send(200, { status: post(60, { replies: 4 }), thread: null });
   if (u.pathname === "/2/conversation/60") {
     const say = (id, text) => post(id, { author: other, text, replying_to: { status: "60" } });
@@ -157,6 +158,12 @@ test("an article becomes Markdown", () => {
   content.entityMap.push({ key: "2", value: { type: "MEDIA", data: { mediaItems: [{ mediaId: "9" }] } } });
   content.blocks.push({ type: "atomic", text: " ", entityRanges: [{ key: 2, offset: 0, length: 1 }] });
   assert.equal(articleText({ content, media_entities: [{ media_id: "9", media_info: { original_img_url: "https://i.mg/9.jpg" } }] }), "## Why\n\nsee [this](https://a.b) now\n\n1. one\n\n2. two\n\n```\nx\n```\n\n![image](https://i.mg/9.jpg)");
+});
+
+test("a post keeps its own words when it also has an article", async () => {
+  const { post: p, thread } = await readPost("70");
+  assert.deepEqual([p.text, p.title, p.article], ["We built our own.", "How", "Imagine this"]);
+  assert.match(markdown({ post: p, thread }), /> We built our own\.\n> \n> Article: How\n> \n> Imagine this$/);
 });
 
 test("the median is the middle", () => assert.deepEqual([median([3, 1, 2]), median([4, 1, 2, 3]), median([])], [2, 2.5, 0]));

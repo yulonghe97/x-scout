@@ -82,32 +82,38 @@ const images = (s) => [...(s.media?.photos ?? []).map((p) => p.url), ...(s.media
 const place = (a) => (typeof a.location === "string" ? a.location : (a.location?.location ?? ""));
 const site = (a) => (typeof a.website === "string" ? a.website : (a.website?.url ?? ""));
 
-export const tidy = (s) => ({
-  id: s.id,
-  url: `https://x.com/${s.author.screen_name}/status/${s.id}`,
-  t: s.created_timestamp,
+export function tidy(s) {
   // A list of posts gives only the start of an article. Read the post itself for all of it.
-  text: s.article ? articleText(s.article) || s.article.preview_text || "" : (s.text ?? ""),
-  ...(s.article && { title: s.article.title }),
-  views: s.views ?? null,
-  saves: s.bookmarks ?? 0,
-  likes: s.likes ?? 0,
-  replies: s.replies ?? 0,
-  reposts: s.reposts ?? 0,
-  media: media(s),
-  ...(images(s).length && { images: images(s) }),
-  ...(s.quote && { quotes: { by: s.quote.author?.screen_name, text: s.quote.text } }),
-  ...(s.replying_to?.status && { to: s.replying_to.status }),
-  by: {
-    handle: s.author.screen_name,
-    name: s.author.name,
-    bio: (s.author.description ?? "").replace(/\s+/g, " ").trim(),
-    place: place(s.author),
-    site: site(s.author),
-    followers: s.author.followers ?? 0,
-    avatar: s.author.avatar_url ?? "",
-  },
-});
+  const article = s.article ? articleText(s.article) || s.article.preview_text || "" : "";
+  const said = (s.text ?? "").replace(/\s*https?:\/\/x\.com\/i\/article\/\d+\s*$/, "");
+  return {
+    id: s.id,
+    url: `https://x.com/${s.author.screen_name}/status/${s.id}`,
+    t: s.created_timestamp,
+    // A post can be only an article, or its own words and an article.
+    text: said || article,
+    ...(s.article && { title: s.article.title }),
+    ...(said && article && { article }),
+    views: s.views ?? null,
+    saves: s.bookmarks ?? 0,
+    likes: s.likes ?? 0,
+    replies: s.replies ?? 0,
+    reposts: s.reposts ?? 0,
+    media: media(s),
+    ...(images(s).length && { images: images(s) }),
+    ...(s.quote && { quotes: { by: s.quote.author?.screen_name, text: s.quote.text } }),
+    ...(s.replying_to?.status && { to: s.replying_to.status }),
+    by: {
+      handle: s.author.screen_name,
+      name: s.author.name,
+      bio: (s.author.description ?? "").replace(/\s+/g, " ").trim(),
+      place: place(s.author),
+      site: site(s.author),
+      followers: s.author.followers ?? 0,
+      avatar: s.author.avatar_url ?? "",
+    },
+  };
+}
 
 /** X articles come as Draft.js blocks. */
 export function articleText({ content, media_entities }) {
@@ -283,13 +289,13 @@ const cut = (t, max) => ([...t].length > max ? `${[...t].slice(0, max).join("").
 const quote = (t) => t.split("\n").map((l) => `> ${l}`).join("\n");
 const cell = (t, max = 70) => cut(t.replace(/https?:\S+/g, "").replace(/[|`[\]<>*_#\\\s]+/g, " ").trim(), max) || "(no words)";
 const words = (r, none = "(no words)") => ({ ...r, text: r.text.replace(/^(@\w+\s*)+/, "") || none });
-const body = (p) => [p.title && quote(`Article: ${p.title}\n`), quote(p.text), p.quotes && `>\n> Quotes @${p.quotes.by}:\n${quote(quote(p.quotes.text ?? ""))}`, p.images && `\nImages: ${p.images.join(" ")}`].filter(Boolean).join("\n");
+const body = (p) => [p.article && quote(`${p.text}\n`), p.title && quote(`Article: ${p.title}\n`), quote(p.article ?? p.text), p.quotes && `>\n> Quotes @${p.quotes.by}:\n${quote(quote(p.quotes.text ?? ""))}`, p.images && `\nImages: ${p.images.join(" ")}`].filter(Boolean).join("\n");
 const line = (p) => `${date(p.t)}, ${n(p.views)} views, ${n(p.likes)} likes, ${n(p.saves)} saves, ${p.media}${p.young ? ", less than a day old" : ""}`;
 // In a list, each post is one line of facts and one line of words. The link has the rest.
 const flat = (t, max) => cut(t.replace(/\s+/g, " ").trim(), max);
 const item = (p, i) => [
   `${p.young ? "New " : i == null ? "" : `#${i + 1} `}${times(p.times)} ${date(p.t)}, ${p.media}, ${n(p.views)} views, ${n(p.likes)} likes, ${n(p.saves)} saves, ${p.id}`,
-  `> ${p.title ? `Article: ${flat(p.title, 120)}. ` : ""}${flat(p.text, 240)}${p.quotes ? ` [quotes @${p.quotes.by}: ${flat(p.quotes.text ?? "", 120)}]` : ""}`,
+  `> ${p.title && !p.article ? `Article: ${flat(p.title, 120)}. ` : ""}${flat(p.text, 240)}${p.article ? ` [article: ${flat(p.title, 120)}]` : ""}${p.quotes ? ` [quotes @${p.quotes.by}: ${flat(p.quotes.text ?? "", 120)}]` : ""}`,
 ].join("\n");
 /** What a list shows, in the order of its numbers. A post under a day old has no number: it still climbs. */
 const ranked = (posts) => [...posts.filter((p) => !p.young).toSorted((a, b) => (b.times ?? -1) - (a.times ?? -1)), ...posts.filter((p) => p.young)];
@@ -327,7 +333,7 @@ export function chart(posts) {
   return [...rows.map((r, i) => `${name(i)} ${r.join("")}${i === top * 3 ? " normal" : ""}`.trimEnd()), `${" ".repeat(8)}${date(from)}${date(to).padStart(wide - 10)}`, "", key].join("\n");
 }
 
-const table = (posts) => ["| | Against normal | Views | Saves (for 1,000 views) | Post |", "|---|---:|---:|---:|---|", ...best(posts).slice(0, 5).map((p, i) => `| ${i + 1} | ${times(p.times)} | ${n(p.views)} | ${n(p.saves)} (${((1000 * p.saves) / p.views).toFixed(1)}) | [${cell(p.title ?? p.text)}](${p.url}) |`)].join("\n");
+const table = (posts) => ["| | Against normal | Views | Saves (for 1,000 views) | Post |", "|---|---:|---:|---:|---|", ...best(posts).slice(0, 5).map((p, i) => `| ${i + 1} | ${times(p.times)} | ${n(p.views)} | ${n(p.saves)} (${((1000 * p.saves) / p.views).toFixed(1)}) | [${cell(p.article ? p.text : (p.title ?? p.text))}](${p.url}) |`)].join("\n");
 
 function kinds(posts) {
   const of = (p) => (p.title ? "article" : /image/.test(p.media) ? "image" : p.media);
