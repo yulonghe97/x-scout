@@ -67,7 +67,7 @@
 
 **怎么配合：** 读取器拿到人和帖子，agent 找出还没人说的话。定时任务每天早上跑一次，页面让你在手机上一条条处理。
 
-[判断标准](jobs/ten-posts/JOB.md) · [做成页面的样子](https://artifact.cafe/a/l32w0mu73i) · 已经有人在手动做这件事：[1](https://x.com/itsmarcosruiz/status/2047298062541005149)、[2](https://x.com/KinGao476942/status/2112198262661017812)
+[判断标准](jobs/ten-posts/JOB.md) · [做成页面的样子](https://artifact.cafe/a/ten-posts-to-answer-rfl0jz) · 已经有人在手动做这件事：[1](https://x.com/itsmarcosruiz/status/2047298062541005149)、[2](https://x.com/KinGao476942/status/2112198262661017812)
 
 ### 3. 和你刚发的帖子最相关的几条
 

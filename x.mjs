@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Reads public X posts through the FxTwitter API. No key, no login, no dependencies. Node 20 or later.
-import { mkdirSync, readFileSync, realpathSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, realpathSync, renameSync, writeFileSync } from "node:fs";
 import { tmpdir, userInfo } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -76,7 +76,10 @@ const ask = (url) => get(url).catch((e) => ({ code: 0, body: {}, stop: e.message
 const file = (name) => join(tmpdir(), `x-scout-${userInfo().uid}`, `${name.toLowerCase().replace(":", "-")}.json`);
 function save(name, data) {
   mkdirSync(dirname(file(name)), { recursive: true });
-  writeFileSync(file(name), JSON.stringify(data));
+  // An agent can run two commands at once on the same account. A rename is never seen half done.
+  const part = `${file(name)}.${process.pid}`;
+  writeFileSync(part, JSON.stringify(data));
+  renameSync(part, file(name));
 }
 function load(name) {
   try { return JSON.parse(readFileSync(file(name), "utf8")); } catch { return null; }
@@ -280,7 +283,7 @@ export async function readUser(name, { days = 30, seconds = 100, saved = false }
     s.cursor = next ?? s.cursor;
     s.at = now();
   }
-  save(`${name}-${days}`, s);
+  if (!saved) save(`${name}-${days}`, s);
   if (!s.who && stop) throw new Error(stop);
   if (!s.who) throw new Error(`No posts came back for ${name.startsWith("id:") ? name : `@${name}`}. The account may be private or empty. If it is not, try again in a few minutes.`);
 

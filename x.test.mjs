@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
-import { mkdtempSync, symlinkSync, writeFileSync } from "node:fs";
+import { mkdtempSync, statSync, symlinkSync, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
-import { tmpdir } from "node:os";
+import { tmpdir, userInfo } from "node:os";
 import { join } from "node:path";
 import { after, test } from "node:test";
 import { fileURLToPath } from "node:url";
@@ -130,6 +130,15 @@ test("the data of a saved read has the numbers of its list, and asks for nothing
   assert.deepEqual(many.map((d) => d.user.handle).sort(), ["ada", "bob"]);
   assert.deepEqual(replies.replies.map((r) => [r.id, r.n]), [["52", 1], ["51", 2], ["53", undefined]]);
   assert.equal(calls.length, before);
+});
+
+test("a run replaces its copy and never writes into it, so two runs at once always see a whole one", { skip: process.platform === "win32" }, async () => {
+  const copy = () => statSync(join(process.env.TMPDIR, `x-scout-${userInfo().uid}`, "ada-30.json"));
+  const before = copy();
+  await run(["@ada", "--saved"]);
+  assert.equal(copy().mtimeMs, before.mtimeMs, "--saved only reads");
+  await run(["@ada"]);
+  assert.notEqual(copy().ino, before.ino);
 });
 
 test("a list of people has bios and numbers, and it saves the name lookups that come after it", async () => {

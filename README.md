@@ -67,7 +67,7 @@ You get the point to make, not a reply to paste. X published the code of its fee
 
 **Works together:** the reader gets the people and their posts. Your agent finds what nobody said yet. A schedule runs it each morning, and a page keeps the list on your phone.
 
-[How it decides](jobs/ten-posts/JOB.md) · [As a page](https://artifact.cafe/a/l32w0mu73i) · People already do this by hand: [1](https://x.com/itsmarcosruiz/status/2047298062541005149), [2](https://x.com/KinGao476942/status/2112198262661017812)
+[How it decides](jobs/ten-posts/JOB.md) · [As a page](https://artifact.cafe/a/ten-posts-to-answer-rfl0jz) · People already do this by hand: [1](https://x.com/itsmarcosruiz/status/2047298062541005149), [2](https://x.com/KinGao476942/status/2112198262661017812)
 
 ### 3. Posts close to the one you just published
 
