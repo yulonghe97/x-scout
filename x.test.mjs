@@ -21,6 +21,8 @@ const server = createServer((req, res) => {
   const send = (code, body) => { res.writeHead(code, { "content-type": "application/json" }); res.end(JSON.stringify(body)); };
   if (u.pathname === "/2/profile/ada") return send(404, { code: 404 });
   if (u.pathname === "/ada") return send(200, { id: 7 });
+  if (u.pathname === "/newer") { res.writeHead(200); return res.end('{"description":"born after 2016","id":965583025957371904}'); }
+  if (u.pathname === "/2/profile/id:965583025957371904/statuses") return send(200, { results: [post(90, { author: { ...who, id: "965583025957371904", screen_name: "newer" }, created_timestamp: now - 5 * 3600 })] });
   if (u.pathname === "/2/profile/id:7/statuses") {
     if (!u.searchParams.has("with_replies")) return send(500, {});
     if (!u.searchParams.has("cursor")) return send(200, { results: [post(1, { quote: { author: other, text: "the point" } }), post(2, { views: 1000, text: "https://x.com/i/article/2", article: { title: "Long read", preview_text: "It starts" } }), post(3, { replying_to: { status: "9" } }), post(4, { text: "@bob hi" }), post(5, { author: other }), post(6, { reposted_by: who }), post(10, { created_timestamp: now - 60, views: 5 })], cursor: { bottom: "p2" } });
@@ -37,6 +39,8 @@ const server = createServer((req, res) => {
     if (!u.searchParams.has("cursor")) return send(200, { replies: [say(61, "@ada how much?"), say(62, "@ada nice")], cursor: { bottom: "p2" } });
     return wall-- > 0 ? send(403, {}) : send(200, { replies: [say(63, "@ada 🎉"), say(64, "@ada")] });
   }
+  if (u.pathname === "/2/profile/id:7/following") return u.searchParams.has("cursor") ? send(200, { results: [{ ...who, id: "12", screen_name: "Cy", location: "Lyon", statuses: 40 }] }) : send(200, { results: [{ ...other, statuses: 3 }], cursor: { bottom: "p2" } });
+  if (u.pathname === "/2/status/50/reposts") return send(200, { results: [other], cursor: { bottom: "same" } });
   if (u.pathname === "/2/thread/404") return send(404, {});
   return send(500, {});
 });
@@ -67,6 +71,10 @@ test("an account survives a failed name lookup, a dead route, and a broken page"
   const before = calls.length;
   await readUser("ada", { days: 30, seconds: 20 });
   assert.equal(calls.length, before, "a finished read is reused");
+});
+
+test("the long number of a newer account is not rounded", async () => {
+  assert.equal((await readUser("newer", { seconds: 5 })).posts[0].id, "90");
 });
 
 test("several accounts stand side by side, and one bad name does not stop the others", async () => {
@@ -124,6 +132,39 @@ test("the data of a saved read has the numbers of its list, and asks for nothing
   assert.equal(calls.length, before);
 });
 
+test("a list of people has bios and numbers, and it saves the name lookups that come after it", async () => {
+  assert.match((await run(["@ada", "--following"])).out, /^# Who @ada follows: 2 people\n\nThe newest first\.\n\n#1 @bob, 9 followers, 3 posts\n> Builds engines\n\n#2 @Cy, 9 followers, 40 posts, Lyon\n/);
+  assert.match((await run(["@ada", "--following", "--max", "1"])).out, /1 people\n\nThe newest first, stopped at --max 1\.\n\n#1/, "a limit that the user set is not a failure");
+  assert.match((await run(["https://x.com/ada/status/50", "--reposts"])).out, /^# Who reposted https:\/\/x\.com\/i\/status\/50: 1 people\n\nX shows only some of them, in its own order\.\n/);
+  const before = calls.length;
+  await run(["@cy", "--new", "48", "--seconds", "2"]);
+  assert.ok(calls.slice(before).length && calls.slice(before).every((c) => c.startsWith("/2/profile/id:12/statuses")), "no lookup by name");
+});
+
+test("it shows who an account answers, and counts them by person", async () => {
+  const { out } = await run(["@ada", "--answered"]);
+  assert.match(out, /^# Who @ada answers: 1 posts by 1 accounts, back to \S+\n\nThe newest.*\n\n#1 \S+, @bob, 9 followers, 2 likes, 5\nBio: > Builds engines\n> post 5\n$/, "not its own posts, and not its reposts");
+  const groups = join(process.env.TMPDIR, "asked.json");
+  writeFileSync(groups, JSON.stringify({ "Money on hold": [1] }));
+  assert.match((await run(["@ada", "--answered", "--groups", groups])).out, /^\| Theme \| People \| Posts \| Most liked \|\n.*\n\| Money on hold \| 1 \| 1 \| \[post 5\]\(\S+\) \|\n\n1 of 1 posts are in a group\./);
+});
+
+test("new posts from many accounts come fastest first, and it says whom it could not read", async () => {
+  const args = ["@ada", "id:8", "id:404", "--new", "60"];
+  const { code, out } = await run([...args, "--seconds", "12"]);
+  assert.equal(code, 0);
+  assert.match(out, /^# The last 60 hours: 2 posts from 2 accounts\n\nNot read: id:404\n\nThe fastest first\./);
+  assert.match(out, /#1 5 views an hour, 1 h old, 5 views, 0 replies, text, @ada, 9 followers, answers \d+ a day, 10\n> post 10\n\n#2 1 views an hour, 48 h old, 40 views, .*@bob.*, 80\n> post 80\n$/, "the older posts are out");
+  const before = calls.length;
+  assert.deepEqual(JSON.parse((await run([...args, "--saved", "--json"])).out).posts.map((p) => [p.n, p.id]), [[1, "10"], [2, "80"]]);
+  assert.match((await run(["@ada", "--new", "60", "--saved"])).err, /no copy of this read/, "the copy belongs to the same names");
+  assert.equal(calls.length, before);
+});
+
+test("it says which list needs a link and which needs a handle", async () => {
+  for (const [args, say] of [[["@ada", "--replies"], /--replies takes one post link/], [["50", "--answered"], /--answered takes one @handle/], [["50", "--new", "48"], /--new takes one or more @handles/], [["@ada", "@bob", "--following"], /--following takes one @handle/], [["@ada", "--following", "--answered"], /one list at a time/]]) assert.match((await run(args)).err, say);
+});
+
 test("a missing post is an error, not an empty answer", () => assert.rejects(readPost("404"), /no public post/));
 
 test("with no network, it says so at once", async () => {
@@ -131,11 +172,9 @@ test("with no network, it says so at once", async () => {
   await new Promise((r) => gone.listen(0, r));
   const X_API = `http://127.0.0.1:${gone.address().port}`;
   await new Promise((r) => gone.close(r));
-  for (const arg of ["https://x.com/jack/status/20", "@grace"]) {
-    const start = Date.now();
-    assert.match((await run([arg], { X_API })).err, /Can't reach .* with network access/);
-    assert.ok(Date.now() - start < 6000, "an agent must not wait a minute to hear this");
-  }
+  const start = Date.now();
+  for (const { err } of await Promise.all([["https://x.com/jack/status/20"], ["@grace"], ["@grace", "@hopper", "--new", "48"], ["@grace", "--answered"], ["@grace", "--following"]].map((args) => run(args, { X_API })))) assert.match(err, /Can't reach .* with network access/);
+  assert.ok(Date.now() - start < 6000, "an agent must not wait a minute to hear this");
 });
 
 test("when the service says no, it stops after one request", async () => {
@@ -187,7 +226,7 @@ test("the chart puts the best post on top and a normal one on the line", () => {
 });
 
 test("it also runs through a link, as npx starts it", { skip: process.platform === "win32" }, async () => {
-  const link = join(process.env.TMPDIR, "x-dashboards");
+  const link = join(process.env.TMPDIR, "x-scout");
   symlinkSync(cli, link);
   assert.match((await run(["--help"], {}, link)).out, /Read public X posts/);
 });

@@ -14,16 +14,20 @@ const now = () => Math.floor(Date.now() / 1000);
 
 const HELP = `Read public X posts. No key, no login.
 
-  node x.mjs <post link>              the post, its thread, or the full article
-  node x.mjs <post link> --replies    the replies too, and which ones the author answered
-  node x.mjs @handle                  every original post against a normal one
-  node x.mjs @one @two @three         the accounts side by side
+  node x.mjs <post link>                 the post, its thread, or the full article
+  node x.mjs <post link> --replies       the replies too, and which ones the author answered
+  node x.mjs <post link> --reposts       who reposted it, with their bios
+  node x.mjs @handle                     every original post against a normal one
+  node x.mjs @handle --answered          the people that this account answers, and what they said
+  node x.mjs @handle --following         who it follows, with their bios. Also: --followers
+  node x.mjs @one @two @three            the accounts side by side
+  node x.mjs @one @two @three --new 48   what they posted in the last 48 hours, fastest first
 
   --days 30      how far back to read an account
   --week         with several accounts: also every post from the last 7 days
   --groups f     count your own groups, by the numbers in the list: {"name": [1, 4, 9]}
   --saved        use the copy of the last run, with no network, so the numbers stay the same
-  --max 500      most replies to read
+  --max 500      most replies or people to read
   --seconds 100  stop after this long and say what is missing
   --json         data instead of Markdown. "n" is the number in the list
 
@@ -39,22 +43,29 @@ export function parse(arg) {
   throw new Error(`Give a post link or an @handle, not "${arg}".`);
 }
 
+/** Some answers give the number of an account as a bare number, and JavaScript rounds a long one. Keep it as text. */
+const json = (text) => { try { return JSON.parse(text.replace(/"id":\s*(\d{16,})/g, '"id":"$1"')); } catch { return {}; } };
+
+/** An error that every other request would get too: no network, or a service that says no. */
+const wall = (why) => Object.assign(new Error(why), { wall: true });
+
 let blocked = 0;
 async function get(url) {
-  await wait(300); // One page after the other, with a short rest, fails far less than a rush.
+  // One page after the other, with a short rest, fails far less than a rush. Your own server needs no rest.
+  if (!process.env.X_API) await wait(300);
   let r;
   try {
     r = await fetch(url, { headers: { "User-Agent": "x.mjs/1.0" }, signal: AbortSignal.timeout(20000) });
     blocked = 0;
     // The service is free and shared. When it says no, stop: more tries make it worse.
-    if (![403, 429].includes(r.status) || !url.startsWith(API)) return { code: r.status, body: await r.json().catch(() => ({})) };
+    if (![403, 429].includes(r.status) || !url.startsWith(API)) return { code: r.status, body: json(await r.text()) };
   } catch (e) {
     // The sandbox of an agent often has no network. Say so at once: more tries can't help.
     const why = e.cause?.code;
-    if (/^(ENOTFOUND|EAI_AGAIN|EPERM|EACCES|ENETUNREACH|ECONNREFUSED)$/.test(why) && ++blocked > 1) throw new Error(`Can't reach ${new URL(url).host} from here (${why}). If you run in a sandbox, run the same command again with network access.`);
+    if (/^(ENOTFOUND|EAI_AGAIN|EPERM|EACCES|ENETUNREACH|ECONNREFUSED)$/.test(why) && ++blocked > 1) throw wall(`Can't reach ${new URL(url).host} from here (${why}). If you run in a sandbox, run the same command again with network access.`);
     return { code: 0, body: {} };
   }
-  throw new Error(`${new URL(API).host} refuses requests from this network now (${r.status}). It can be too many requests, or the address of a VPN. Wait ten minutes before you run this again.`);
+  throw wall(`${new URL(API).host} refuses requests from this network now (${r.status}). It can be too many requests, or the address of a VPN. Wait ten minutes before you run this again.`);
 }
 
 /** The same, for the middle of a long read: a half read is worth keeping, so the reason to stop is a value and not an error. */
@@ -62,7 +73,7 @@ const ask = (url) => get(url).catch((e) => ({ code: 0, body: {}, stop: e.message
 
 // ---- a copy of each read, in the temporary folder
 
-const file = (name) => join(tmpdir(), `x-dashboards-${userInfo().uid}`, `${name.toLowerCase().replace(":", "-")}.json`);
+const file = (name) => join(tmpdir(), `x-scout-${userInfo().uid}`, `${name.toLowerCase().replace(":", "-")}.json`);
 function save(name, data) {
   mkdirSync(dirname(file(name)), { recursive: true });
   writeFileSync(file(name), JSON.stringify(data));
@@ -70,6 +81,7 @@ function save(name, data) {
 function load(name) {
   try { return JSON.parse(readFileSync(file(name), "utf8")); } catch { return null; }
 }
+const ids = load("ids") ?? {}; // name lookups fail in waves, so each number is kept
 const unread = () => new Error("There is no copy of this read. Run the same command without --saved or --groups first.");
 
 // ---- shapes
@@ -81,6 +93,16 @@ const media = (s) => {
 const images = (s) => [...(s.media?.photos ?? []).map((p) => p.url), ...(s.media?.videos ?? []).map((v) => v.thumbnail_url)].filter(Boolean);
 const place = (a) => (typeof a.location === "string" ? a.location : (a.location?.location ?? ""));
 const site = (a) => (typeof a.website === "string" ? a.website : (a.website?.url ?? ""));
+
+const person = (a) => ({
+  handle: a.screen_name,
+  name: a.name,
+  bio: (a.description ?? "").replace(/\s+/g, " ").trim(),
+  place: place(a),
+  site: site(a),
+  followers: a.followers ?? 0,
+  avatar: a.avatar_url ?? "",
+});
 
 export function tidy(s) {
   // A list of posts gives only the start of an article. Read the post itself for all of it.
@@ -103,15 +125,7 @@ export function tidy(s) {
     ...(images(s).length && { images: images(s) }),
     ...(s.quote && { quotes: { by: s.quote.author?.screen_name, text: s.quote.text } }),
     ...(s.replying_to?.status && { to: s.replying_to.status }),
-    by: {
-      handle: s.author.screen_name,
-      name: s.author.name,
-      bio: (s.author.description ?? "").replace(/\s+/g, " ").trim(),
-      place: place(s.author),
-      site: site(s.author),
-      followers: s.author.followers ?? 0,
-      avatar: s.author.avatar_url ?? "",
-    },
+    by: person(s.author),
   };
 }
 
@@ -175,7 +189,7 @@ export async function readReplies(id, { max = 500, seconds = 100, saved = false 
   let [failed, dry, stop] = [0, 0, ""];
   while (s.left.length && seen.size < max && Date.now() < end) {
     const [mode, cursor] = s.left[0];
-    const { code, body, stop: no } = await ask(`${API}/2/conversation/${id}?ranking_mode=${mode}${cursor && `&cursor=${encodeURIComponent(cursor)}`}`);
+    const { code, body, stop: no } = await ask(`${API}/2/conversation/${id}?ranking_mode=${mode}${at(cursor)}`);
     if (code !== 200) {
       stop = no ?? "";
       if (stop || ++failed > 6) break;
@@ -205,19 +219,32 @@ export async function readReplies(id, { max = 500, seconds = 100, saved = false 
 
 // ---- an account
 
-async function findUser(name, end) {
+async function findUser(name, end, tries = 6) {
   if (name.startsWith("id:")) return name.slice(3);
-  const lost = new Error(`No answer for @${name}. Check the spelling. If it is right, try again in a few minutes.`);
-  for (let k = 0; Date.now() < end; k++) {
+  const key = name.toLowerCase();
+  for (let k = 0; !ids[key] && k < tries && Date.now() < end; k++) {
+    if (k) await wait(1000 * k);
     // Name lookups fail in waves, and the two services fail at different times.
-    const a = await get(`${API}/2/profile/${name}`);
-    if (a.body.user?.id) return String(a.body.user.id);
-    const b = await get(`${HANDLES}/${name}`);
-    if (b.body.id) return String(b.body.id);
-    if (k === 5) throw lost;
-    await wait(1000 * (k + 1));
+    for (const url of [`${HANDLES}/${name}`, `${API}/2/profile/${name}`]) {
+      const { body } = await get(url);
+      const id = body.id ?? body.user?.id;
+      if (id) { ids[key] = String(id); save("ids", ids); break; }
+    }
   }
-  throw lost;
+  if (!ids[key]) throw new Error(`No answer for @${name}. Check the spelling. If it is right, try again in a few minutes.`);
+  return ids[key];
+}
+
+const at = (cursor) => (cursor ? `&cursor=${encodeURIComponent(cursor)}` : "");
+
+/** One page of an account: its posts, its replies, and the posts that it replied to. */
+async function timeline(uid, cursor) {
+  // The replies route by number answers most often. The plain route is the second try.
+  for (const extra of ["&with_replies=true", ""]) {
+    const { code, body, stop } = await ask(`${API}/2/profile/id:${uid}/statuses?count=100${extra}${at(cursor)}`);
+    if (stop || (code === 200 && body.results?.length)) return { page: stop ? null : body, stop: stop ?? "" };
+  }
+  return { page: null, stop: "" };
 }
 
 const own = (r, uid) => String(r.author?.id) === uid && !r.reposted_by && !r.replying_to && !(r.text ?? "").trimStart().startsWith("@");
@@ -231,14 +258,8 @@ export async function readUser(name, { days = 30, seconds = 100, saved = false }
   s.uid ??= await findUser(name, end);
   let [failed, stop] = [0, ""];
   while (!s.done && Date.now() < end) {
-    let page = null;
-    // The replies route by number answers most often. The plain route is the second try.
-    for (const extra of ["&with_replies=true", ""]) {
-      const { code, body, stop: no } = await ask(`${API}/2/profile/id:${s.uid}/statuses?count=100${extra}${s.cursor ? `&cursor=${encodeURIComponent(s.cursor)}` : ""}`);
-      stop = no ?? "";
-      if (code === 200 && body.results?.length) page = body;
-      if (page || stop) break;
-    }
+    const { page, stop: no } = await timeline(s.uid, s.cursor);
+    stop = no;
     if (!page) {
       if (stop || ++failed > 25) break;
       await wait(Math.max(0, Math.min(1500 * failed, 6000, end - Date.now())));
@@ -279,6 +300,137 @@ export async function readUser(name, { days = 30, seconds = 100, saved = false }
   const per1k = settled.length ? Math.round((sum("saves") / sum("views")) * 1e5) / 100 : 0;
   const missing = s.done ? "" : `it reaches back to ${date(s.back)} only, and the normal post can still change. ${stop || "Run the same command again to continue"}`;
   return { user: s.who, days, normal, per1k, week: posts.filter(since(7)).length, posts, read: s.read, back: date(s.back), missing };
+}
+
+// ---- people
+
+/** Who an account follows, who follows it, or who reposted a post. */
+export async function readPeople(kind, name, { max = 500, seconds = 100, saved = false } = {}) {
+  if (saved) return load(`${kind}-${name}`) ?? (() => { throw unread(); })();
+  const end = Date.now() + seconds * 1000;
+  const path = kind === "reposts" ? `status/${name}` : `profile/id:${await findUser(name, end)}`;
+  const seen = new Map();
+  let [cursor, failed, missing] = ["", 0, "stopped at --seconds"];
+  while (Date.now() < end) {
+    const { code, body, stop } = await ask(`${API}/2/${path}/${kind}?count=100${at(cursor)}`);
+    if (code !== 200) {
+      missing = stop ?? "the reader did not answer. Try again in a few minutes";
+      if (stop || ++failed > 4) break;
+      await wait(1000 * failed);
+      continue;
+    }
+    failed = 0;
+    const before = seen.size;
+    for (const a of body.results ?? []) {
+      seen.set(a.id, { ...person(a), posts: a.statuses ?? 0 });
+      ids[a.screen_name.toLowerCase()] = String(a.id);
+    }
+    const next = body.cursor?.bottom;
+    missing = seen.size >= max ? `stopped at --max ${max}` : "";
+    if (missing || !next || next === cursor || seen.size === before) break;
+    [cursor, missing] = [next, "stopped at --seconds"];
+  }
+  if (!seen.size) throw new Error(missing ? `No list came back: ${missing.replace(/\.$/, "")}.` : "The list is empty, or X does not show it.");
+  const d = { kind, name, people: [...seen.values()].map((p, i) => ({ n: i + 1, ...p })), missing };
+  save("ids", ids);
+  save(`${kind}-${name}`, d);
+  return d;
+}
+
+// ---- who an account answers
+
+/** A help account answers unhappy customers in public. Its replies show what they said, with no search. */
+export async function readAnswered(name, { days = 30, max = 500, seconds = 100, saved = false } = {}) {
+  if (saved) return load(`answered-${name}`) ?? (() => { throw unread(); })();
+  const end = Date.now() + seconds * 1000;
+  const uid = await findUser(name, end);
+  const seen = new Map();
+  let [cursor, failed, back, missing] = ["", 0, now(), "stopped at --seconds"];
+  while (Date.now() < end) {
+    const { page, stop } = await timeline(uid, cursor);
+    if (!page) {
+      missing = stop || "the reader did not answer. Try again in a few minutes";
+      if (stop || ++failed > 6) break;
+      await wait(1000 * failed);
+      continue;
+    }
+    failed = 0;
+    let newest = 0;
+    for (const r of page.results) {
+      if (r.reposted_by || !r.author) continue;
+      if (String(r.author.id) !== uid) { seen.set(r.id, tidy(r)); ids[r.author.screen_name.toLowerCase()] = String(r.author.id); }
+      else { back = Math.min(back, r.created_timestamp); newest = Math.max(newest, r.created_timestamp); }
+    }
+    const next = page.cursor?.bottom;
+    missing = seen.size >= max ? `stopped at --max ${max}` : "";
+    if (missing || !next || next === cursor || (newest && newest < now() - days * DAY)) break;
+    [cursor, missing] = [next, "stopped at --seconds"];
+  }
+  const replies = [...seen.values()].filter((r) => r.t >= now() - days * DAY).sort((a, b) => b.t - a.t);
+  if (!replies.length) throw new Error(missing ? `Nothing came back: ${missing.replace(/\.$/, "")}.` : `@${name} answered nobody in the last ${days} days.`);
+  replies.forEach((r, i) => { r.n = i + 1; });
+  const d = { kind: "answered", name, days, back: date(Math.max(back, now() - days * DAY)), replies, missing };
+  save("ids", ids);
+  save(`answered-${name}`, d);
+  return d;
+}
+
+// ---- what many accounts posted since yesterday
+
+async function recent(name, hours, end, tries) {
+  const uid = await findUser(name, end, tries);
+  const since = now() - hours * 3600;
+  const [posts, replies] = [new Map(), new Set()];
+  let [cursor, oldest] = ["", now()];
+  // Three pages hold two days of all but the busiest accounts.
+  for (let [k, failed] = [0, 0]; k < 3 && oldest > since && Date.now() < end;) {
+    const { page, stop } = await timeline(uid, cursor);
+    if (stop) throw wall(stop);
+    if (!page) { if (++failed >= tries) break; await wait(1000 * failed); continue; }
+    k++;
+    for (const r of page.results) {
+      if (String(r.author?.id) !== uid || r.reposted_by) continue;
+      oldest = Math.min(oldest, r.created_timestamp);
+      if (own(r, uid)) posts.set(r.id, tidy(r)); else replies.add(r.id);
+    }
+    const next = page.cursor?.bottom;
+    if (!next || next === cursor) break;
+    cursor = next;
+  }
+  if (!posts.size && !replies.size) throw new Error("no answer");
+  const answers = Math.round(replies.size / Math.max(1, (now() - oldest) / DAY));
+  return [...posts.values()].filter((p) => p.t >= since).map((p) => {
+    const age = Math.max(1, (now() - p.t) / 3600);
+    return { ...p, age: Math.round(age), pace: Math.round((p.views ?? 0) / age), answers };
+  });
+}
+
+/** The posts of the last hours from many accounts, the fastest first. */
+export async function readNew(names, { hours = 48, seconds = 100, saved = false } = {}) {
+  const old = saved && load("new");
+  if (saved && old?.names?.join() !== names.join()) throw unread();
+  if (saved) return old;
+  const end = Date.now() + seconds * 1000;
+  const posts = [];
+  let [lost, stop] = [[...new Set(names)], ""];
+  // One try each, so an account that fails does not cost the others their time. Then more tries for the ones that failed.
+  for (const tries of [1, 3]) {
+    if (stop) break;
+    const left = lost.values();
+    lost = [];
+    // The service is free and shared, so two at a time.
+    await Promise.all([1, 2].map(async () => {
+      for (const name of left) {
+        if (stop || Date.now() > end) lost.push(name);
+        else await recent(name, hours, end, tries).then((p) => posts.push(...p), (e) => { lost.push(name); if (e.wall) stop = e.message; });
+      }
+    }));
+  }
+  if (lost.length === names.length) throw new Error(stop || "No account came back. Check the names, or try again in a few minutes.");
+  posts.sort((a, b) => b.pace - a.pace).forEach((p, i) => { p.n = i + 1; });
+  const d = { kind: "new", names, hours, posts, lost, missing: stop || (Date.now() > end ? "stopped at --seconds. Give fewer accounts, or a higher number" : "") };
+  save("new", d);
+  return d;
 }
 
 // ---- Markdown
@@ -397,16 +549,38 @@ function post(d) {
   ];
 }
 
+const who = (a) => `@${a.handle}, ${n(a.followers)} followers`;
+const LISTS = { following: (x) => `Who @${x} follows`, followers: (x) => `Who follows @${x}`, reposts: (x) => `Who reposted https://x.com/i/status/${x}` };
+const people = (d) => [
+  `# ${LISTS[d.kind](d.name)}: ${n(d.people.length)} people`,
+  `${d.kind === "reposts" ? "X shows only some of them, in its own order" : "The newest first"}${/--max/.test(d.missing) ? `, ${d.missing}` : ""}.`,
+  !/--max/.test(d.missing) && half(d),
+  ...d.people.map((p) => `#${p.n} ${who(p)}, ${n(p.posts)} posts${p.place ? `, ${flat(p.place, 40)}` : ""}\n> ${flat(p.bio, 200) || "(no bio)"}`),
+];
+const asked = (d) => [
+  `# Who @${d.name} answers: ${n(d.replies.length)} posts by ${n(new Set(d.replies.map((r) => r.by.handle)).size)} accounts, back to ${d.back}`,
+  half(d),
+  "The newest first. The last number of a line is the post ID. Its link is https://x.com/<handle>/status/<ID>",
+  ...d.replies.map((r) => `#${r.n} ${date(r.t)}, ${who(r.by)}, ${n(r.likes)} likes, ${r.id}${r.by.bio ? `\nBio: > ${flat(r.by.bio, 160)}` : ""}\n> ${flat(words(r).text, 600)}`),
+];
+const fresh = (d) => [
+  `# The last ${d.hours} hours: ${n(d.posts.length)} posts from ${n(d.names.length - d.lost.length)} accounts`,
+  half(d),
+  d.lost.length && `Not read: ${d.lost.map((x) => (x.startsWith("id:") ? x : `@${x}`)).join(" ")}`,
+  'The fastest first. "Answers 12 a day" is how often the author replies to people. The last number of a line is the post ID. Its link is https://x.com/<handle>/status/<ID>',
+  ...d.posts.map((p) => `#${p.n} ${n(p.pace)} views an hour, ${p.age} h old, ${n(p.views)} views, ${n(p.replies)} replies, ${p.media}, ${who(p.by)}, answers ${p.answers} a day, ${p.id}\n> ${p.title ? `Article: ${flat(p.title, 120)}. ` : ""}${flat(p.text, 280)}${p.quotes ? ` [quotes @${p.quotes.by}: ${flat(p.quotes.text ?? "", 120)}]` : ""}`),
+];
+
 /** Counts groups that a person or an agent made: { "name": [1, 4, 9] }. The reader does the counting, so the numbers are right. */
 export function counted(d, groups) {
-  const list = d.posts ? ranked(d.posts).filter((p) => !p.young) : others(d);
+  const list = d.posts ? ranked(d.posts).filter((p) => !p.young) : d.kind ? d.replies : others(d);
   const free = new Set(list);
   const wrong = [];
   const rows = Object.entries(groups).map(([name, marks]) => {
     const g = marks.filter((m) => free.delete(list[m - 1]) || void wrong.push(m)).map((m) => list[m - 1]);
     return d.posts
       ? { name, posts: g.length, middle: median(settled(g).map((p) => p.times)), top: best(g)[0] }
-      : { name, replies: g.length, likes: g.reduce((a, r) => a + r.likes, 0), waiting: g.filter((r) => r.answer === null).length, top: g.toSorted((a, b) => b.likes - a.likes)[0] };
+      : { name, replies: g.length, people: new Set(g.map((r) => r.by.handle)).size, likes: g.reduce((a, r) => a + r.likes, 0), waiting: g.filter((r) => r.answer === null).length, top: g.toSorted((a, b) => b.likes - a.likes)[0] };
   });
   const silent = (p) => !d.posts && !/[\p{L}\p{N}]/u.test(words(p, "").text.replace(/https?:\S+/g, ""));
   const left = [...free].filter((p) => !silent(p));
@@ -418,46 +592,56 @@ function groupTable(d, { rows, of, left, silent, wrong }) {
   const waiting = (x) => (answered ? ` ${x} |` : "");
   return [
     [
-      ...(d.posts ? ["| Kind | Posts | Middle post | Best one |", "|---|---:|---:|---|"] : [`| Theme | Replies | Likes |${waiting(`No answer from @${d.post.by.handle}`)} Most liked |`, `|---|---:|---:|${waiting("---:").trim()}---|`]),
-      ...rows.map((r) => `| ${cell(r.name)} | ${d.posts ? `${r.posts} | ${times(r.middle)} |` : `${r.replies} | ${n(r.likes)} |${waiting(r.waiting)}`} ${r.top ? `[${cell(words(r.top).text, d.posts ? 70 : 140)}](${r.top.url})` : ""} |`),
+      ...(d.posts ? ["| Kind | Posts | Middle post | Best one |", "|---|---:|---:|---|"] : d.kind ? ["| Theme | People | Posts | Most liked |", "|---|---:|---:|---|"] : [`| Theme | Replies | Likes |${waiting(`No answer from @${d.post.by.handle}`)} Most liked |`, `|---|---:|---:|${waiting("---:").trim()}---|`]),
+      ...rows.map((r) => `| ${cell(r.name)} | ${d.posts ? `${r.posts} | ${times(r.middle)} |` : d.kind ? `${r.people} | ${r.replies} |` : `${r.replies} | ${n(r.likes)} |${waiting(r.waiting)}`} ${r.top ? `[${cell(words(r.top).text, d.posts ? 70 : 140)}](${r.top.url})` : ""} |`),
     ].join("\n"),
-    `${of - left.length - silent} of ${of} ${d.posts ? "posts" : "replies by other people"} are in a group.${silent ? ` ${silent} have no words.` : ""}${left.length ? ` Not in a group: ${left.map((i) => `#${i}`).join(" ")}` : ""}`,
+    `${of - left.length - silent} of ${of} ${d.posts || d.kind ? "posts" : "replies by other people"} are in a group.${silent ? ` ${silent} have no words.` : ""}${left.length ? ` Not in a group: ${left.map((i) => `#${i}`).join(" ")}` : ""}`,
     wrong.length && `**Not counted**, because it is not in the list or is in two groups: ${wrong.map((i) => `#${i}`).join(" ")}.`,
   ].filter(Boolean).join("\n\n");
 }
 
 /** What a read looks like as text: a post, its replies, one account, or a list of accounts. */
-export const markdown = (d, { week = false } = {}) => (Array.isArray(d) ? accounts(d, week) : d.posts ? account(d) : post(d)).filter(Boolean).join("\n\n");
+export const markdown = (d, { week = false } = {}) => (Array.isArray(d) ? accounts(d, week) : d.people ? people(d) : d.kind === "answered" ? asked(d) : d.kind === "new" ? fresh(d) : d.posts ? account(d) : post(d)).filter(Boolean).join("\n\n");
 
 // ---- command line
 
 async function main() {
-  const { values: o, positionals } = parseArgs({ allowPositionals: true, options: { replies: { type: "boolean" }, saved: { type: "boolean" }, week: { type: "boolean" }, groups: { type: "string" }, json: { type: "boolean" }, help: { type: "boolean", short: "h" }, days: { type: "string", default: "30" }, max: { type: "string", default: "500" }, seconds: { type: "string", default: "100" } } });
+  const { values: o, positionals } = parseArgs({ allowPositionals: true, options: { replies: { type: "boolean" }, reposts: { type: "boolean" }, answered: { type: "boolean" }, following: { type: "boolean" }, followers: { type: "boolean" }, new: { type: "string" }, saved: { type: "boolean" }, week: { type: "boolean" }, groups: { type: "string" }, json: { type: "boolean" }, help: { type: "boolean", short: "h" }, days: { type: "string", default: "30" }, max: { type: "string", default: "500" }, seconds: { type: "string", default: "100" } } });
   if (o.help || !positionals.length) { console.log(HELP); process.exitCode = o.help ? 0 : 1; return; }
-  const opt = { days: Number(o.days), max: Number(o.max), seconds: Number(o.seconds) };
-  if (Object.values(opt).some((v) => !(v > 0))) throw new Error("--days, --max and --seconds take a number above 0.");
+  const opt = { days: Number(o.days), max: Number(o.max), seconds: Number(o.seconds), hours: Number(o.new ?? 48) };
+  if (Object.values(opt).some((v) => !(v > 0))) throw new Error("--days, --max, --seconds and --new take a number above 0.");
   const asked = positionals.map(parse);
+  const users = asked.map((a) => a.user);
+  const { user, post: id } = asked[0];
+  const one = ["replies", "reposts", "answered", "following", "followers"].filter((k) => o[k]);
+  const link = ["replies", "reposts"].includes(one[0]);
+  if (one.length > 1 || (one.length && o.new)) throw new Error("Ask for one list at a time.");
+  if (asked.length > 1 && !users.every(Boolean)) throw new Error("Give one post link, or one or more @handles.");
+  if (one.length && (asked.length > 1 || (link ? !id : !user))) throw new Error(`--${one[0]} takes one ${link ? "post link" : "@handle"}.`);
+  if (o.new && !user) throw new Error("--new takes one or more @handles.");
   // Groups count the copy that their numbers came from, never a new read.
   const how = { ...opt, saved: Boolean(o.saved || o.groups) };
   let d;
-  if (asked.length === 1) {
-    const { user, post: id } = asked[0];
-    d = user ? await readUser(user, how) : await (o.replies || o.groups ? readReplies : readPost)(id, how);
-    if (o.groups) {
-      const c = counted(d, JSON.parse(readFileSync(o.groups, "utf8")));
-      console.log(o.json ? JSON.stringify(c) : groupTable(d, c));
-      return;
-    }
-  } else {
-    if (asked.some((a) => a.post)) throw new Error("Give one post link, or one or more @handles.");
+  if (o.new) d = await readNew(users, how);
+  else if (o.answered) d = await readAnswered(user, how);
+  else if (one.length && !o.replies) d = await readPeople(one[0], user ?? id, how);
+  else if (id) d = await (o.replies || o.groups ? readReplies : readPost)(id, how);
+  else if (users.length === 1) d = await readUser(user, how);
+  else {
     d = [];
     // The service is free and shared, so two at a time.
-    const next = asked.values();
+    const next = users.values();
     const end = Date.now() + opt.seconds * 1000;
     await Promise.all([1, 2].map(async () => {
-      for (const { user } of next) await readUser(user, { ...how, seconds: (end - Date.now()) / 1000 }).then((x) => d.push(x), (e) => { console.error(e.message); process.exitCode = 1; });
+      for (const u of next) await readUser(u, { ...how, seconds: (end - Date.now()) / 1000 }).then((x) => d.push(x), (e) => { console.error(e.message); process.exitCode = 1; });
     }));
     if (!d.length) return;
+  }
+  if (o.groups) {
+    if (Array.isArray(d) || d.people || d.kind === "new") throw new Error("--groups counts one account, the replies to one post, or --answered.");
+    const c = counted(d, JSON.parse(readFileSync(o.groups, "utf8")));
+    console.log(o.json ? JSON.stringify(c) : groupTable(d, c));
+    return;
   }
   console.log(o.json ? JSON.stringify(d) : markdown(d, { week: o.week }));
 }
