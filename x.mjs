@@ -41,16 +41,19 @@ export function parse(arg) {
 
 let blocked = 0;
 async function get(url) {
+  let r;
   try {
-    const r = await fetch(url, { headers: { "User-Agent": "x.mjs/1.0" }, signal: AbortSignal.timeout(20000) });
+    r = await fetch(url, { headers: { "User-Agent": "x.mjs/1.0" }, signal: AbortSignal.timeout(20000) });
     blocked = 0;
-    return { code: r.status, body: await r.json().catch(() => ({})) };
+    // The service is free and shared. When it says no, stop: more tries make it worse.
+    if (![403, 429].includes(r.status) || !url.startsWith(API)) return { code: r.status, body: await r.json().catch(() => ({})) };
   } catch (e) {
     // The sandbox of an agent often has no network. Say so at once: more tries can't help.
     const why = e.cause?.code;
     if (/^(ENOTFOUND|EAI_AGAIN|EPERM|EACCES|ENETUNREACH|ECONNREFUSED)$/.test(why) && ++blocked > 1) throw new Error(`Can't reach ${new URL(url).host} from here (${why}). If you run in a sandbox, run the same command again with network access.`);
     return { code: 0, body: {} };
   }
+  throw new Error(`${new URL(API).host} refuses requests from this network now (${r.status}). It can be too many requests, or the address of a VPN. Don't run this again and again: wait an hour.`);
 }
 
 // ---- a copy of each read, in the temporary folder
