@@ -38,7 +38,12 @@ The line above does this. We ran it for somebody who sells another way to take p
 | Locked out, or the shop is closed | 10 |
 | Waits for days for an answer | 7 |
 
-Then come the people to write to first, each with their own words, why them, and a first line to edit. One asks if other payment companies do the same. One thinks about going back to the tool they had before. One founder has waited ten days for support, and hopes that somebody builds something new.
+Then come the people to write to first, each with their own words, why them, and a first line to edit:
+
+| They say | Why them | A first line to edit |
+|---|---|---|
+| Payouts were put on hold today. Are Klarna, PayPal and Stripe the same? | Asks what else there is | They can all hold money, and the reasons differ. I make a payments tool, so I know these rules. What reason did they give you? |
+| Day three of automatic answers about a loan. Thinks about going back to the tool they had before. | Says that they may leave | Three days is a lot when money is stuck. If you do go back, export your orders first. What did they promise you on day one? |
 
 **Works together:** web search finds the help account. The reader gets everyone it answered. Your agent reads their words and bios, and picks.
 
