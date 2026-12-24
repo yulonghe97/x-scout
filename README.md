@@ -13,7 +13,8 @@ No API key and no login. It reads and thinks. You write, and you press the butto
 Copy this to Claude Code, Codex, Cursor, or any agent that can run commands. Fill in the two gaps:
 
 ```text
-Use https://github.com/yulonghe97/x-scout to find people on X who are unhappy with <a rival> and could be my customers. I make <one sentence>.
+Use https://github.com/yulonghe97/x-scout to find people on X who are unhappy with <a rival> and
+could be my customers. I make <one sentence>.
 ```
 
 That is the whole setup. Your agent reads this repo, asks at most three questions, and answers in the chat. If it asks to use the network, say yes.
@@ -48,7 +49,8 @@ Then come the people to write to first, each with their own words, why them, and
 Answers under other people's posts get you known. But it takes an hour of scrolling to find ten where you have something to say.
 
 ```text
-Use https://github.com/yulonghe97/x-scout to find ten posts from the last 48 hours that I should answer today. I’m @handle, and I know a lot about <subject>.
+Use https://github.com/yulonghe97/x-scout to find ten posts from the last 48 hours that I should
+answer today. I’m @handle, and I know a lot about <subject>.
 ```
 
 It reads who you follow, picks 40 of them, reads what they posted in two days, and then reads the replies, to see what is still missing. This run was for somebody who makes a tool for coding agents. It took 150 posts down to ten. Three of them:
@@ -70,7 +72,8 @@ You get the point to make, not a reply to paste. X published the code of its fee
 You post something. In the next hours, the right people are talking about the same thing under other posts.
 
 ```text
-Use https://github.com/yulonghe97/x-scout on the post I just published: <link>. Find up to ten posts from the last 48 hours about the same thing, where I can add something.
+Use https://github.com/yulonghe97/x-scout on the post I just published: <link>. Find up to ten
+posts from the last 48 hours about the same thing, where I can add something.
 ```
 
 For a post that says "my agent rewrote its own instructions, and I tested them on work it had not seen", a web search found 18 people who write about that. They had 63 posts in two days, and six were really close. For example, [this one](https://x.com/AlphaSignalAI/status/2135401908751978562) asks how you know that an improvement is real and not noise, and has two replies. It says six, because there were six. It does not fill the list.
@@ -84,7 +87,8 @@ For a post that says "my agent rewrote its own instructions, and I tested them o
 Somebody in your field does well, and you can't say why. Or you post every day, and you can't say what works.
 
 ```text
-Use https://github.com/yulonghe97/x-scout to study @handle: which posts beat a normal one, what they share, and what I should copy.
+Use https://github.com/yulonghe97/x-scout to study @handle: which posts beat a normal one, what
+they share, and what I should copy.
 ```
 
 > **Rebuilding a paid product gets Replit 18× a normal post.**
@@ -110,61 +114,75 @@ Then come three to five things to copy and one to stop, each with the posts that
 **Check a creator before you pay**
 
 ```text
-Use https://github.com/yulonghe97/x-scout to check @name1 @name2 @name3 before I pay them for a post: what a normal post gets, how much is ads, which numbers look odd, and the most I should pay.
+Use https://github.com/yulonghe97/x-scout to check @name1 @name2 @name3 before I pay them for a
+post: what a normal post gets, how much is ads, which numbers look odd, and the most I should
+pay.
 ```
 
 **Sort the replies under your launch**
 
 ```text
-Use https://github.com/yulonghe97/x-scout to read every reply under <link to my launch>. Tell me who wants to buy, who found a bug, and who still waits for an answer.
+Use https://github.com/yulonghe97/x-scout to read every reply under <link to my launch>. Tell me
+who wants to buy, who found a bug, and who still waits for an answer.
 ```
 
 **Hear what a rival's customers ask for**
 
 ```text
-Use https://github.com/yulonghe97/x-scout to read the replies under <link to a rival's launch>, count what people ask for, and tell me what I should build first.
+Use https://github.com/yulonghe97/x-scout to read the replies under <link to a rival's launch>,
+count what people ask for, and tell me what I should build first.
 ```
 
 **Write your launch post**
 
 ```text
-Use https://github.com/yulonghe97/x-scout to compare these launches: <link> <link> <link>. What did the best one do that the others did not? Then write mine and its first comment. I launch <one sentence>.
+Use https://github.com/yulonghe97/x-scout to compare these launches: <link> <link> <link>. What
+did the best one do that the others did not? Then write mine and its first comment. I launch
+<one sentence>.
 ```
 
 **Find topics that work in your field**
 
 ```text
-Use https://github.com/yulonghe97/x-scout to read the last 30 days of @one @two @three and give me ten topics that beat their normal posts, each with an angle that only I have. I work on <one sentence>.
+Use https://github.com/yulonghe97/x-scout to read the last 30 days of @one @two @three and give
+me ten topics that beat their normal posts, each with an angle that only I have. I work on
+<one sentence>.
 ```
 
 **Fix your own account**
 
 ```text
-Use https://github.com/yulonghe97/x-scout to study my account @handle: what to stop, what to do more, and three drafts for this week in my voice.
+Use https://github.com/yulonghe97/x-scout to study my account @handle: what to stop, what to do
+more, and three drafts for this week in my voice.
 ```
 
 **Get a morning brief**
 
 ```text
-Use https://github.com/yulonghe97/x-scout each morning at 8 to read what @one @two @three posted since yesterday. Tell me the five things I should know, with links.
+Use https://github.com/yulonghe97/x-scout each morning at 8 to read what @one @two @three posted
+since yesterday. Tell me the five things I should know, with links.
 ```
 
 **Watch rivals**
 
 ```text
-Use https://github.com/yulonghe97/x-scout every Monday to tell me what @rival1 and @rival2 shipped last week, and what people complained about.
+Use https://github.com/yulonghe97/x-scout every Monday to tell me what @rival1 and @rival2
+shipped last week, and what people complained about.
 ```
 
 **Prepare a call**
 
 ```text
-Use https://github.com/yulonghe97/x-scout to prepare me for a call with @handle: what they care about this month, and three questions that only somebody who reads them would ask. I am <one sentence>.
+Use https://github.com/yulonghe97/x-scout to prepare me for a call with @handle: what they care
+about this month, and three questions that only somebody who reads them would ask. I am
+<one sentence>.
 ```
 
 **Find small accounts to know**
 
 ```text
-Use https://github.com/yulonghe97/x-scout to go through who @bigname follows, and find 20 people with 1,000 to 20,000 followers who post about <subject> and answer people.
+Use https://github.com/yulonghe97/x-scout to go through who @bigname follows, and find 20 people
+with 1,000 to 20,000 followers who post about <subject> and answer people.
 ```
 
 ## When it should last longer than a chat
