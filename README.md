@@ -64,7 +64,7 @@ It compares the views of each post with what the account normally gets. Replit p
 
 ## More prompts
 
-Start each of these with `Use https://github.com/yulonghe97/x-scout to`. If you run `npx skills add yulonghe97/x-scout` once, you can leave the link out.
+Start each of these with `Use https://github.com/yulonghe97/x-scout to`. If you run `npx skills add yulonghe97/x-scout` once, you can use the name instead of the link: `/x-scout` in Claude Code, `$x-scout` in Codex.
 
 | Use it to | Prompt |
 |---|---|

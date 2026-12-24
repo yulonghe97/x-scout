@@ -63,7 +63,7 @@
 
 ## 更多提示词
 
-用的时候在前面加上 `用 https://github.com/yulonghe97/x-scout`。如果先运行过 `npx skills add yulonghe97/x-scout`，就不用带链接了。
+用的时候在前面加上 `用 https://github.com/yulonghe97/x-scout`。先运行一次 `npx skills add yulonghe97/x-scout`，以后把链接换成名字就行：Claude Code 里打 `/x-scout`，Codex 里打 `$x-scout`。
 
 | 用途 | 提示词 |
 |---|---|
