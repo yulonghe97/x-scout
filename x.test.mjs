@@ -30,6 +30,11 @@ const server = createServer((req, res) => {
     return send(200, { results: [post(11, { created_timestamp: now - 90 * 86400 })], cursor: { bottom: "p3" } });
   }
   if (u.pathname === "/2/profile/id:8/statuses") return send(200, { results: [post(80, { author: other, views: 40, bookmarks: 4, created_timestamp: now - 2 * 86400 }), post(82, { author: { ...who, id: "12", screen_name: "Cy" }, text: "@bob, is it down?" }), post(81, { author: other, created_timestamp: now - 90 * 86400 })], cursor: { bottom: "end" } });
+  // A small account: after its last post comes an empty page, and the plain route breaks.
+  if (u.pathname === "/2/profile/id:9/statuses") {
+    if (!u.searchParams.has("with_replies")) return send(500, {});
+    return send(200, u.searchParams.has("cursor") ? { results: [], cursor: { bottom: "p3" } } : { results: [post(91, { author: { ...who, id: "9", screen_name: "small" }, created_timestamp: now - 5 * 86400 }), post(92, { author: other, created_timestamp: now - 6 * 86400 })], cursor: { bottom: "p2" } });
+  }
   if (u.pathname === "/2/thread/50") return send(200, { status: post(50, { replies: 5 }), thread: null });
   if (u.pathname === "/2/conversation/50") return send(200, { replies: [post(51, { author: other, likes: 1, text: "@ada when?", replying_to: { status: "50" } }), post(53, { likes: 0, text: "@bob soon", replying_to: { status: "51" } }), post(52, { author: other, likes: 8, replying_to: { status: "50" }, media: { photos: [{ url: "https://i.mg/a.jpg" }], videos: [{ thumbnail_url: "https://i.mg/b.jpg" }] }, quote: { author: who, text: "the source" } })], cursor: { bottom: "same" } });
   if (u.pathname === "/2/thread/70") return send(200, { status: post(70, { text: "We built our own. https://x.com/i/article/9", article: { title: "How", preview_text: "Imagine this" } }), thread: null });
@@ -71,6 +76,13 @@ test("an account survives a failed name lookup, a dead route, and a broken page"
   const before = calls.length;
   await readUser("ada", { days: 30, seconds: 20 });
   assert.equal(calls.length, before, "a finished read is reused");
+});
+
+test("a small account ends at its last post, and does not wait for more", async () => {
+  const before = calls.length;
+  const d = await readUser("id:9", { days: 90, seconds: 20 });
+  assert.deepEqual([d.posts.length, d.missing, calls.length - before], [1, "", 4]);
+  assert.match((await run(["id:9", "--answered", "--days", "90"])).out, /^# Who id:9 answers: 1 posts by 1 accounts, .*\n\nThe newest/, "no word about a part that is missing");
 });
 
 test("the long number of a newer account is not rounded", async () => {

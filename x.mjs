@@ -244,12 +244,16 @@ const at = (cursor) => (cursor ? `&cursor=${encodeURIComponent(cursor)}` : "");
 
 /** One page of an account: its posts, its replies, and the posts that it replied to. */
 async function timeline(uid, cursor) {
+  let empty = 0;
   // The replies route by number answers most often. The plain route is the second try.
-  for (const extra of ["&with_replies=true", ""]) {
+  for (const extra of ["&with_replies=true", "", "&with_replies=true"]) {
     const { code, body, stop } = await ask(`${API}/2/profile/id:${uid}/statuses?count=100${extra}${at(cursor)}`);
     if (stop || (code === 200 && body.results?.length)) return { page: stop ? null : body, stop: stop ?? "" };
+    // A page that broke is a 500. After the last post comes an empty page, so ask one more time to be sure.
+    if (code === 200) empty++;
+    if (!extra && !empty) break;
   }
-  return { page: null, stop: "" };
+  return { page: null, stop: "", over: Boolean(cursor) && empty > 1 };
 }
 
 const own = (r, uid) => String(r.author?.id) === uid && !r.reposted_by && !r.replying_to && !(r.text ?? "").trimStart().startsWith("@");
@@ -263,8 +267,10 @@ export async function readUser(name, { days = 30, seconds = 100, saved = false }
   s.uid ??= await findUser(name, end);
   let [failed, stop] = [0, ""];
   while (!s.done && Date.now() < end) {
-    const { page, stop: no } = await timeline(s.uid, s.cursor);
+    const { page, stop: no, over } = await timeline(s.uid, s.cursor);
     stop = no;
+    s.done = Boolean(over);
+    if (over) break;
     if (!page) {
       if (stop || ++failed > 25) break;
       await wait(Math.max(0, Math.min(1500 * failed, 6000, end - Date.now())));
@@ -375,8 +381,9 @@ async function answered(name, { days, max, end, seen }) {
   const uid = await findUser(name, end);
   let [cursor, failed, back, missing, stop, read] = ["", 0, now(), "stopped at --seconds", "", false];
   while (Date.now() < end) {
-    const { page, stop: no } = await timeline(uid, cursor);
+    const { page, stop: no, over } = await timeline(uid, cursor);
     stop = no;
+    if (over) { missing = ""; break; }
     if (!page) {
       missing = stop || "the reader did not answer. Try again in a few minutes";
       if (stop || ++failed > 6) break;
@@ -408,9 +415,9 @@ async function recent(name, hours, end, tries) {
   let [cursor, oldest] = ["", now()];
   // Three pages hold two days of all but the busiest accounts.
   for (let [k, failed] = [0, 0]; k < 3 && oldest > since && Date.now() < end;) {
-    const { page, stop } = await timeline(uid, cursor);
+    const { page, stop, over } = await timeline(uid, cursor);
     if (stop) throw wall(stop);
-    if (!page) { if (++failed >= tries) break; await wait(1000 * failed); continue; }
+    if (!page) { if (over || ++failed >= tries) break; await wait(1000 * failed); continue; }
     k++;
     for (const r of page.results) {
       if (String(r.author?.id) !== uid || r.reposted_by) continue;
