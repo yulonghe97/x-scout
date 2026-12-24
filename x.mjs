@@ -467,7 +467,9 @@ const thin = (posts) => {
   const few = big.filter((p) => p.saves * 10000 < p.views);
   return few.length ? ` ${few.length} of the ${big.length} posts with over 20,000 views have under 1 save for every 10,000.` : "";
 };
-const half = (d) => (d.missing ? `**Not complete:** ${d.missing.replace(/\.$/, "")}.` : "");
+// A limit that the user set is not a failure.
+const limit = (d) => (/--max/.test(d.missing) ? `, ${d.missing}` : "");
+const half = (d) => (d.missing && !limit(d) ? `**Not complete:** ${d.missing.replace(/\.$/, "")}.` : "");
 const head = (d) => `Read ${n(d.read)} posts, replies and reposts, back to ${d.back}. ${d.posts.length} of them are original posts from the last ${d.days} days.${thin(d.posts)}`;
 
 /** Each post is a mark: later goes right, more views go up. 1 to 5 are the best five. */
@@ -556,14 +558,14 @@ const who = (a) => `@${a.handle}, ${n(a.followers)} followers`;
 const LISTS = { following: (x) => `Who @${x} follows`, followers: (x) => `Who follows @${x}`, reposts: (x) => `Who reposted https://x.com/i/status/${x}` };
 const people = (d) => [
   `# ${LISTS[d.kind](d.name)}: ${n(d.people.length)} people`,
-  `${d.kind === "reposts" ? "X shows only some of them, in its own order" : "The newest first"}${/--max/.test(d.missing) ? `, ${d.missing}` : ""}.`,
-  !/--max/.test(d.missing) && half(d),
+  `${d.kind === "reposts" ? "X shows only some of them, in its own order" : "The newest first"}${limit(d)}.`,
+  half(d),
   ...d.people.map((p) => `#${p.n} ${who(p)}, ${n(p.posts)} posts${p.place ? `, ${flat(p.place, 40)}` : ""}\n> ${flat(p.bio, 200) || "(no bio)"}`),
 ];
 const asked = (d) => [
   `# Who @${d.name} answers: ${n(d.replies.length)} posts by ${n(new Set(d.replies.map((r) => r.by.handle)).size)} accounts, back to ${d.back}`,
   half(d),
-  "The newest first. The last number of a line is the post ID. Its link is https://x.com/<handle>/status/<ID>",
+  `The newest first${limit(d)}. The last number of a line is the post ID. Its link is https://x.com/<handle>/status/<ID>`,
   ...d.replies.map((r) => `#${r.n} ${date(r.t)}, ${who(r.by)}, ${n(r.likes)} likes, ${r.id}${r.by.bio ? `\nBio: > ${flat(r.by.bio, 160)}` : ""}\n> ${flat(words(r).text, 600)}`),
 ];
 const fresh = (d) => [
