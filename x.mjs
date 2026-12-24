@@ -73,7 +73,7 @@ const ask = (url) => get(url).catch((e) => ({ code: 0, body: {}, stop: e.message
 
 // ---- a copy of each read, in the temporary folder
 
-const file = (name) => join(tmpdir(), `x-scout-${userInfo().uid}`, `${name.toLowerCase().replace(":", "-")}.json`);
+const file = (name) => join(tmpdir(), `x-scout-${userInfo().uid}`, `${name.toLowerCase().replaceAll(":", "-")}.json`);
 function save(name, data) {
   mkdirSync(dirname(file(name)), { recursive: true });
   // An agent can run two commands at once on the same account. A rename is never seen half done.
