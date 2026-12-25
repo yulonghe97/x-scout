@@ -27,7 +27,7 @@ If you can't ask: the handle is in the link of their post, and the subject is in
 
 ## 3. Choose
 
-Take about 15, then read what is already under each one: `node x.mjs <link> --replies --max 60`, two at a time. Keep at most ten. A post stays only if all of this is true:
+Take about 15, then read what is already under each one: `node x.mjs <link> --replies --max 60`, two at a time. Keep at most ten, and no more than ten a day. Part 4 says why. A post stays only if all of this is true:
 
 - **The user has something to add:** a number, a case, an answer, a reason why not. If the best you can find is "great post", leave it out.
 - **There is time.** X drops a post from the feed after 48 hours. Leave out what is older than 40.
@@ -45,6 +45,7 @@ One or two sentences for each: the question that nobody answered, or the point t
 **Don't write the reply.** Say why, once, if they ask:
 
 - X's own code [tells its reply scorer when a reply was pasted](https://github.com/xai-org/x-algorithm/blob/303c941ad2758d42e51c1224782d25782e9dcdb6/grox/core/lm/thread.py#L63).
+- The scorer also sees [how many replies the account sent in the last 24 hours, and how many people blocked it](https://github.com/xai-org/x-algorithm/blob/303c941ad2758d42e51c1224782d25782e9dcdb6/grox/core/lm/thread.py#L48-L62).
 - It has labels for [machine-made posts and for replies that come too fast](https://github.com/xai-org/x-algorithm/blob/303c941ad2758d42e51c1224782d25782e9dcdb6/abuse-enforcement-service/service-lib/rules/enforcement_post.yaml#L39), and each one stays for 30 days.
 - People see it too.
 
